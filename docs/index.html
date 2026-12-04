@@ -254,6 +254,199 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
   font-weight:900;font-size:13px;padding:11px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ══ builder ══ */
+.bld-note{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.bld-note span{font-size:11.5px;color:var(--sub);border:1px solid var(--line2);padding:5px 10px;letter-spacing:.04em}
+.bld-note b{color:var(--green);font-weight:800}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.preset{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--panel);border:1px solid var(--line2);color:var(--cream);
+  padding:13px 14px 14px;cursor:pointer;font-family:inherit;transition:border-color .18s,background .18s,transform .18s}
+.preset:hover{border-color:var(--line);transform:translateY(-2px)}
+.preset.on{border-color:var(--gold);background:rgba(232,180,90,.08);box-shadow:inset 0 0 0 1px rgba(232,180,90,.25)}
+.preset .pn{display:block;font-family:var(--mono);font-size:10px;color:var(--crimson);letter-spacing:.16em;font-weight:700}
+.preset .pt{display:block;font-size:13.5px;font-weight:900;margin-top:1px;letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.preset .ps{display:block;font-size:10.5px;color:var(--sub2);margin-top:1px;line-height:1.45;word-break:keep-all}
+@media(max-width:860px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.bld{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,2.6vw,34px);align-items:start}
+.bld-r{min-width:0}
+.bld-l{position:sticky;top:76px;min-width:0}
+.bstage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000;
+  border:1px solid rgba(232,180,90,.3);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.bstage .inner{position:absolute;top:0;left:0;width:1080px;height:1080px;transform-origin:0 0}
+.bstage .tag{position:absolute;right:10px;top:10px;z-index:5;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.08em;color:#12141a;background:var(--gold);padding:4px 8px}
+.bpager .live{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.14em;color:var(--gold);border:1px solid var(--line);padding:4px 7px;white-space:nowrap}
+.bpager{display:flex;align-items:center;gap:10px;margin-top:12px}
+.bpager .ar{width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--cream);
+  cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.bpager .ar:hover{background:rgba(232,180,90,.12);border-color:var(--gold);color:var(--gold)}
+.bpager .pn{font-family:var(--mono);font-size:11.5px;color:var(--sub);letter-spacing:.08em}
+.bpager .lay{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--gold-soft);
+  border:1px solid var(--line2);padding:3px 8px;letter-spacing:.08em}
+.budget{margin-top:14px;border:1px solid var(--line2);background:var(--panel)}
+.bg-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line2)}
+.bg-stat{padding:9px 11px;border-right:1px solid var(--line2);min-width:0}
+.bg-stat:last-child{border-right:none}
+.bg-stat b{display:block;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--gold);line-height:1.2}
+.bg-stat b.bad{color:#ff8f7a}
+.bg-stat span{font-size:10px;color:var(--sub2);letter-spacing:.05em;white-space:nowrap}
+.bg-list{padding:9px 11px;font-size:11.5px;line-height:1.6;max-height:118px;overflow:auto;color:var(--sub)}
+.bg-list .ok{color:var(--green)}
+.bg-list .w{display:block;color:#f0b9a6}
+.bg-list .w::before{content:'⚠ ';color:var(--crimson)}
+
+.sl{border:1px solid var(--line2);background:var(--panel);margin-bottom:16px;max-height:270px;overflow:auto}
+.sl-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.045);cursor:pointer;
+  transition:background .14s}
+.sl-row:last-child{border-bottom:none}
+.sl-row:hover{background:rgba(255,255,255,.035)}
+.sl-row.on{background:rgba(232,180,90,.1);box-shadow:inset 2px 0 0 var(--gold)}
+.sl-row .n{font-family:var(--mono);font-size:10.5px;color:var(--gold-soft);width:16px;flex:0 0 auto}
+.sl-row .a{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--sub2);border:1px solid var(--line2);
+  padding:2px 5px;min-width:56px;text-align:center;flex:0 0 auto}
+.sl-row .t{flex:1;min-width:0;font-size:12px;color:#ded7c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-row .mv{background:transparent;border:1px solid transparent;color:var(--sub2);width:22px;height:22px;
+  cursor:pointer;font-size:11px;line-height:1;flex:0 0 auto;font-family:inherit}
+.sl-row .mv:hover{color:var(--gold);border-color:var(--line2)}
+.sl-add{display:block;width:100%;background:transparent;border:1px dashed var(--line);color:var(--gold);
+  font-family:inherit;font-size:12px;font-weight:800;padding:9px;cursor:pointer;margin-bottom:16px}
+.sl-add:hover{background:rgba(232,180,90,.07)}
+
+.ed{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));padding:16px 18px 18px}
+.ed-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.ed-head .no{font-family:var(--mono);font-size:12px;color:var(--crimson);letter-spacing:.1em;font-weight:700}
+.ed-head .lb{font-size:11px;color:var(--sub2);letter-spacing:.1em;font-weight:800}
+.ed-head select{margin-left:auto;background:#0a0c11;border:1px solid var(--line);color:var(--gold);
+  font-family:var(--mono);font-size:12px;padding:6px 9px;cursor:pointer}
+.fld{margin-bottom:12px;min-width:0}
+.fld>label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:10.5px;letter-spacing:.11em;
+  color:var(--sub2);font-weight:800;margin-bottom:5px}
+.fld>label .cnt{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--sub2);font-weight:400}
+.fld>label .cnt.over{color:#ff8f7a;font-weight:700}
+.fld input[type=text],.fld input[type=number],.fld textarea{width:100%;background:#08090d;border:1px solid var(--line2);
+  color:var(--cream);font-family:inherit;font-size:12.5px;line-height:1.55;padding:7px 9px;border-radius:2px}
+.fld textarea{min-height:58px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);background:#0b0d12}
+.fld .hint{font-size:10.5px;color:var(--sub2);margin-top:4px;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.rrow input,.rrow select{flex:1;min-width:0;background:#08090d;border:1px solid var(--line2);color:var(--cream);
+  font-family:inherit;font-size:11.5px;padding:6px 7px;border-radius:2px}
+.rrow input.w{flex:0 0 84px}
+.rrow input.xs{flex:0 0 58px}
+.rrow select{flex:0 0 82px;color:var(--gold-soft);font-size:10.5px}
+.rrow .x{background:transparent;border:1px solid var(--line2);color:var(--sub2);width:24px;height:26px;
+  cursor:pointer;font-size:10px;flex:0 0 auto;line-height:1;font-family:inherit}
+.rrow .x:hover{color:var(--crimson);border-color:var(--crimson)}
+.radd{width:100%;background:transparent;border:1px dashed var(--line);color:var(--gold);font-family:inherit;
+  font-size:11px;padding:5px;cursor:pointer}
+.radd:hover{background:rgba(232,180,90,.07)}
+
+.out{margin-top:16px;border:1px solid var(--line);background:var(--panel)}
+.out-head{display:flex;align-items:center;gap:5px;padding:8px 9px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.out-head .dl,.out-head .cp{margin-left:0;background:transparent;border:1px solid var(--line2);color:var(--sub);
+  font-family:inherit;font-size:11px;font-weight:800;padding:5px 10px;cursor:pointer}
+.out-head .cp:hover,.out-head .dl:hover{color:var(--gold);border-color:var(--line)}
+.out-head .cp{margin-left:auto}
+.out pre{max-height:290px;overflow:auto;padding:13px 15px;font-family:var(--mono);font-size:11px;line-height:1.7;
+  color:#ccd3de;white-space:pre-wrap;word-break:break-word}
+.out pre::-webkit-scrollbar{width:8px}
+.out pre::-webkit-scrollbar-thumb{background:#2a2f3a;border-radius:4px}
+.out .meta{padding:6px 12px;border-top:1px solid var(--line2);font-family:var(--mono);font-size:10px;color:var(--sub2);letter-spacing:.04em}
+.renderhint{margin-top:10px;font-size:11.5px;color:var(--sub2);line-height:1.7;word-break:keep-all}
+.renderhint code{font-size:10.5px;white-space:normal;word-break:break-all}
+@media(max-width:980px){.bld{grid-template-columns:1fr}.bld-l{position:static}}
+
+/* ── 1080×1080 live card ── */
+.lc{--lbg:#0a0c10;--lpanel:#14171d;--lgold:#e8b45a;--lcrimson:#e03540;--lcream:#faf3e3;--lsub:#8d94a2;--lgreen:#5fd07f;--lamber:#e8b45a;
+  width:1080px;height:1080px;position:relative;overflow:hidden;background:var(--lbg);color:var(--lcream);
+  font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6}
+.lc *{box-sizing:border-box;margin:0;padding:0}
+.lc .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lc .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.95) 64%)}
+.lc .shade.typo{background:radial-gradient(circle at 76% 16%,rgba(232,180,90,.16),transparent 54%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 64px),
+  linear-gradient(158deg,#12161d,#07080b 62%)}
+.lc .grain{position:absolute;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:overlay;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.lc .frame{position:absolute;inset:24px;border:2px solid rgba(232,180,90,.55);pointer-events:none}
+.lc .corner{position:absolute;width:34px;height:34px;border:4px solid var(--lgold);pointer-events:none}
+.lc .c-tl{top:16px;left:16px;border-right:none;border-bottom:none}
+.lc .c-tr{top:16px;right:16px;border-left:none;border-bottom:none}
+.lc .c-bl{bottom:16px;left:16px;border-right:none;border-top:none}
+.lc .c-br{bottom:16px;right:16px;border-left:none;border-top:none}
+.lc .col{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;padding:70px 86px 150px}
+.lc .kicker{display:inline-block;background:var(--lcrimson);color:#fff;font-weight:900;letter-spacing:.28em;
+  font-size:24px;padding:13px 30px 13px 36px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lc .h1{font-size:80px;line-height:1.24;font-weight:900;word-break:keep-all;color:#fff;letter-spacing:-.01em}
+.lc .h2{font-size:54px;line-height:1.27;font-weight:900;word-break:keep-all;color:#fff;letter-spacing:-.01em}
+.lc .gold{color:var(--lgold)} .lc .red{color:var(--lcrimson)}
+.lc .lead{font-size:31px;line-height:1.6;word-break:keep-all;color:#e5ddc9}
+.lc .lead b,.lc b{color:var(--lgold)}
+.lc .credit{font-size:19px;color:var(--lsub);line-height:1.5;word-break:keep-all}
+.lc .divider{height:6px;width:150px;background:linear-gradient(90deg,var(--lgold),var(--lcrimson));margin:24px 0}
+.lc .stamp{position:absolute;top:150px;right:84px;border:5px solid var(--lcrimson);color:var(--lcrimson);border-radius:10px;
+  padding:10px 22px;font-weight:900;font-size:28px;letter-spacing:.1em;transform:rotate(-8deg);
+  background:rgba(224,53,64,.08);z-index:6;max-width:420px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lc .brand{position:absolute;bottom:46px;left:76px;font-size:23px;color:var(--lsub);z-index:9;max-width:520px;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lc .pageno{position:absolute;bottom:46px;right:76px;font-size:23px;color:var(--lsub);letter-spacing:.12em;z-index:9}
+.lc .shot{background:#fff;padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.7)}
+.lc .shot .cap{font-size:20px;color:#3a3f49;padding:10px 4px 4px;font-weight:700;text-align:center;word-break:keep-all}
+.lc .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.lc .ph{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(150deg,#e7dabb,#cbb28a 55%,#a78d61)}
+.lc .ph::before{content:'';position:absolute;inset:0;opacity:.85;
+  background-image:repeating-linear-gradient(0deg,rgba(90,60,20,.17) 0 2px,transparent 2px 26px)}
+.lc .ph::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 72% 18%,rgba(255,255,255,.38),transparent 62%)}
+.lc .ph .lbl{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font-family:monospace;font-size:18px;
+  color:#5d4726;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .ph.film{background:linear-gradient(150deg,#2b313c,#171b23 60%,#0c0f14)}
+.lc .ph.film .lbl{color:#aab3c2}
+.lc .ph.mono{background:linear-gradient(150deg,#a7acb4,#7a808a 58%,#565c66)}
+.lc .ph.mono .lbl{color:#e8eaee}
+.lc .pano{border-top:16px solid #000;border-bottom:16px solid #000;background:#000;position:relative;
+  box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}
+.lc .pano::before,.lc .pano::after{content:'';position:absolute;left:0;right:0;height:14px;
+  background-image:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 44px);opacity:.9}
+.lc .pano::before{top:-15px} .lc .pano::after{bottom:-15px}
+.lc .pano .row{display:flex;gap:6px}
+.lc .pano .cell{flex:1;min-width:0;height:360px;overflow:hidden}
+.lc .pano img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.15) brightness(1.05)}
+.lc .reel{background:var(--lpanel);border:1px solid #262b35;border-left:10px solid var(--lgold);padding:16px 24px;margin:11px 0}
+.lc .reel.locked{border-left-color:var(--lcrimson)}
+.lc .reel .no{font-size:24px;font-weight:900;color:var(--lgold);letter-spacing:.06em;font-family:monospace}
+.lc .reel .t{font-size:26px;font-weight:700;margin-top:4px;word-break:keep-all;line-height:1.4;color:#f2ecdb}
+.lc .reel .d{font-size:20px;color:var(--lsub);margin-top:4px;word-break:keep-all}
+.lc .badge{display:inline-block;border-radius:30px;padding:4px 16px;font-size:19px;font-weight:900;margin-left:10px;vertical-align:middle}
+.lc .b-lock{background:#38151a;color:#ff7a83;border:1px solid #ff7a83}
+.lc .b-half{background:#3a2c12;color:var(--lamber);border:1px solid var(--lamber)}
+.lc .b-open{background:#153019;color:var(--lgreen);border:1px solid var(--lgreen)}
+.lc .tier{flex:1;min-width:0;background:var(--lpanel);border:1px solid #262b35;border-top:10px solid;padding:24px}
+.lc .tier .ic{font-size:52px;line-height:1.2}
+.lc .tier .t{font-size:29px;font-weight:900;margin-top:10px;word-break:keep-all}
+.lc .tier .d{font-size:21px;color:var(--lsub);margin-top:6px;line-height:1.5;word-break:keep-all}
+.lc .tl{border-left:5px solid var(--lgold);margin:20px 0 0 24px;padding-left:36px}
+.lc .ev{margin:0 0 24px;position:relative}
+.lc .ev::before{content:'';position:absolute;left:-47px;top:8px;width:18px;height:18px;border-radius:50%;
+  background:var(--lcrimson);border:4px solid var(--lbg);box-shadow:0 0 0 3px var(--lgold)}
+.lc .yr{font-size:29px;font-weight:900;color:var(--lgold);letter-spacing:.04em}
+.lc .tx{font-size:27px;line-height:1.5;color:#e5ddc9;word-break:keep-all;margin-top:2px}
+.lc .docquote{border-left:6px solid var(--lgold);padding:16px 24px;margin-top:18px;font-size:32px;line-height:1.6;
+  color:#f2ecdb;word-break:keep-all;background:rgba(232,180,90,.07)}
+.lc .docquote small{display:block;font-size:21px;color:var(--lsub);margin-top:8px;font-style:normal}
+.lc .bignum{font-size:190px;font-weight:900;color:var(--lgold);line-height:1;letter-spacing:-.02em}
+.lc .unit{font-size:52px;color:var(--lcrimson);font-weight:900;margin-left:14px}
+.lc .fanwrap{position:relative;height:520px;margin-top:34px}
+.lc .fcard{position:absolute;width:600px;background:#f5efdf;color:#20242c;padding:22px 26px;
+  box-shadow:0 18px 40px rgba(0,0,0,.65);border:1px solid #d8d0bc}
+.lc .fcard .no{font-family:monospace;font-weight:900;font-size:25px;color:#b3262f}
+.lc .fcard .t{font-size:25px;font-weight:900;margin-top:4px;line-height:1.35;word-break:keep-all}
+.lc .fcard .d{font-size:19px;color:#5a6070;margin-top:4px}
+.lc .action{display:inline-block;margin-top:26px;background:var(--lcrimson);color:#fff;font-weight:900;
+  font-size:30px;padding:18px 34px;letter-spacing:.02em}
+
 /* reveal */
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .js .rv.in{opacity:1;transform:none}
@@ -271,6 +464,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
     <a class="logo" href="#top"><span class="logo-mark"></span>insta-carousel</a>
     <div class="nav-links">
       <a href="#preview">프리뷰</a>
+      <a href="#builder">빌더</a>
       <a href="#start">시작하기</a>
       <a href="#layouts">레이아웃</a>
       <a href="#spec">규격</a>
@@ -355,11 +549,65 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
   </div>
 </section>
 
-<!-- ═══ 02 START ═══ -->
-<section id="start">
+<!-- ═══ 02 BUILDER ═══ -->
+<section id="builder">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="sec-no">02</span>
+      <h2>브라우저에서 <span class="g">직접 만들어 보세요</span></h2>
+      <p class="sec-sub">창기님 실제 프로젝트 3종 프리셋을 불러와 카드의 아키타입·제목·리드·수치를 고치면, 1080×1080 프리뷰가 곧바로 따라옵니다. 결과 JSON·캡션·출처는 그대로 복사하거나 내려받으세요.</p>
+    </div>
+
+    <div class="bld-note rv">
+      <span><b>외부 CDN 0</b> · 이 페이지 안에서만 동작</span>
+      <span>글자 예산 즉시 경고 — 리드 140자·제목 2줄</span>
+      <span>carousel.json · caption.txt · sources.txt</span>
+      <span>carousel.schema.json 대응</span>
+    </div>
+
+    <div class="presets rv" id="presetRow" role="group" aria-label="프로젝트 프리셋"></div>
+
+    <div class="bld rv">
+      <div class="bld-l">
+        <div class="bstage" id="bstage"><div class="inner" id="bcard"></div></div>
+        <div class="bpager">
+          <span class="live">● LIVE</span>
+          <button class="ar" id="bprev" aria-label="이전 카드">←</button>
+          <span class="pn" id="bpn" aria-live="polite">1 / 8</span>
+          <button class="ar" id="bnext" aria-label="다음 카드">→</button>
+          <span class="lay" id="blay">cover</span>
+        </div>
+        <div class="budget">
+          <div class="bg-stats" id="bgStats"></div>
+          <div class="bg-list" id="bgList"></div>
+        </div>
+      </div>
+      <div class="bld-r">
+        <div class="sl" id="slideList"></div>
+        <button class="sl-add" id="slideAdd">+ 카드 추가</button>
+        <div id="editBox"></div>
+        <div class="out">
+          <div class="out-head">
+            <button class="tab on" data-out="json">carousel.json</button>
+            <button class="tab" data-out="caption">caption.txt</button>
+            <button class="tab" data-out="sources">sources.txt</button>
+            <button class="cp" id="outCopy">복사</button>
+            <button class="dl" id="outDl">다운로드</button>
+          </div>
+          <pre id="outText"></pre>
+          <div class="meta" id="outMeta"></div>
+        </div>
+        <p class="renderhint">내려받은 <code>carousel.json</code>은 <code>python scripts/build_carousel.py carousel.json --outdir out</code>로 바로 렌더됩니다. 이미지 경로는 실행 폴더 기준으로 고치세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 START ═══ -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-no">03</span>
       <h2>JSON 한 파일이면 <span class="g">끝</span></h2>
       <p class="sec-sub">카드 HTML을 손으로 쓰지 않아도 됩니다. 스펙을 채우고, 검사하고, 렌더하고, 검증합니다.</p>
     </div>
@@ -384,11 +632,11 @@ python scripts/verify_output.py out/png <span class="c-k">--expect</span> 8</pre
   </div>
 </section>
 
-<!-- ═══ 03 INSTALL ═══ -->
+<!-- ═══ 04 INSTALL ═══ -->
 <section id="install">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">03</span>
+      <span class="sec-no">04</span>
       <h2>설치 <span class="g">3가지 방법</span></h2>
       <p class="sec-sub">의존성은 Python 3 + Pillow, 그리고 Chrome 또는 Edge. 그게 전부입니다.</p>
     </div>
@@ -418,11 +666,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   </div>
 </section>
 
-<!-- ═══ 04 LAYOUTS ═══ -->
+<!-- ═══ 05 LAYOUTS ═══ -->
 <section id="layouts">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">04</span>
+      <span class="sec-no">05</span>
       <h2>레이아웃 <span class="g">레퍼토리</span></h2>
       <p class="sec-sub">한 캐러셀에 서로 다른 아키타입을 3종 이상 섞으세요. 같은 틀 반복은 스와이프를 죽입니다.</p>
     </div>
@@ -479,11 +727,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   </div>
 </section>
 
-<!-- ═══ 05 SPEC ═══ -->
+<!-- ═══ 06 SPEC ═══ -->
 <section id="spec">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">05</span>
+      <span class="sec-no">06</span>
       <h2>세로 예산 <span class="g">650px</span>의 법칙</h2>
       <p class="sec-sub">카드가 넘치는 이유는 대부분 하나입니다 — 하단 안전영역을 계산하지 않은 것.</p>
     </div>
@@ -539,11 +787,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   </div>
 </section>
 
-<!-- ═══ 06 PROOF ═══ -->
+<!-- ═══ 07 PROOF ═══ -->
 <section id="proof">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">06</span>
+      <span class="sec-no">07</span>
       <h2>실전에서 <span class="g">다듬어진</span> 워크플로</h2>
       <p class="sec-sub">반복 결함(하단 겹침·세로 넘침·부정확한 출처)의 해법이 스킬에 규칙으로 박제되어 있습니다.</p>
     </div>
@@ -747,6 +995,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   document.getElementById('next').addEventListener('click', function () { go(idx + 1); });
 
   document.addEventListener('keydown', function (e) {
+    var pvSec = document.getElementById('preview');
+    if (pvSec) {
+      var pr = pvSec.getBoundingClientRect();
+      if (pr.bottom < 0 || pr.top > window.innerHeight) return;
+    }
     if (e.key === 'ArrowLeft') go(idx - 1);
     if (e.key === 'ArrowRight') go(idx + 1);
   });
@@ -835,6 +1088,1258 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   // init
   paintCaption();
   go(0);
+})();
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   실시간 캐러셀 빌더 — 프리셋 4종 · 1080×1080 라이브 프리뷰
+   외부 의존성 0. 이 파일 전체가 index.html 안에서 돕니다.
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var LAYOUTS = ['cover', 'photo', 'duo', 'panorama', 'bignum', 'timeline', 'list', 'tiers', 'quote', 'fan', 'cta'];
+  var LAYOUT_NAME = {
+    cover: 'cover — 풀블리드 커버', photo: 'photo — 사진 단독', duo: 'duo — 사진 2장',
+    panorama: 'panorama — 필름스트립', bignum: 'bignum — 빅넘버', timeline: 'timeline — 타임라인',
+    list: 'list — 기록 목록', tiers: 'tiers — 3단계 분류', quote: 'quote — 인용',
+    fan: 'fan — 부채꼴 스택', cta: 'cta — 행동 유도'
+  };
+
+  /* ─────────────── 프리셋 4종 ─────────────── */
+  var PRESETS = {
+
+    /* ① 고문서 한 장 · archive-tools */
+    archive: {
+      no: 'PRESET 01',
+      name: '고문서 한 장',
+      sub: 'archive-tools · curation_lacuna',
+      brand: '고문서 한 장 · archive-tools',
+      title: '고문서 한 장 — archive-tools 소개 캐러셀',
+      tags: [
+        '#고문서 #기록관리 #디지털아카이브 #MCP #archive_tools #빈칸추정',
+        '#한국학 #장서각 #기록유산 #공공데이터 #AI에이전트 #Claude',
+        '#큐레이션 #역사 #문화유산 #카드뉴스'
+      ].join('\n'),
+      tagsMore: [
+        '#기록발굴 #고문서한장 #탈초 #국역 #한자 #MCP서버 #모델컨텍스트프로토콜',
+        '#아카이브전시 #203편 #748건 #디지털인문학 #공공기록 #기록문화'
+      ].join('\n'),
+      sourcesDetail: [
+        '[엔드포인트] https://archive-tools.archives.ai.kr/api/mcp',
+        '  성격: 읽기 전용 원격 MCP · 도구 13종',
+        '  상태: 2026-12-04 v1.6.0 · Let\'s Encrypt 적용',
+        '',
+        '[코퍼스] 「고문서 한 장」 — 748건 · 전시 203편',
+        '  빈칸: 본문 □ 179건 · 91편 (전시 기준 756자리)',
+        '  추정: 자동 후보 363자리 · 미해결 45건(393자리) · 높음 15건',
+        '  검증: Python↔JS 808자리 불일치 0 · verify 39/39 · golden 20/20',
+        '',
+        '[인용] 康熙□(三)十八年 → 三',
+        '  근거: ⑦-d 괄호 판독 보조 (v1.6.0 신설)',
+        '  원칙: 원문의 □는 덮지 않고, 후보·근거·신뢰도만 별도 레이어로 제시'
+      ].join('\n'),
+      slides: [
+        {
+          layout: 'cover', kicker: '고문서 한 장 · 기록관리 MCP', stamp: '읽기 전용',
+          title: '748건의 고문서가\n한 번의 질의로', accent: 'last',
+          lead: '13종 도구를 원격 MCP로 여는 서버.\n**훼손된 빈칸(□)까지** 근거와 함께 되짚습니다.',
+          credit: '출처: archive-tools.archives.ai.kr/api/mcp (직접 운영)'
+        },
+        {
+          layout: 'bignum', kicker: '빈칸 추정 · curation_lacuna',
+          title: '원문은 덮지 않습니다', number: '363', unit: '자리',
+          lead: '규칙 78종·근거 8계열로 자동 후보를 세웁니다.\n미해결 **45건**은 억지로 채우지 않고 이유를 공개합니다.',
+          credit: '출처: curation_lacuna v1.6.0 (2026-12-04) · 전시 기준 756자리'
+        },
+        {
+          layout: 'list', kicker: '도구 13종', title: '질문마다 다른 문',
+          items: [
+            { no: 'curation_search', title: '코퍼스 748건 검색', sub: '편·인물·시대 조건', badge: 'open', badge_text: '열림' },
+            { no: 'curation_lacuna', title: '훼손 빈칸 추정', sub: '근거·신뢰도·미확정 경고', badge: 'half', badge_text: '검증' },
+            { no: 'curation_episode', title: '전시 203편 해설', sub: '전시 흐름 그대로', badge: 'open', badge_text: '열림' },
+            { no: 'aks_find', title: '장서각 원문 대조', sub: '원본 이미지·기술 정보', badge: 'lock', badge_text: '제한' }
+          ],
+          lead: '읽기 전용이라 원본을 건드리지 않습니다.'
+        },
+        {
+          layout: 'timeline', kicker: '만들어진 과정', title: '12월 2일 새벽의 제안',
+          events: [
+            { year: '12.02', text: '빈칸 추정 아이디어 제안' },
+            { year: '12.02', text: 'MCP 13번째 도구로 배포' },
+            { year: '12.03', text: '프롬프트 4종·리소스 2종 공개' },
+            { year: '12.04', text: 'v1.6.0 규칙 78종·후보 363자리' }
+          ],
+          lead: '제안에서 배포까지 이틀. 검증은 39/39·20/20·84/84로 매번 돌립니다.'
+        },
+        {
+          layout: 'quote', kicker: '⑦-d 괄호 판독 보조', title: '빈칸 옆에 근거를 둡니다',
+          quote: '康熙□(三)十八年',
+          source: '→ 三 · 괄호 안 판독 보조로 후보 확정',
+          lead: '**원문의 □는 그대로 둡니다.** 후보와 근거, 신뢰도만 옆에 붙여 읽는 사람이 판단하게 합니다.'
+        },
+        {
+          layout: 'cta', kicker: '직접 확인해 보세요', title: '기록은 읽는 순간\n다시 살아납니다',
+          lead: '13종 도구 · 고문서 748건 · 전시 203편.\nClaude Desktop·Cursor·HTTP 어디서든 **한 줄**로 연결합니다.',
+          action: 'archive-tools 체험하기',
+          credit: '출처: archive-tools.archives.ai.kr (v1.6.0 · 2026-12-04)'
+        }
+      ]
+    },
+
+    /* ② KoFIU 0바이트 하네스 */
+    kofiu: {
+      no: 'PRESET 02',
+      name: 'KoFIU 0바이트',
+      sub: 'kofiu-harness · 무전송 분석기',
+      brand: 'KoFIU 업무 하네스',
+      title: '0바이트 금융분석 하네스 — KoFIU 소개 캐러셀',
+      tags: [
+        '#자금세탁방지 #AML #KoFIU #이상거래 #STR #CTR #금융보안',
+        '#개인정보보호 #비식별화 #0바이트 #브라우저보안 #공공AI',
+        '#업무자동화 #규제준수 #금융정보분석원 #카드뉴스'
+      ].join('\n'),
+      tagsMore: [
+        '#특정금융정보법 #가상자산 #테러자금 #CDD #EDD #제재공시',
+        '#하네스 #에이전트 #무전송분석 #엑셀분석 #공공기관AI #디지털전환'
+      ].join('\n'),
+      sourcesDetail: [
+        '[도구] kofiu-harness · 무전송 분석기 v12',
+        '  실행: 브라우저 안에서만 (업로드·전송 0건)',
+        '  엔진: R1~R13 규칙 · 16개 룰 · 25개 임계값',
+        '  법령: 7대 금융법 63조문 · 탐지규칙 DB',
+        '',
+        '[검증]',
+        '  회귀 테스트 362/362',
+        '  5만 건 2.13초 (최적화 전 121.6초)',
+        '  6개 기관 샘플 52건 병합 → 경보 23건',
+        '  브라우저 엔진 ↔ Python CLI 1:1 일치',
+        '',
+        '[배포] ANA 스탠드얼론 · Windows/macOS/Linux ZIP 6종',
+        '  오프라인 HTML 리포트 · 10쪽 실행 가이드'
+      ].join('\n'),
+      slides: [
+        {
+          layout: 'cover', kicker: '금융정보분석원 업무 하네스', stamp: '0 bytes',
+          title: '데이터는 서버로\n가지 않습니다', accent: 'last',
+          lead: '엑셀을 브라우저 안에서만 읽고 **R1~R13**을 계산합니다.\n실행 중 네트워크 요청 **0건**, 5만 건 2.13초.'
+        },
+        {
+          layout: 'bignum', kicker: '0바이트 원칙', title: '밖으로 나간 데이터',
+          number: '0', unit: 'bytes',
+          lead: '파일은 열지도, 보내지도 않습니다.\n비식별화도 **같은 브라우저 안에서** 끝내고 복원 키는 사용자 손에 남습니다.'
+        },
+        {
+          layout: 'tiers', kicker: '3단 민감도', title: '같은 데이터, 다른 렌즈',
+          tiers: [
+            { icon: '🟢', title: '표준', desc: '경보 23건 — 기본 임계값, 일상 점검용' },
+            { icon: '🟡', title: '정밀', desc: '경보 12건 — 오탐을 줄이고 확실한 건만' },
+            { icon: '🔴', title: '광역', desc: '경보 24건 — 놓침을 줄이는 넓은 그물' }
+          ],
+          lead: '6개 기관 52건 병합 분석에서 **23건**이 잡혔습니다.'
+        },
+        {
+          layout: 'list', kicker: '탐지 규칙 R1~R13', title: '규칙은 코드로 고정',
+          items: [
+            { no: 'R1', title: '다중 은행·ATM 쪼개기', sub: '분할 인출 패턴', badge: 'open', badge_text: '구현' },
+            { no: 'R9', title: '가상계좌·간편송금 우회', sub: '다중 채널 우회', badge: 'open', badge_text: '구현' },
+            { no: 'R12', title: 'CTR 지연 보고', sub: '자체감사 항목', badge: 'half', badge_text: '감사' },
+            { no: 'R13', title: 'CDD·EDD 누락', sub: '보존기한 점검', badge: 'half', badge_text: '감사' }
+          ],
+          lead: '브라우저와 CLI가 **1:1**로 같은 답을 냅니다.'
+        },
+        {
+          layout: 'quote', kicker: '설계 지시', title: '완벽해질 때까지',
+          quote: '하네스가 잘 만들어질때까지\n끝까지 반복해서 완벽히 만들어야해',
+          source: '— 2026-12-02, 창기님 기획 지시',
+          lead: '그래서 데모가 아니라 **실무 도구**로 만들었습니다. 회귀 테스트 **362/362**.'
+        },
+        {
+          layout: 'timeline', kicker: '처리 순서', title: '가져오지 않고, 계산한다',
+          events: [
+            { year: '01', text: '엑셀·CSV 선택 — 파일은 로컬에' },
+            { year: '02', text: '개인정보 비식별화 (0바이트)' },
+            { year: '03', text: 'R1~R13 · 자금 생애주기 계산' },
+            { year: '04', text: '공문서·한글 표로 복사' }
+          ],
+          lead: '전 과정이 브라우저 메모리 안에서 끝납니다.'
+        },
+        {
+          layout: 'cta', kicker: '내일 아침 1분', title: '설치 없이,\n브라우저에서',
+          lead: 'Windows·macOS·Linux 패키지와 오프라인 HTML 리포트까지.\n부서 데이터 등급에 맞춘 **도입 카드**도 함께 나옵니다.',
+          action: '무전송 분석기 열기',
+          credit: '출처: kofiu-harness · ANA 스탠드얼론 (2026-12-04)'
+        }
+      ]
+    },
+
+    /* ③ 국가기록원 복원 사례 · archives-restore-kr */
+    restore: {
+      no: 'PRESET 03',
+      name: '기록유산 복원',
+      sub: 'archives-restore-kr · 국가기록원',
+      brand: '기록유산 복원 아카이브',
+      title: '국가기록원 복원 사례 — 인터랙티브 아카이브 캐러셀',
+      tags: [
+        '#기록유산 #국가기록원 #디지털아카이브 #복원 #보존처리 #공공데이터',
+        '#아카이브 #문화유산 #독립운동 #근현대사 #인터랙티브 #데이터시각화',
+        '#오픈소스 #Nextjs #역사 #카드뉴스'
+      ].join('\n'),
+      tagsMore: [
+        '#복원전후 #비포애프터 #타임라인 #기획전시 #교육영상 #PWA',
+        '#웹접근성 #13개언어 #공공누리 #기록관리 #사료 #역사스타그램'
+      ].join('\n'),
+      sourcesDetail: [
+        '[원자료] 국가기록원 복원 사업 공개 자료',
+        '  https://www.archives.go.kr — 복원 사례 45건',
+        '  수집: 2026-12-04 · 상세 44건 · 복원 전후 이미지 88장',
+        '',
+        '[사이트] https://projectrestore.vercel.app',
+        '  저장소: github.com/changgi/archives-restore-kr',
+        '  구성: 사례 45 · 기획전시 4 · 교육영상 8 · 13개 언어',
+        '',
+        '[카드에 쓴 사례]',
+        '  동아일보 창간호·일장기 말소지면(2009)',
+        '  세월호 수습기록물 응급복구(2017) — 113건',
+        '  김수연 홍패(1434)·김호인 교지(1450) 복원(2022)',
+        '  보성교우회보 창간호(1921)·신흥청년 창간호(1924) 복원(2025)',
+        '',
+        '[라이선스] 원자료는 국가기록원 공개 자료 — 카드 게시 시 출처 표기'
+      ].join('\n'),
+      slides: [
+        {
+          layout: 'cover', kicker: '국가기록원 복원 사례 · 인터랙티브 아카이브', stamp: '공공데이터',
+          title: '시간이 훼손한 기록을,\n기술로 되살립니다', accent: 'last',
+          lead: '복원 사례 **45건**, 복원 전후 이미지 **88장**.\n2009–2025년 타임라인을 드래그 한 번으로 비교합니다.',
+          credit: '출처: 국가기록원 복원 사업 공개 자료 · archives.go.kr'
+        },
+        {
+          layout: 'bignum', kicker: '규모', title: '17년의 복원 기록',
+          number: '45', unit: '건',
+          lead: '종이류 **38건**, 시청각 **6건** (상세 44건 기준).\n가장 오래된 사례는 2009년 일장기 말소 지면입니다.',
+          credit: '출처: 국가기록원 복원 사업 (2009–2025)'
+        },
+        {
+          layout: 'timeline', kicker: '타임라인에서 골라 봤습니다', title: '한 장씩, 되살아난 기록',
+          events: [
+            { year: '2009', text: '동아일보 일장기 말소 지면' },
+            { year: '2017', text: '세월호 수습기록물 응급복구 113건' },
+            { year: '2022', text: '김수연 홍패(1434) 등 15세기 문서' },
+            { year: '2025', text: '보성교우회보·신흥청년 창간호' }
+          ],
+          lead: '각 해의 복원 건수를 비율 바로 보여 줍니다.'
+        },
+        {
+          layout: 'duo', kicker: '복원 전 · 복원 후', title: '드래그하면 보이는 차이',
+          images: ['images/before.jpg', 'images/after.jpg'],
+          captions: ['복원 전 — 변색·얼룩·접힘', '복원 후 — 판독 가능한 상태'],
+          lead: '두 이미지를 겹치고 X좌표로 잘라 냅니다.\n키보드 **← →** 로도 같은 비교가 됩니다.',
+          credit: '출처: 국가기록원 복원 사업 공개 이미지'
+        },
+        {
+          layout: 'tiers', kicker: '어떻게 되살렸나', title: '처리 유형은 세 갈래',
+          tiers: [
+            { icon: '🗂', title: '복원', desc: '탈산·보강으로 원형 회복 — 22건' },
+            { icon: '🖨', title: '복제', desc: '원본 대신 남길 사본 제작' },
+            { icon: '🎞', title: '디지털화', desc: '필름·LP 스캔과 오디오 복원' }
+          ],
+          lead: '복원·복제가 **15건**, 나머지는 보존처리·디지털화·응급복구입니다.'
+        },
+        {
+          layout: 'list', kicker: '기획전시 4편', title: '네 개의 이야기',
+          items: [
+            { no: 'EX-01', title: '이육사 관련 기록물', sub: '시인과 독립운동', badge: 'open', badge_text: '공개' },
+            { no: 'EX-02', title: '점자로 남긴 독립운동', sub: '눈으로 읽는 저항', badge: 'open', badge_text: '공개' },
+            { no: 'EX-03', title: '광주학생항일운동 일지', sub: '1929년의 기록', badge: 'half', badge_text: '일부' },
+            { no: 'EX-04', title: '경주 계림의 기록', sub: '땅에 남은 시간', badge: 'half', badge_text: '일부' }
+          ],
+          lead: '전시마다 히어로 → 비교 → 소장품 → 원문 → 영상으로 이어집니다.'
+        },
+        {
+          layout: 'cta', kicker: '지금 탐색하기', title: '첫 장을\n넘겨 보세요',
+          lead: '13개 언어 UI · PWA 설치 · 키보드 내비게이션.\n모든 사례에 **원문 이미지와 복원 전후**가 붙어 있습니다.',
+          action: 'projectrestore.vercel.app',
+          credit: '출처: 국가기록원 · projectrestore.vercel.app'
+        }
+      ]
+    },
+
+    /* ④ 기존 샘플 8장 */
+    sample: {
+      no: 'PRESET 04',
+      name: '기존 샘플 8장',
+      sub: '8·15 광복 81주년 · NARA 필름',
+      brand: '기록발굴 프로젝트',
+      title: '8·15 광복 81주년 · 번외편 — 샘플 카드뉴스',
+      tags: [
+        '#기록발굴 #아카이브 #광복81주년 #1945 #개성',
+        '#역사사진 #근현대사 #기록물 #영상기록 #문화유산',
+        '#디지털아카이브 #사료 #역덕 #역사스타그램 #필름',
+        '#카드뉴스 #인스타카드뉴스 #기록관리 #NARA #퍼블릭도메인'
+      ].join('\n'),
+      tagsMore: [
+        '#역사공부 #한국사 #광복절 #해방 #개성시 #미군정',
+        '#다큐멘터리 #필름아카이브 #기록발굴프로젝트 #사진자료',
+        '#옛사진 #역사이야기 #아카이브연구 #공공누리'
+      ].join('\n'),
+      captionFixed: [
+        '이 필름, 본 적 있으세요?',
+        '',
+        '없을 겁니다.',
+        '한국에 소개된 적이 거의 없으니까요.',
+        '',
+        '1945년 개성.',
+        '트럭 위에서 사람들이 손수 그린 태극기를 흔듭니다.',
+        '',
+        '지금 우리가 보는 이 장면은',
+        '미 육군 통신대가 찍은 필름 한 캔에서 나왔습니다.',
+        '',
+        '🎞 원판번호 111-ADC-5280',
+        '📷 창가에 몸을 걸친 사람들',
+        '🏙 광장을 메운 인파',
+        '',
+        '한 캔 안에 하루가 통째로 들어 있습니다.',
+        '',
+        '―――',
+        '',
+        '출처: 미국 국립문서기록관리청(NARA) RG 111,',
+        '원판 111-ADC-5280 — archive.org/details/111-adc-5280',
+        '(퍼블릭 도메인, 2026. 12 확인)',
+        '',
+        '#기록발굴 #아카이브 #광복81주년 #1945 #개성',
+        '#역사사진 #근현대사 #기록물 #영상기록 #문화유산',
+        '#디지털아카이브 #사료 #역덕 #역사스타그램 #필름',
+        '#카드뉴스 #인스타카드뉴스 #기록관리 #NARA #퍼블릭도메인',
+        '',
+        '─── 릴스·스토리용 짧은 버전 ───',
+        '',
+        '이 필름, 본 적 있으세요?',
+        '1945년 개성, 손수 그린 태극기를 단 트럭.',
+        '미 육군 필름 한 캔에서 방금 꺼냈습니다. 🎞',
+        '',
+        '─── 첫 댓글 확장 해시태그 ───',
+        '',
+        '#역사공부 #한국사 #광복절 #해방 #개성시 #미군정',
+        '#다큐멘터리 #필름아카이브 #기록발굴프로젝트 #사진자료',
+        '#옛사진 #역사이야기 #아카이브연구 #공공누리'
+      ].join('\n'),
+      sourcesDetail: [
+        '[파일명] preview/img/frame_000087.jpg',
+        '  기관: 미국 국립문서기록관리청 (NARA)',
+        '  식별: RG 111, 111-ADC-5280',
+        '  원본: https://catalog.archives.gov/ (검색: 111-ADC-5280)',
+        '  사본: https://archive.org/details/111-adc-5280',
+        '  라이선스: 퍼블릭 도메인 (17 U.S.C. §105, 미 연방정부 저작물)',
+        '  확인일: 2026-12-04 · 카드: 1, 3',
+        '',
+        '[파일명] preview/img/frame_000477.jpg',
+        '  기관: 미국 국립문서기록관리청 (NARA)',
+        '  식별: RG 111, 111-ADC-5280',
+        '  라이선스: 퍼블릭 도메인 (17 U.S.C. §105)',
+        '  확인일: 2026-12-04 · 카드: 2, 3',
+        '',
+        '[파일명] preview/img/frame_000597.jpg',
+        '  기관: 미국 국립문서기록관리청 (NARA)',
+        '  식별: RG 111, 111-ADC-5280',
+        '  라이선스: 퍼블릭 도메인 (17 U.S.C. §105)',
+        '  확인일: 2026-12-04 · 카드: 3, 8',
+        '',
+        '[아이템 메타데이터] archive.org/metadata/111-adc-5280',
+        '  제목: WELCOMING AMERICANS, KAESONG, KOREA ; ALLIED MEETING US AND RUSSIA NEAR SONG-DONG, KOREA',
+        '  비고: 제목·원판번호는 카드 7의 "제목을 의심하라" 예시로 인용. 카드에 쓴 사실 서술은',
+        '        제목과 원판번호 범위 안에서만 사용했다.'
+      ].join('\n'),
+      slides: [
+        {
+          layout: 'cover', kicker: '8·15 광복 81주년 · 번외편', stamp: '실제 프레임',
+          title: '이 필름을 본 한국인은\n거의 없다', accent: 'last',
+          lead: '1945년 개성. 손수 그린 태극기와 성조기를 단 트럭 —\n**미 육군 필름 111-ADC-5280**에서 방금 꺼낸 장면입니다.',
+          image: 'preview/img/frame_000087.jpg', image_position: 'center 35%',
+          credit: '출처: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인) · archive.org 공개본'
+        },
+        {
+          layout: 'photo', kicker: '장면 ② — 창가', title: '사람들은 창틀에\n몸을 걸쳤다',
+          image: 'preview/img/frame_000477.jpg', image_height: 420,
+          caption: '개성 시내 — 트럭이 지나가자 창마다 사람이 붙었다',
+          lead: '필름은 이 장면을 **소리 없이** 담았다. 80년 뒤 우리가 보는 방식도 그래서 낯설다.',
+          credit: '출처: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인)'
+        },
+        {
+          layout: 'panorama', kicker: '장면 ③ — 같은 날', title: '한 캔에서 나온 세 컷',
+          images: ['preview/img/frame_000087.jpg', 'preview/img/frame_000477.jpg', 'preview/img/frame_000597.jpg'],
+          lead: '트럭 — 창가 — 광장.\n같은 날의 **연속된 시선**이 한 장에 펼쳐진다.',
+          credit: '출처: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인) · archive.org'
+        },
+        {
+          layout: 'bignum', kicker: '규격', title: '카드 한 장의 크기',
+          number: '1080', unit: 'px',
+          lead: '인스타 캐러셀은 1080×1080 정사각.\n하단 **150px**는 페이지번호 안전영역으로 비워 둔다 — 세로 넘침의 8할이 여기서 난다.'
+        },
+        {
+          layout: 'timeline', kicker: '8장의 서사', title: '나열이 아니라 흐름',
+          events: [
+            { year: '01', text: '커버 — 8초 안에 스와이프를 결정시키는 훅' },
+            { year: '02', text: '디테일 — 가장 작은 증거 하나를 확대' },
+            { year: '03', text: '증거 — 실물 이미지 2~4장, 카드마다 출처 한 줄' },
+            { year: '04', text: '정리 → CTA — 행동은 하나만' }
+          ]
+        },
+        {
+          layout: 'tiers', kicker: '발굴의 3단계', title: '0건도 정보입니다',
+          tiers: [
+            { icon: '🟢', title: '완전 공개', desc: '원문·고해상도까지 열람 가능. 카드에 바로 쓸 수 있다.' },
+            { icon: '🟡', title: '카탈로그만', desc: '메타데이터만 공개. 제목·생산일자는 인용 가능, 이미지는 불가.' },
+            { icon: '🔴', title: '미공개', desc: '검색 0건 ≠ 부재. 소장처 문의 대상으로 기록해 둔다.' }
+          ],
+          lead: '검색 결과의 **공개 상태**를 먼저 판정하면 헛수고가 줄어든다.'
+        },
+        {
+          layout: 'quote', kicker: '제목을 의심하라', title: '메타데이터가 먼저다',
+          quote: 'WELCOMING AMERICANS, KAESONG, KOREA ; ALLIED MEETING US AND RUSSIA NEAR SONG-DONG, KOREA',
+          source: '— NARA 원판 111-ADC-5280, 아이템 제목 (archive.org 메타데이터)',
+          lead: '제목·생산일자·원판번호가 서로 맞아떨어질 때 비로소 카드에 쓴다.\n**제목만 믿으면 틀린다.**'
+        },
+        {
+          layout: 'cta', kicker: '이제 당신 차례', title: '한 문장이면\n카드뉴스가 됩니다',
+          lead: '발굴 · 소싱 · 디자인 · 렌더 · 검수를 한 번에.\n의존성은 **Python + Pillow** 하나, 설치 3분.',
+          action: '스킬 설치하고 시작하기',
+          image: 'preview/img/frame_000597.jpg', image_position: 'center 45%',
+          credit: '샘플 이미지: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인)'
+        }
+      ]
+    }
+  };
+
+  var ORDER = ['archive', 'kofiu', 'restore', 'sample'];
+
+  /* ─────────────── 상태 ─────────────── */
+  var state = {
+    key: 'archive', slides: [], brand: '', title: '', tags: '', tagsMore: '',
+    sourcesDetail: '', captionFixed: '', sel: 0, tab: 'json', dirty: false
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('bstage'), cardEl = $('bcard'), presetRow = $('presetRow'),
+      slideList = $('slideList'), editBox = $('editBox'), outText = $('outText'),
+      outMeta = $('outMeta'), bgStats = $('bgStats'), bgList = $('bgList'),
+      bpn = $('bpn'), blay = $('blay'), toastEl = $('toast');
+  if (!stage || !cardEl) return;
+
+  /* ─────────────── 유틸 ─────────────── */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function rich(v) {
+    return esc(v).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  }
+  function stripBold(v) { return String(v == null ? '' : v).replace(/\*\*/g, ''); }
+  function creditPlain(v) { return stripBold(v).replace(/^출처\s*:\s*/, '').trim(); }
+  function titleLines(v) {
+    if (Array.isArray(v)) return v.slice();
+    v = String(v == null ? '' : v);
+    return v ? v.split('\n') : [''];
+  }
+  function num(v, d) { var n = parseInt(v, 10); return isNaN(n) ? d : n; }
+  function sentence(v, max) {
+    var s = stripBold(v).replace(/\n+/g, ' ').trim();
+    if (!s) return '';
+    var m = s.match(/^(.{4,}?[.!?。])\s/);
+    if (m) s = m[1];
+    if (s.length > (max || 70)) s = s.slice(0, (max || 70) - 1) + '…';
+    return s;
+  }
+  var toastTimer = null;
+  function say(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1800);
+  }
+
+  /* ─────────────── 카드 렌더 ─────────────── */
+  var LOCAL_IMG = {
+    'preview/img/frame_000087.jpg': 1,
+    'preview/img/frame_000477.jpg': 1,
+    'preview/img/frame_000597.jpg': 1
+  };
+
+  function img(src, tone) {
+    if (src && (LOCAL_IMG[src] || /^https?:/i.test(src) || /^data:image\//i.test(src))) {
+      return '<img src="' + esc(src) + '" alt="" style="width:100%;height:100%;object-fit:cover" ' +
+             'onerror="this.style.display=\'none\'">';
+    }
+    return '<div class="ph' + (tone ? ' ' + tone : '') + '"><span class="lbl">' +
+           esc(src || '이미지 경로를 입력하세요') + '</span></div>';
+  }
+
+  function creditHTML(v, mt) {
+    return v ? '<div class="credit" style="margin-top:' + (mt || 18) + 'px">' + rich(v) + '</div>' : '';
+  }
+
+  function chrome(ctx, pb) {
+    return '<div class="grain"></div><div class="frame"></div>' +
+      '<div class="corner c-tl"></div><div class="corner c-tr"></div>' +
+      '<div class="corner c-bl"></div><div class="corner c-br"></div>' +
+      '<div class="col"' + (pb ? ' style="padding-bottom:' + pb + 'px"' : '') + '>';
+  }
+  function foot(ctx) {
+    return '</div><div class="brand">' + rich(ctx.brand) + '</div>' +
+           '<div class="pageno">' + ctx.no + ' / ' + ctx.total + '</div>';
+  }
+
+  var R = {};
+
+  R.cover = function (s, ctx) {
+    var ls = titleLines(s.title), accent = s.accent === 'last';
+    var t = ls.map(function (line, i) {
+      var gold = (accent && i === ls.length - 1) ? ' gold' : '';
+      return '<div class="h1' + gold + '">' + rich(line) + '</div>';
+    }).join('');
+    var bg = s.image
+      ? '<img class="bgimg" src="' + esc(s.image) + '" alt="" style="object-position:' +
+        (s.image_position || 'center 30%') + ';filter:contrast(1.18) brightness(.92) sepia(.18)" ' +
+        'onerror="this.style.display=\'none\'"><div class="shade"></div>'
+      : '<div class="shade typo"></div>';
+    var stamp = s.stamp ? '<div class="stamp">' + rich(s.stamp) + '</div>' : '';
+    return bg + chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' + stamp +
+      '<div style="margin-top:auto">' + t + '<div class="divider"></div>' +
+      '<div class="lead">' + rich(s.lead) + '</div>' +
+      (s.sub ? '<div class="lead" style="font-size:27px;margin-top:14px">' + rich(s.sub) + '</div>' : '') +
+      creditHTML(s.credit) + '</div>' + foot(ctx);
+  };
+
+  R.photo = function (s, ctx) {
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:20px 0 0">' + rich(s.title) + '</div>' +
+      '<div class="shot" style="margin-top:22px">' +
+        '<div style="height:' + num(s.image_height, 430) + 'px;overflow:hidden;background:#101216">' + img(s.image) + '</div>' +
+        (s.caption ? '<div class="cap">' + rich(s.caption) + '</div>' : '') +
+      '</div>' +
+      '<div class="lead" style="margin-top:20px;font-size:27px">' + rich(s.lead) + '</div>' +
+      creditHTML(s.credit) + foot(ctx);
+  };
+
+  R.duo = function (s, ctx) {
+    var imgs = (s.images || []).slice(0, 2), caps = s.captions || [];
+    var cells = imgs.map(function (src, i) {
+      return '<div class="shot" style="flex:1;min-width:0;' + (i ? 'margin-top:26px;' : '') + '">' +
+        '<div style="height:' + num(s.image_height, 400) + 'px;overflow:hidden;background:#101216">' +
+        img(src, i === 0 ? 'mono' : '') + '</div>' +
+        (caps[i] ? '<div class="cap" style="font-size:19px">' + rich(caps[i]) + '</div>' : '') + '</div>';
+    }).join('');
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:18px 0 6px">' + rich(s.title) + '</div>' +
+      '<div style="display:flex;gap:22px;margin-top:14px">' + cells + '</div>' +
+      '<div class="lead" style="margin-top:22px;font-size:27px">' + rich(s.lead) + '</div>' +
+      creditHTML(s.credit) + foot(ctx);
+  };
+
+  R.panorama = function (s, ctx) {
+    var imgs = (s.images || []).slice(0, 4);
+    var cells = imgs.map(function (src) {
+      return '<div class="cell" style="height:' + num(s.image_height, 360) + 'px">' + img(src) + '</div>';
+    }).join('');
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:22px 0 8px">' + rich(s.title) + '</div>' +
+      '<div style="margin-top:auto;margin-bottom:auto">' +
+        '<div class="pano"><div class="row">' + cells + '</div></div>' +
+        '<div style="padding-top:30px"><div class="lead" style="font-size:29px">' + rich(s.lead) + '</div>' +
+        creditHTML(s.credit) + '</div>' +
+      '</div>' + foot(ctx);
+  };
+
+  R.bignum = function (s, ctx) {
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:24px 0 0">' + rich(s.title) + '</div>' +
+      '<div style="margin-top:auto">' +
+        '<div style="display:flex;align-items:baseline"><span class="bignum">' + rich(s.number) + '</span>' +
+        (s.unit ? '<span class="unit">' + rich(s.unit) + '</span>' : '') + '</div>' +
+        '<div class="divider" style="margin-top:26px"></div>' +
+        '<div class="lead" style="font-size:30px">' + rich(s.lead) + '</div>' +
+        creditHTML(s.credit) +
+      '</div>' + foot(ctx);
+  };
+
+  R.timeline = function (s, ctx) {
+    var evs = (s.events || []).slice(0, 5).map(function (e) {
+      return '<div class="ev"><div class="yr">' + rich(e.year) + '</div><div class="tx">' + rich(e.text) + '</div></div>';
+    }).join('');
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:20px 0 0">' + rich(s.title) + '</div>' +
+      '<div class="tl" style="margin-top:26px;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:6px">' + evs + '</div>' +
+      '<div class="lead" style="margin-top:10px;font-size:26px">' + rich(s.lead) + '</div>' + foot(ctx);
+  };
+
+  R.list = function (s, ctx) {
+    var rows = (s.items || []).slice(0, 4).map(function (it) {
+      var badge = it.badge
+        ? '<span class="badge b-' + esc(it.badge) + '">' + rich(it.badge_text || it.badge) + '</span>' : '';
+      return '<div class="reel' + (it.badge === 'lock' ? ' locked' : '') + '">' +
+        '<div class="no">' + rich(it.no) + badge + '</div>' +
+        '<div class="t">' + rich(it.title) + '</div>' +
+        '<div class="d">' + rich(it.sub) + '</div></div>';
+    }).join('');
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:20px 0 4px">' + rich(s.title) + '</div>' +
+      '<div style="margin-top:auto;margin-bottom:auto">' + rows + '</div>' +
+      '<div class="lead" style="margin-top:14px;font-size:26px">' + rich(s.lead) + '</div>' + foot(ctx);
+  };
+
+  R.tiers = function (s, ctx) {
+    var colors = ['var(--lgreen)', 'var(--lamber)', 'var(--lcrimson)'];
+    var cells = (s.tiers || []).slice(0, 3).map(function (t, i) {
+      return '<div class="tier" style="border-top-color:' + colors[i % 3] + '">' +
+        '<div class="ic">' + rich(t.icon) + '</div><div class="t">' + rich(t.title) + '</div>' +
+        '<div class="d">' + rich(t.desc) + '</div></div>';
+    }).join('');
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:20px 0 4px">' + rich(s.title) + '</div>' +
+      '<div style="margin-top:auto;margin-bottom:auto">' +
+        '<div style="display:flex;gap:18px">' + cells + '</div>' +
+        '<div class="lead" style="margin-top:26px;font-size:27px">' + rich(s.lead) + '</div>' +
+      '</div>' + foot(ctx);
+  };
+
+  R.quote = function (s, ctx) {
+    return chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:20px 0 4px">' + rich(s.title) + '</div>' +
+      '<div style="margin-top:auto">' +
+        '<div class="docquote" style="font-size:32px">' + rich(s.quote) +
+        (s.source ? '<small>' + rich(s.source) + '</small>' : '') + '</div>' +
+        '<div class="lead" style="margin-top:28px">' + rich(s.lead) + '</div>' +
+        creditHTML(s.credit) +
+      '</div>' + foot(ctx);
+  };
+
+  R.fan = function (s, ctx) {
+    var cards = (s.cards || []).slice(0, 4);
+    var steps = {
+      1: [[0, 0, -4]],
+      2: [[150, 0, -5], [0, 120, 4]],
+      3: [[215, 0, -6], [110, 110, 4], [0, 220, -3]],
+      4: [[230, 0, -6], [155, 110, 4], [78, 220, -3], [0, 320, 5]]
+    };
+    var lay = steps[cards.length] || steps[1];
+    var out = cards.map(function (c, i) {
+      var p = lay[i];
+      return '<div class="fcard" style="top:' + p[0] + 'px;left:' + p[1] + 'px;transform:rotate(' + p[2] + 'deg);z-index:' + (cards.length - i) + '">' +
+        '<div class="no">' + rich(c.no) + (c.badge ? ' <span class="badge b-lock">' + rich(c.badge) + '</span>' : '') + '</div>' +
+        '<div class="t">' + rich(c.title) + '</div><div class="d">' + rich(c.desc) + '</div></div>';
+    }).join('');
+    return chrome(ctx, 140) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div class="h2" style="margin:20px 0 6px">' + rich(s.title) + '</div>' +
+      '<div class="fanwrap">' + out + '</div>' +
+      '<div class="lead" style="margin-top:10px;font-size:26px">' + rich(s.lead) + '</div>' + foot(ctx);
+  };
+
+  R.cta = function (s, ctx) {
+    var ls = titleLines(s.title);
+    var t = ls.map(function (line, i) {
+      return '<div class="h1' + (i === ls.length - 1 ? ' gold' : '') + '">' + rich(line) + '</div>';
+    }).join('');
+    var bg = s.image
+      ? '<img class="bgimg" src="' + esc(s.image) + '" alt="" style="object-position:' +
+        (s.image_position || 'center 40%') + ';filter:contrast(1.1) brightness(.42) sepia(.15)" ' +
+        'onerror="this.style.display=\'none\'"><div class="shade" style="background:rgba(0,0,0,.28)"></div>'
+      : '<div class="shade typo"></div>';
+    return bg + chrome(ctx) +
+      '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
+      '<div style="margin-top:auto">' + t + '<div class="divider"></div>' +
+      '<div class="lead">' + rich(s.lead) + '</div>' +
+      (s.action ? '<div class="action">' + rich(s.action) + '</div>' : '') +
+      creditHTML(s.credit) + '</div>' + foot(ctx);
+  };
+
+  function renderCard() {
+    var s = state.slides[state.sel];
+    if (!s) { cardEl.innerHTML = ''; return; }
+    var fn = R[s.layout] || R.quote;
+    cardEl.innerHTML = '<div class="lc">' + fn(s, { no: state.sel + 1, total: state.slides.length, brand: state.brand }) + '</div>';
+  }
+
+  /* ─────────────── 편집 폼 ─────────────── */
+  var F = {
+    cover: ['kicker', 'title', 'lead', 'stamp', 'image', 'credit'],
+    photo: ['kicker', 'title', 'image', 'image_height', 'caption', 'lead', 'credit'],
+    duo: ['kicker', 'title', 'images', 'captions', 'lead', 'credit'],
+    panorama: ['kicker', 'title', 'images', 'lead', 'credit'],
+    bignum: ['kicker', 'title', 'number', 'unit', 'lead', 'credit'],
+    timeline: ['kicker', 'title', 'events', 'lead'],
+    list: ['kicker', 'title', 'items', 'lead'],
+    tiers: ['kicker', 'title', 'tiers', 'lead'],
+    quote: ['kicker', 'title', 'quote', 'source', 'lead', 'credit'],
+    fan: ['kicker', 'title', 'cards', 'lead'],
+    cta: ['kicker', 'title', 'lead', 'action', 'image', 'credit']
+  };
+
+  var META = {
+    kicker: { t: 'text', l: '키커', ph: '주제 배지 — 한 줄' },
+    title: { t: 'area', l: '제목', ph: '제목 — 줄바꿈으로 2줄까지' },
+    lead: { t: 'area', l: '리드', ph: '리드 — 140자 이내 권장' },
+    stamp: { t: 'text', l: '도장 문구', ph: '예: 실제 프레임' },
+    image: { t: 'text', l: '이미지 경로', ph: 'images/cover.jpg 또는 https://…' },
+    image_height: { t: 'number', l: '이미지 높이 (px)', ph: '430' },
+    caption: { t: 'text', l: '사진 캡션', ph: '무엇을 보는지 한 줄' },
+    images: { t: 'lines', l: '이미지 경로', hint: '한 줄에 하나 — 2~4장' },
+    captions: { t: 'lines', l: '캡션', hint: '이미지 순서대로 한 줄에 하나' },
+    number: { t: 'text', l: '강조 수치', ph: '363' },
+    unit: { t: 'text', l: '단위', ph: '자리 / px / 건' },
+    events: { t: 'rows', l: '이벤트', row: 'events' },
+    items: { t: 'rows', l: '행', row: 'items' },
+    tiers: { t: 'rows', l: '3열', row: 'tiers' },
+    quote: { t: 'area', l: '원문 인용', ph: '원문을 그대로 — 실증된 것만' },
+    source: { t: 'text', l: '인용 출처', ph: '— NARA 원판 111-ADC-5280' },
+    cards: { t: 'rows', l: '카드', row: 'cards' },
+    action: { t: 'text', l: '행동 버튼', ph: '스킬 설치하고 시작하기' }
+  };
+
+  var ROWS = {
+    events: { max: 5, cols: [{ c: 'year', ph: '연도/단계', cls: 'w' }, { c: 'text', ph: '무슨 일이 있었나' }] },
+    items: { max: 4, cols: [{ c: 'no', ph: '식별번호', cls: 'w' }, { c: 'title', ph: '제목' }, { c: 'sub', ph: '부제' }, { c: 'badge', type: 'select', opts: [['', '—'], ['open', '공개'], ['half', '부분'], ['lock', '비공개']] }] },
+    tiers: { max: 3, cols: [{ c: 'icon', ph: '🟢', cls: 'xs' }, { c: 'title', ph: '제목' }, { c: 'desc', ph: '설명' }] },
+    cards: { max: 4, cols: [{ c: 'no', ph: 'ID-001', cls: 'w' }, { c: 'title', ph: '제목' }, { c: 'desc', ph: '부가 정보' }] }
+  };
+
+  var BLANK = {
+    events: function () { return { year: '', text: '' }; },
+    items: function () { return { no: '', title: '', sub: '' }; },
+    tiers: function () { return { icon: '', title: '', desc: '' }; },
+    cards: function () { return { no: '', title: '', desc: '' }; }
+  };
+
+  function counterText(k, s) {
+    if (k === 'lead') {
+      var n = stripBold(s.lead).length;
+      return { text: n + ' / 140자', over: n > 140 };
+    }
+    if (k === 'title') {
+      var c = titleLines(s.title).filter(function (x) { return String(x).trim() !== ''; }).length;
+      return { text: c + '줄', over: c > 2 };
+    }
+    return { text: '', over: false };
+  }
+
+  function fieldHTML(k, s) {
+    var m = META[k];
+    if (!m) return '';
+    var h = '<div class="fld">';
+    if (m.t === 'rows') return rowsHTML(k, s);
+    if (m.t === 'lines') {
+      var lv = (s[k] || []).join('\n');
+      h += '<label>' + m.l + '</label>' +
+        '<textarea data-k="' + k + '" data-lines="1" placeholder="' + esc(m.ph || '') + '" style="min-height:66px">' + esc(lv) + '</textarea>';
+    } else if (m.t === 'area') {
+      var v = k === 'title' ? titleLines(s[k]).join('\n') : (s[k] == null ? '' : s[k]);
+      var c = counterText(k, s);
+      h += '<label>' + m.l + '<span class="cnt' + (c.over ? ' over' : '') + '" data-cnt="' + k + '">' + c.text + '</span></label>' +
+        '<textarea data-k="' + k + '" placeholder="' + esc(m.ph || '') + '">' + esc(v) + '</textarea>';
+    } else {
+      h += '<label>' + m.l + '</label>' +
+        '<input type="' + (m.t === 'number' ? 'number' : 'text') + '" data-k="' + k + '" value="' +
+        esc(s[k] == null ? '' : s[k]) + '" placeholder="' + esc(m.ph || '') + '">';
+    }
+    if (m.hint) h += '<div class="hint">' + m.hint + '</div>';
+    return h + '</div>';
+  }
+
+  function rowsHTML(k, s) {
+    var cfg = ROWS[k], arr = s[k] || [];
+    var h = '<div class="fld"><label>' + META[k].l +
+      '<span class="cnt">' + arr.length + ' / ' + cfg.max + '</span></label>';
+    arr.forEach(function (it, i) {
+      h += '<div class="rrow">';
+      cfg.cols.forEach(function (c) {
+        if (c.type === 'select') {
+          h += '<select data-k="' + k + '" data-i="' + i + '" data-c="' + c.c + '">' +
+            c.opts.map(function (o) {
+              return '<option value="' + o[0] + '"' + (String(it[c.c] || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+            }).join('') + '</select>';
+        } else {
+          h += '<input type="text" class="' + (c.cls || '') + '" data-k="' + k + '" data-i="' + i +
+            '" data-c="' + c.c + '" value="' + esc(it[c.c] == null ? '' : it[c.c]) + '" placeholder="' + esc(c.ph || '') + '">';
+        }
+      });
+      h += '<button class="x" data-act="delrow" data-k="' + k + '" data-i="' + i + '" aria-label="행 삭제">✕</button></div>';
+    });
+    if (arr.length < cfg.max) h += '<button class="radd" data-act="addrow" data-k="' + k + '">+ 행 추가</button>';
+    return h + '</div>';
+  }
+
+  function renderEditor() {
+    var s = state.slides[state.sel];
+    if (!s) { editBox.innerHTML = ''; return; }
+    var h = '<div class="ed"><div class="ed-head"><span class="no">' + pad(state.sel + 1) + '</span>' +
+      '<span class="lb">카드 편집</span>' +
+      '<select id="laySel" aria-label="아키타입">' +
+      LAYOUTS.map(function (k) {
+        return '<option value="' + k + '"' + (s.layout === k ? ' selected' : '') + '>' + LAYOUT_NAME[k] + '</option>';
+      }).join('') + '</select></div>';
+    (F[s.layout] || []).forEach(function (k) { h += fieldHTML(k, s); });
+    editBox.innerHTML = h + '</div>';
+  }
+
+  /* ─────────────── 슬라이드 목록 ─────────────── */
+  function renderList() {
+    slideList.innerHTML = state.slides.map(function (s, i) {
+      var raw = titleLines(s.title).join(' ').replace(/\*\*/g, '').trim();
+      var t = raw || LAYOUT_NAME[s.layout].split(' — ')[0];
+      return '<div class="sl-row' + (i === state.sel ? ' on' : '') + '" data-i="' + i + '">' +
+        '<span class="n">' + pad(i + 1) + '</span>' +
+        '<span class="a">' + s.layout + '</span>' +
+        '<span class="t">' + esc(t) + '</span>' +
+        '<button class="mv" data-act="up" data-i="' + i + '" aria-label="위로">↑</button>' +
+        '<button class="mv" data-act="down" data-i="' + i + '" aria-label="아래로">↓</button>' +
+        '<button class="mv" data-act="del" data-i="' + i + '" aria-label="이 카드 삭제">✕</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function updateListRow(i) {
+    var s = state.slides[i];
+    var row = slideList.querySelector('.sl-row[data-i="' + i + '"]');
+    if (!row || !s) return;
+    var raw = titleLines(s.title).join(' ').replace(/\*\*/g, '').trim();
+    row.querySelector('.t').textContent = raw || LAYOUT_NAME[s.layout].split(' — ')[0];
+    row.querySelector('.a').textContent = s.layout;
+  }
+
+  /* ─────────────── 예산 검사 ─────────────── */
+  function audit() {
+    var n = state.slides.length, warns = [], kinds = {}, maxLead = 0, maxLeadCard = 0;
+    if (n < 6) warns.push('카드 ' + n + '장 — 인스타 캐러셀은 6~10장이 표준입니다');
+    if (n > 10) warns.push('카드 ' + n + '장 — 최대 10장, 서사를 병합하세요');
+    state.slides.forEach(function (s, i) {
+      kinds[s.layout] = 1;
+      var lead = stripBold(s.lead);
+      if (lead.length > maxLead) { maxLead = lead.length; maxLeadCard = i + 1; }
+      if (lead.length > 140) warns.push((i + 1) + '번 카드 리드 ' + lead.length + '자 — 140자 초과');
+      var tl = titleLines(s.title).filter(function (x) { return String(x).trim() !== ''; });
+      if (tl.length > 2) warns.push((i + 1) + '번 카드 제목 ' + tl.length + '줄 — 2줄 초과');
+      var imgs = [];
+      if (s.image) imgs.push(s.image);
+      (s.images || []).forEach(function (x) { imgs.push(x); });
+      if (imgs.length && !s.credit && s.layout !== 'cta') {
+        warns.push((i + 1) + '번 카드 이미지에 출처(credit)가 없습니다');
+      }
+    });
+    var k = Object.keys(kinds).length;
+    if (k < 3) warns.push('아키타입 ' + k + '종 — 3종 이상 섞어야 스와이프가 삽니다');
+    return { n: n, kinds: k, maxLead: maxLead, maxLeadCard: maxLeadCard, warns: warns };
+  }
+
+  function renderBudget() {
+    var a = audit();
+    bgStats.innerHTML =
+      '<div class="bg-stat"><b' + (a.n > 10 ? ' class="bad"' : '') + '>' + a.n + '<span style="font-size:11px;color:var(--sub2)"> / 10</span></b><span>카드</span></div>' +
+      '<div class="bg-stat"><b>' + a.kinds + '종</b><span>아키타입</span></div>' +
+      '<div class="bg-stat"><b>' + a.maxLead + '<span style="font-size:11px;color:var(--sub2)"> 자</span></b><span>최대 리드' + (a.maxLeadCard ? ' · ' + pad(a.maxLeadCard) : '') + '</span></div>' +
+      '<div class="bg-stat"><b' + (a.warns.length ? ' class="bad"' : '') + '>' + a.warns.length + '</b><span>경고</span></div>';
+    if (!a.warns.length) {
+      bgList.innerHTML = '<span class="ok">✓ 예산 안입니다 — 렌더 전 --check 기준을 통과하는 구성</span>';
+    } else {
+      bgList.innerHTML = a.warns.slice(0, 6).map(function (w) {
+        return '<span class="w">' + esc(w) + '</span>';
+      }).join('');
+    }
+  }
+
+  /* ─────────────── 출력물 ─────────────── */
+  var KEEP = {
+    cover: ['layout', 'kicker', 'stamp', 'title', 'accent', 'lead', 'sub', 'image', 'image_position', 'credit'],
+    photo: ['layout', 'kicker', 'title', 'image', 'image_height', 'caption', 'lead', 'credit'],
+    duo: ['layout', 'kicker', 'title', 'images', 'captions', 'image_height', 'lead', 'credit'],
+    panorama: ['layout', 'kicker', 'title', 'images', 'image_height', 'lead', 'credit'],
+    bignum: ['layout', 'kicker', 'title', 'number', 'unit', 'lead', 'credit'],
+    timeline: ['layout', 'kicker', 'title', 'events', 'lead'],
+    list: ['layout', 'kicker', 'title', 'items', 'lead'],
+    tiers: ['layout', 'kicker', 'title', 'tiers', 'lead'],
+    quote: ['layout', 'kicker', 'title', 'quote', 'source', 'lead', 'credit'],
+    fan: ['layout', 'kicker', 'title', 'cards', 'lead'],
+    cta: ['layout', 'kicker', 'title', 'lead', 'action', 'image', 'image_position', 'credit']
+  };
+
+  function cleanSlide(s) {
+    var keys = KEEP[s.layout] || ['layout'], o = {};
+    keys.forEach(function (k) {
+      var v = s[k];
+      if (v == null || v === '') return;
+      if (Array.isArray(v) && !v.length) return;
+      if (k === 'image_height') { v = parseInt(v, 10); if (isNaN(v)) return; }
+      if (k === 'title' && !titleLines(v).join('').trim()) return;
+      if (k === 'items') {
+        v = v.filter(function (it) { return it && String(it.no || '').trim() && String(it.title || '').trim(); });
+        if (!v.length) return;
+      }
+      if (k === 'events') {
+        v = v.filter(function (it) { return it && (String(it.year || '').trim() || String(it.text || '').trim()); });
+        if (!v.length) return;
+      }
+      if (k === 'cards') {
+        v = v.filter(function (it) { return it && Object.keys(it).some(function (x) { return String(it[x] || '').trim(); }); });
+        if (!v.length) return;
+      }
+      o[k] = v;
+    });
+    return o;
+  }
+
+  function specText() {
+    var spec = { title: state.title, brand: state.brand, size: '1080x1080', theme: {} };
+    spec.slides = state.slides.map(cleanSlide);
+    return JSON.stringify(spec, null, 2);
+  }
+
+  function buildCaption() {
+    if (state.captionFixed) return state.captionFixed;
+    var sl = state.slides, cover = sl[0] || {}, last = sl[sl.length - 1] || {};
+    var hook = titleLines(cover.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+    var out = '─── 본문 캡션 ───\n\n';
+    if (hook) out += hook + '\n\n';
+    if (cover.lead) out += stripBold(cover.lead) + '\n\n';
+    var mids = sl.slice(1, -1).filter(function (s) {
+      return titleLines(s.title).join('').trim() || s.lead;
+    }).slice(0, 4);
+    mids.forEach(function (s) {
+      var t = titleLines(s.title).map(stripBold).join(' ').trim();
+      var d = sentence(s.lead, 72);
+      out += '· ' + (t || d) + '\n';
+      if (t && d) out += '  ' + d + '\n';
+      out += '\n';
+    });
+    var cr = last.credit || cover.credit || '';
+    out += '―――\n\n';
+    if (cr) out += '출처: ' + creditPlain(cr) + '\n\n';
+    if (state.tags) out += state.tags + '\n\n';
+    out += '─── 릴스·스토리용 짧은 버전 ───\n\n';
+    if (hook) out += hook + '\n';
+    var l1 = sentence(cover.lead, 58);
+    if (l1 && l1 !== hook) out += l1 + '\n';
+    var l2 = sentence(last.title ? titleLines(last.title).join(' ') : last.lead, 58);
+    if (l2) out += l2 + '\n';
+    out += '\n─── 첫 댓글 확장 해시태그 ───\n\n' + (state.tagsMore || '');
+    return out;
+  }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function buildSources() {
+    var out = '[' + (state.brand || 'carousel') + ' — 캐러셀 ' + state.slides.length + '장 출처 기록]\n';
+    out += '기준일: ' + today() + '\n\n── 카드별 표기 ──\n';
+    state.slides.forEach(function (s, i) {
+      var t = titleLines(s.title).map(stripBold).join(' ').trim() || LAYOUT_NAME[s.layout].split(' — ')[0];
+      out += '[카드 ' + (i + 1) + '] ' + s.layout + ' — ' + t + '\n';
+      out += '  표기: ' + (s.credit ? creditPlain(s.credit) : '출처 표기 없음') + '\n';
+      var imgs = [];
+      if (s.image) imgs.push(s.image);
+      (s.images || []).forEach(function (x) { imgs.push(x); });
+      if (imgs.length) out += '  이미지: ' + imgs.join(', ') + '\n';
+      out += '\n';
+    });
+    out += '── 원출처 상세 ──\n' + (state.sourcesDetail || '');
+    return out;
+  }
+
+  var outTimer = null;
+  function scheduleOut() {
+    clearTimeout(outTimer);
+    outTimer = setTimeout(renderOut, 160);
+  }
+
+  function renderOut() {
+    var txt = state.tab === 'json' ? specText() : state.tab === 'caption' ? buildCaption() : buildSources();
+    outText.textContent = txt;
+    var lines = txt.split('\n').length;
+    var info = state.tab === 'json'
+      ? lines + '줄 · ' + txt.length.toLocaleString() + '자 · schema/carousel.schema.json'
+      : state.tab === 'caption' ? lines + '줄 · 인스타 본문 + 릴스 + 해시태그'
+      : lines + '줄 · 카드별 표기 + 원출처';
+    outMeta.textContent = info;
+  }
+
+  /* ─────────────── 프리셋 ─────────────── */
+  function renderPresets() {
+    presetRow.innerHTML = ORDER.map(function (k) {
+      var p = PRESETS[k];
+      return '<button class="preset' + (k === state.key ? ' on' : '') + '" data-p="' + k + '" aria-pressed="' + (k === state.key) + '">' +
+        '<span class="pn">' + p.no + '</span>' +
+        '<span class="pt">' + p.name + '</span>' +
+        '<span class="ps">' + p.sub + '</span></button>';
+    }).join('');
+  }
+
+  function loadPreset(key, quiet) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.key = key;
+    state.slides = JSON.parse(JSON.stringify(p.slides));
+    state.brand = p.brand;
+    state.title = p.title;
+    state.tags = p.tags;
+    state.tagsMore = p.tagsMore;
+    state.sourcesDetail = p.sourcesDetail;
+    state.captionFixed = p.captionFixed || '';
+    state.sel = 0;
+    state.dirty = false;
+    Array.prototype.forEach.call(presetRow.children, function (b) {
+      var on = b.getAttribute('data-p') === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderList();
+    renderEditor();
+    renderCard();
+    renderBudget();
+    renderOut();
+    updatePager();
+    if (!quiet) say(p.name + ' 프리셋을 불러왔습니다');
+  }
+
+  function updatePager() {
+    bpn.textContent = (state.sel + 1) + ' / ' + state.slides.length;
+    blay.textContent = state.slides[state.sel] ? state.slides[state.sel].layout : '';
+  }
+
+  function goto(n) {
+    if (!state.slides.length) return;
+    state.sel = (n + state.slides.length) % state.slides.length;
+    renderList();
+    renderEditor();
+    renderCard();
+    updatePager();
+    var row = slideList.querySelector('.sl-row[data-i="' + state.sel + '"]');
+    if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
+  }
+
+  /* ─────────────── 이벤트 ─────────────── */
+  presetRow.addEventListener('click', function (e) {
+    var b = e.target.closest('.preset');
+    if (!b) return;
+    var k = b.getAttribute('data-p');
+    if (k === state.key) return;
+    if (state.dirty && !window.confirm('지금 편집한 내용이 사라집니다. 프리셋을 바꿀까요?')) return;
+    loadPreset(k);
+  });
+
+  slideList.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (btn) {
+      var act = btn.getAttribute('data-act'), i = +btn.getAttribute('data-i');
+      if (act === 'up' && i > 0) {
+        var a = state.slides.splice(i, 1)[0];
+        state.slides.splice(i - 1, 0, a);
+        state.sel = i - 1;
+      } else if (act === 'down' && i < state.slides.length - 1) {
+        var b = state.slides.splice(i, 1)[0];
+        state.slides.splice(i + 1, 0, b);
+        state.sel = i + 1;
+      } else if (act === 'del') {
+        if (state.slides.length <= 1) { say('카드는 최소 1장 남겨야 합니다'); return; }
+        state.slides.splice(i, 1);
+        state.sel = Math.min(state.sel, state.slides.length - 1);
+      }
+      state.dirty = true;
+      renderList(); renderEditor(); renderCard(); renderBudget(); scheduleOut(); updatePager();
+      return;
+    }
+    var row = e.target.closest('.sl-row');
+    if (!row) return;
+    state.sel = +row.getAttribute('data-i');
+    renderList(); renderEditor(); renderCard(); updatePager();
+  });
+
+  $('slideAdd').addEventListener('click', function () {
+    if (state.slides.length >= 10) { say('인스타 캐러셀은 최대 10장입니다'); return; }
+    var s = {
+      layout: 'quote', kicker: '새 카드', title: '제목을 적으세요',
+      quote: '인용문을 입력하세요', source: '— 출처',
+      lead: '리드를 적으세요.'
+    };
+    state.slides.push(s);
+    state.sel = state.slides.length - 1;
+    state.dirty = true;
+    renderList(); renderEditor(); renderCard(); renderBudget(); scheduleOut(); updatePager();
+    say('카드를 추가했습니다 — 아키타입을 골라 보세요');
+  });
+
+  var NEED = {
+    cover: ['kicker', 'title', 'lead'], photo: ['image', 'title'], duo: ['images'], panorama: ['images'],
+    bignum: ['number'], timeline: ['events'], list: ['items'], tiers: ['tiers'], quote: ['quote'], fan: ['cards'], cta: ['title']
+  };
+
+  function ensureShape(s) {
+    (NEED[s.layout] || []).forEach(function (k) {
+      if (k === 'events') { if (!s.events || !s.events.length) s.events = [{ year: '01', text: '내용을 입력하세요' }]; return; }
+      if (k === 'items') { if (!s.items || !s.items.length) s.items = [{ no: 'ID-001', title: '제목', sub: '부제' }]; return; }
+      if (k === 'tiers') {
+        if (!s.tiers || s.tiers.length !== 3) s.tiers = [
+          { icon: '🟢', title: '1단계', desc: '설명' },
+          { icon: '🟡', title: '2단계', desc: '설명' },
+          { icon: '🔴', title: '3단계', desc: '설명' }
+        ];
+        return;
+      }
+      if (k === 'cards') { if (!s.cards || !s.cards.length) s.cards = [{ no: 'ID-001', title: '제목', desc: '부가 정보' }]; return; }
+      if (k === 'images') { if (!s.images || !s.images.length) s.images = ['images/a.jpg', 'images/b.jpg']; return; }
+      if (!s[k]) s[k] = k === 'number' ? '0' : k === 'image' ? 'images/photo.jpg' : k === 'quote' ? '인용문을 입력하세요' : '내용을 입력하세요';
+    });
+    if (s.layout === 'cover' && !s.accent) s.accent = 'last';
+    if (s.layout === 'cta') s.accent = undefined;
+  }
+
+  function applyField(el) {
+    var k = el.getAttribute('data-k');
+    if (!k) return;
+    var s = state.slides[state.sel];
+    if (!s) return;
+    var i = el.getAttribute('data-i'), c = el.getAttribute('data-c');
+    if (i !== null) {
+      i = +i;
+      if (!s[k]) s[k] = [];
+      if (!s[k][i]) s[k][i] = {};
+      s[k][i][c] = el.value;
+    } else if (el.getAttribute('data-lines')) {
+      s[k] = el.value.split('\n').map(function (x) { return x.replace(/\s+$/, ''); })
+        .filter(function (x) { return x.trim() !== ''; });
+    } else {
+      s[k] = el.value;
+    }
+    state.dirty = true;
+    renderCard();
+    updateListRow(state.sel);
+    renderBudget();
+    scheduleOut();
+    var cnt = editBox.querySelector('[data-cnt="' + k + '"]');
+    if (cnt) {
+      var ct = counterText(k, s);
+      cnt.textContent = ct.text;
+      cnt.classList.toggle('over', ct.over);
+    }
+  }
+
+  editBox.addEventListener('input', function (e) { applyField(e.target); });
+  editBox.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.id === 'laySel') {
+      var s = state.slides[state.sel];
+      if (!s) return;
+      s.layout = el.value;
+      ensureShape(s);
+      state.dirty = true;
+      renderList(); renderEditor(); renderCard(); renderBudget(); scheduleOut(); updatePager();
+      return;
+    }
+    if (el.tagName === 'SELECT' && el.getAttribute('data-k')) applyField(el);
+  });
+
+  editBox.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var act = b.getAttribute('data-act'), k = b.getAttribute('data-k'), i = +b.getAttribute('data-i');
+    var s = state.slides[state.sel];
+    if (!s) return;
+    if (act === 'addrow') {
+      if (!s[k]) s[k] = [];
+      if (s[k].length >= ROWS[k].max) return;
+      s[k].push(BLANK[k]());
+    } else if (act === 'delrow') {
+      s[k].splice(i, 1);
+      if (!s[k].length) s[k].push(BLANK[k]());
+    } else return;
+    state.dirty = true;
+    renderEditor(); renderCard(); renderBudget(); scheduleOut();
+  });
+
+  $('bprev').addEventListener('click', function () { goto(state.sel - 1); });
+  $('bnext').addEventListener('click', function () { goto(state.sel + 1); });
+  document.addEventListener('keydown', function (e) {
+    var sec = document.getElementById('builder');
+    if (!sec) return;
+    var r = sec.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (e.key === 'ArrowLeft') goto(state.sel - 1);
+    if (e.key === 'ArrowRight') goto(state.sel + 1);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.out-head .tab'), function (t) {
+    t.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.out-head .tab'), function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+      state.tab = t.getAttribute('data-out');
+      renderOut();
+    });
+  });
+
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      say(ok ? '복사했습니다' : '복사 실패 — 직접 선택해 주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say('복사했습니다'); }, fallback);
+    } else fallback();
+  }
+
+  $('outCopy').addEventListener('click', function () { copyText(outText.textContent); });
+
+  function download(name, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+  }
+
+  $('outDl').addEventListener('click', function () {
+    var name = state.tab === 'json' ? 'carousel.json' : state.tab === 'caption' ? 'caption.txt' : 'sources.txt';
+    download(name, outText.textContent, state.tab === 'json' ? 'application/json;charset=utf-8' : 'text/plain;charset=utf-8');
+    say(name + ' 다운로드');
+  });
+
+  /* ─────────────── 스케일 ─────────────── */
+  function fit() {
+    var w = stage.clientWidth;
+    if (w) cardEl.style.transform = 'scale(' + (w / 1080) + ')';
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+
+  /* ─────────────── 시작 ─────────────── */
+  renderPresets();
+  loadPreset('archive', true);
+  fit();
+  setTimeout(fit, 60);
 })();
 </script>
 </body>

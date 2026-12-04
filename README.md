@@ -16,7 +16,7 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 | ![cover](docs/showcase_01_cover.png) | ![pano](docs/showcase_02_pano.png) | ![map](docs/showcase_03_map.png) |
 
 ▶ **[웹에서 실제 출력 8장을 넘겨 보기 → changgi.github.io/insta-carousel-skill](https://changgi.github.io/insta-carousel-skill/)**
-슬라이드 넘기기 · 캡션 복사 · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
+슬라이드 넘기기 · **브라우저 내 실시간 빌더(프리셋 4종)** · 캡션 복사 · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
 
 ## 특징
 
@@ -34,6 +34,10 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 - **JSON 스펙 빌더** (`scripts/build_carousel.py`) — HTML을 손으로 쓰지 않고
   `carousel.json` 하나로 8장을 조립. 렌더 전 `--check`가 장수·필수 필드·텍스트 예산·
   출처 누락을 잡아냅니다 (`schema/carousel.schema.json`)
+- **브라우저 내 실시간 빌더** (페이지 02번 섹션) — 프로젝트 프리셋 4종을 불러와
+  아키타입·제목·리드·강조 수치를 고치면 1080×1080 프리뷰가 즉시 바뀌고, 리드 140자
+  예산을 바로 경고합니다. 완성된 `carousel.json` · `caption.txt` · `sources.txt`를
+  복사·다운로드하면 그대로 `build_carousel.py`에 넣을 수 있습니다(외부 CDN 0)
 - **규격 검증기** (`scripts/verify_output.py`) — 1080×1080 픽셀·장수·빈 카드·중복 카드·
   캡션/출처 동반 여부를 한 번에 확인
 - **후킹형 캡션 가이드** (`references/copywriting.md`) — 한 줄 한 호흡 리듬, 훅 공식 4종, 표준 출처 표기
