@@ -270,6 +270,11 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 
 .bld{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,2.6vw,34px);align-items:start}
 .bld-r{min-width:0}
+.deck{margin-bottom:12px;border:1px solid var(--line2);background:var(--panel);padding:9px 11px}
+.deck label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:10px;letter-spacing:.12em;color:var(--sub2);font-weight:800;margin-bottom:5px}
+.deck label span{letter-spacing:0;font-weight:400;font-size:9.5px;color:#5c6270}
+.deck input{width:100%;background:#08090d;border:1px solid var(--line2);color:var(--cream);font-family:inherit;font-size:12.5px;padding:7px 9px;border-radius:2px}
+.deck input:focus{outline:none;border-color:var(--gold)}
 .bld-l{position:sticky;top:76px;min-width:0}
 .bstage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000;
   border:1px solid rgba(232,180,90,.3);box-shadow:0 22px 50px rgba(0,0,0,.55)}
@@ -297,8 +302,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .bg-list .w{display:block;color:#f0b9a6}
 .bg-list .w::before{content:'⚠ ';color:var(--crimson)}
 
-.sl{border:1px solid var(--line2);background:var(--panel);margin-bottom:16px;max-height:270px;overflow:auto}
-.sl-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.045);cursor:pointer;
+.sl{border:1px solid var(--line2);background:var(--panel);margin-bottom:16px;max-height:270px;overflow:auto}.sl-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.045);cursor:pointer;
   transition:background .14s}
 .sl-row:last-child{border-bottom:none}
 .sl-row:hover{background:rgba(255,255,255,.035)}
@@ -314,8 +318,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
   font-family:inherit;font-size:12px;font-weight:800;padding:9px;cursor:pointer;margin-bottom:16px}
 .sl-add:hover{background:rgba(232,180,90,.07)}
 
-.ed{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));padding:16px 18px 18px}
-.ed-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.ed{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));padding:16px 18px 18px}.ed-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
 .ed-head .no{font-family:var(--mono);font-size:12px;color:var(--crimson);letter-spacing:.1em;font-weight:700}
 .ed-head .lb{font-size:11px;color:var(--sub2);letter-spacing:.1em;font-weight:800}
 .ed-head select{margin-left:auto;background:#0a0c11;border:1px solid var(--line);color:var(--gold);
@@ -583,6 +586,10 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
         </div>
       </div>
       <div class="bld-r">
+        <div class="deck">
+          <label for="brandIn">브랜드 <span>모든 카드 하단에 고정</span></label>
+          <input id="brandIn" type="text" placeholder="브랜드명" autocomplete="off">
+        </div>
         <div class="sl" id="slideList"></div>
         <button class="sl-add" id="slideAdd">+ 카드 추가</button>
         <div id="editBox"></div>
@@ -1522,7 +1529,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   var stage = $('bstage'), cardEl = $('bcard'), presetRow = $('presetRow'),
       slideList = $('slideList'), editBox = $('editBox'), outText = $('outText'),
       outMeta = $('outMeta'), bgStats = $('bgStats'), bgList = $('bgList'),
-      bpn = $('bpn'), blay = $('blay'), toastEl = $('toast');
+      bpn = $('bpn'), blay = $('blay'), toastEl = $('toast'), brandIn = $('brandIn');
   if (!stage || !cardEl) return;
 
   /* ─────────────── 유틸 ─────────────── */
@@ -2097,6 +2104,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     state.captionFixed = p.captionFixed || '';
     state.sel = 0;
     state.dirty = false;
+    if (brandIn) brandIn.value = state.brand;
     Array.prototype.forEach.call(presetRow.children, function (b) {
       var on = b.getAttribute('data-p') === key;
       b.classList.toggle('on', on);
@@ -2264,6 +2272,13 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     } else return;
     state.dirty = true;
     renderEditor(); renderCard(); renderBudget(); scheduleOut();
+  });
+
+  if (brandIn) brandIn.addEventListener('input', function () {
+    state.brand = brandIn.value;
+    state.dirty = true;
+    renderCard();
+    scheduleOut();
   });
 
   $('bprev').addEventListener('click', function () { goto(state.sel - 1); });
