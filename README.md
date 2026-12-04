@@ -15,6 +15,9 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 |---|---|---|
 | ![cover](docs/showcase_01_cover.png) | ![pano](docs/showcase_02_pano.png) | ![map](docs/showcase_03_map.png) |
 
+▶ **[웹에서 실제 출력 8장을 넘겨 보기 → changgi.github.io/insta-carousel-skill](https://changgi.github.io/insta-carousel-skill/)**
+슬라이드 넘기기 · 캡션 복사 · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
+
 ## 특징
 
 - **발굴조사 내장** (`references/discovery.md`) — 표기 변형 병렬 투입 · 교차검색 ·
@@ -27,7 +30,12 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
   하단 안전영역으로 텍스트 겹침 구조적 방지
 - **원커맨드 렌더러** (`scripts/make_carousel.py`) — `{{img:...}}` 토큰 base64 임베드
   → 카드 분리 → Chrome/Edge 헤드리스 캡처 → 크기 검증. `--only`(부분 재렌더) ·
-  `--expect N`(장수 보증) · `--size 1080x1350`
+  `--expect N`(장수 보증) · `--size 1080x1350` · `--no-sandbox`(컨테이너·CI)
+- **JSON 스펙 빌더** (`scripts/build_carousel.py`) — HTML을 손으로 쓰지 않고
+  `carousel.json` 하나로 8장을 조립. 렌더 전 `--check`가 장수·필수 필드·텍스트 예산·
+  출처 누락을 잡아냅니다 (`schema/carousel.schema.json`)
+- **규격 검증기** (`scripts/verify_output.py`) — 1080×1080 픽셀·장수·빈 카드·중복 카드·
+  캡션/출처 동반 여부를 한 번에 확인
 - **후킹형 캡션 가이드** (`references/copywriting.md`) — 한 줄 한 호흡 리듬, 훅 공식 4종, 표준 출처 표기
 
 ## 설치
@@ -45,12 +53,52 @@ git clone https://github.com/changgi/insta-carousel-skill 내프로젝트/.claud
 
 의존성: Python 3 + Pillow, Chrome 또는 Edge.
 
+## JSON 스펙으로 만들기 (권장)
+
+카드 HTML을 직접 쓰지 않아도 됩니다. 스펙 한 파일이면 8장이 나옵니다.
+
+```bash
+# 1) 스펙 검사 — 넘침·누락을 렌더 전에 잡는다
+python scripts/build_carousel.py examples/sample_carousel.json --check
+
+# 2) 카드 HTML 생성 + PNG 렌더 (8장 보증)
+python scripts/build_carousel.py examples/sample_carousel.json --outdir out
+
+# 3) 규격 검증 — 1080×1080 · 장수 · 빈 카드 · 중복
+python scripts/verify_output.py out/png --expect 8
+```
+
+```json
+{
+  "brand": "기록발굴 프로젝트",
+  "slides": [
+    { "layout": "cover", "kicker": "8·15 광복 81주년", "title": ["이 필름을 본 한국인은", "거의 없다"],
+      "accent": "last", "lead": "**111-ADC-5280**에서 방금 꺼낸 장면.",
+      "image": "images/cover.jpg", "credit": "출처: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인)" },
+    { "layout": "panorama", "title": "한 캔에서 나온 세 컷", "images": ["a.jpg","b.jpg","c.jpg"] }
+  ]
+}
+```
+
+| layout | 쓰임 |
+|---|---|
+| `cover` | 실물 이미지 + 2줄 훅 + 도장 |
+| `photo` `duo` `panorama` | 증거 이미지 1·2·3컷 |
+| `bignum` `timeline` `tiers` `list` | 숫자·연도·3단계·기록 목록 |
+| `quote` `fan` `cta` | 인용 박스·부채꼴 스택·행동 유도 |
+
+전체 필드는 [`schema/carousel.schema.json`](schema/carousel.schema.json),
+실제 8장 예시는 [`examples/sample_carousel.json`](examples/sample_carousel.json)에 있습니다.
+샘플의 렌더 결과(PNG 8장)는 [`docs/preview/`](docs/preview/)에 커밋되어 있습니다.
+
 ## 렌더러 단독 사용
 
 스킬 없이 스크립트만 써도 됩니다:
 ```bash
 python scripts/make_carousel.py template.html --outdir out --expect 8
 ```
+
+컨테이너·CI에서 Chrome 샌드박스 오류가 나면 `--no-sandbox`(또는 `CHROME_NO_SANDBOX=1`)를 붙입니다.
 
 ## 실전 검증
 

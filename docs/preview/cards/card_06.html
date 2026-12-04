@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+  :root{
+    --bg:#0a0c10; --panel:#14171d; --crimson:#e03540; --gold:#e8b45a; --cream:#faf3e3;
+    --sub:#8d94a2; --green:#5fd07f; --amber:#e8b45a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:#000; font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; padding:40px; color:var(--cream);}
+  .card{width:1080px; height:1080px; margin:0 auto 56px; position:relative; overflow:hidden;
+        background:var(--bg); box-shadow:0 10px 60px rgba(0,0,0,.7);}
+  /* 콘텐츠 컬럼 — 하단 안전영역 150px (brand/pageno와 절대 안 겹침) */
+  .col{position:relative; z-index:4; height:100%; display:flex; flex-direction:column; padding:70px 86px 150px;}
+  /* 장식 */
+  .grain{position:absolute; inset:0; pointer-events:none; opacity:.45; mix-blend-mode:overlay;
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);}
+  .frame{position:absolute; inset:24px; border:2px solid rgba(232,180,90,.55); pointer-events:none;}
+  .corner{position:absolute; width:34px; height:34px; border:4px solid var(--gold);}
+  .c-tl{top:16px; left:16px; border-right:none; border-bottom:none;}
+  .c-tr{top:16px; right:16px; border-left:none; border-bottom:none;}
+  .c-bl{bottom:16px; left:16px; border-right:none; border-top:none;}
+  .c-br{bottom:16px; right:16px; border-left:none; border-top:none;}
+  /* 타이포 */
+  .kicker{display:inline-block; background:var(--crimson); color:#fff; font-weight:900;
+          letter-spacing:.28em; font-size:24px; padding:13px 30px 13px 36px;}
+  h1{font-size:80px; line-height:1.24; font-weight:900; word-break:keep-all; color:#fff;}
+  h2{font-size:54px; line-height:1.27; font-weight:900; word-break:keep-all; color:#fff;}
+  .gold{color:var(--gold);} .red{color:var(--crimson);}
+  .lead{font-size:31px; line-height:1.6; word-break:keep-all; color:#e5ddc9;}
+  .lead b{color:var(--gold);}
+  .credit{font-size:19px; color:var(--sub); line-height:1.5;}
+  .divider{height:6px; width:150px; background:linear-gradient(90deg,var(--gold),var(--crimson)); margin:24px 0;}
+  .years{font-size:26px; color:var(--gold); font-weight:700; letter-spacing:.05em; margin:4px 0 12px; word-break:keep-all;}
+  /* 하단 고정 표기 */
+  .pageno{position:absolute; bottom:46px; right:76px; font-size:23px; color:var(--sub); letter-spacing:.12em; z-index:9;}
+  .brand{position:absolute; bottom:46px; left:76px; font-size:23px; color:var(--sub); z-index:9;}
+  .stamp{position:absolute; border:5px solid var(--crimson); color:var(--crimson); border-radius:10px;
+         padding:10px 22px; font-weight:900; font-size:28px; letter-spacing:.1em;
+         transform:rotate(-8deg); background:rgba(224,53,64,.08); z-index:6;}
+  /* 사진 프레임 */
+  .polaroid{background:#fbf8f1; padding:14px 14px 0; box-shadow:0 14px 34px rgba(0,0,0,.55);}
+  .polaroid img{display:block; width:100%;}
+  .polaroid .cap{font-size:20px; color:#3a3f49; padding:10px 4px 12px; font-weight:700; text-align:center; word-break:keep-all;}
+  .tape{position:absolute; width:140px; height:38px; background:rgba(232,180,90,.75); box-shadow:0 2px 8px rgba(0,0,0,.3); z-index:3;}
+  .shot{background:#fff; padding:10px; box-shadow:0 18px 44px rgba(0,0,0,.7);}
+  .shot img{display:block; width:100%;}
+  .shot .cap{font-size:20px; color:#3a3f49; padding:10px 4px 4px; font-weight:700; text-align:center; word-break:keep-all;}
+  /* 파노라마 필름스트립 */
+  .pano{border-top:16px solid #000; border-bottom:16px solid #000; background:#000; position:relative;
+        box-shadow:0 14px 40px rgba(0,0,0,.6); overflow:hidden;}
+  .pano:before,.pano:after{content:''; position:absolute; left:0; right:0; height:14px;
+    background-image:repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 44px); opacity:.9;}
+  .pano:before{top:-15px;} .pano:after{bottom:-15px;}
+  .pano .row{display:flex; gap:6px;}
+  .pano img{flex:1; min-width:0; height:300px; object-fit:cover; display:block; filter:contrast(1.15) brightness(1.05);}
+  /* 시리즈 스트립 */
+  .strip{display:flex; gap:10px;}
+  .strip img{flex:1; height:130px; object-fit:cover; border:2px solid #3a4152;}
+  /* 목록·상태 */
+  .reel{background:var(--panel); border:1px solid #262b35; border-left:10px solid var(--gold); padding:16px 24px; margin:11px 0;}
+  .reel .no{font-size:24px; font-weight:900; color:var(--gold); letter-spacing:.06em; font-family:Consolas,Menlo,monospace;}
+  .reel .t{font-size:26px; font-weight:700; margin-top:4px; word-break:keep-all; line-height:1.4; color:#f2ecdb;}
+  .reel .d{font-size:20px; color:var(--sub); margin-top:4px; word-break:keep-all;}
+  .reel.locked{border-left-color:var(--crimson);}
+  .badge{display:inline-block; border-radius:30px; padding:4px 16px; font-size:19px; font-weight:900; margin-left:8px; vertical-align:middle;}
+  .b-lock{background:#38151a; color:#ff7a83; border:1px solid #ff7a83;}
+  .b-half{background:#3a2c12; color:var(--amber); border:1px solid var(--amber);}
+  .b-open{background:#153019; color:var(--green); border:1px solid var(--green);}
+  .org{background:var(--panel); border:1px solid #262b35; border-left:8px solid var(--gold);
+       padding:13px 22px; margin:10px 0; display:flex; justify-content:space-between; align-items:center; gap:16px;}
+  .org .name{font-size:28px; font-weight:900; word-break:keep-all;}
+  .org .name small{display:block; font-size:19px; color:var(--sub); font-weight:400; margin-top:2px;}
+  .org .hits{font-size:26px; font-weight:900; white-space:nowrap;}
+  .hit-y{color:var(--green);} .hit-w{color:var(--amber);} .hit-n{color:#ff7a83;}
+  /* 3단계 분류 */
+  .tier{flex:1; background:var(--panel); border:1px solid #262b35; border-top:10px solid; padding:24px;}
+  .tier .icon{font-size:52px;}
+  .tier .t{font-size:29px; font-weight:900; margin-top:10px; word-break:keep-all;}
+  .tier .d{font-size:21px; color:var(--sub); margin-top:6px; line-height:1.5; word-break:keep-all;}
+  /* 타임라인 */
+  .tl{border-left:5px solid var(--gold); margin:20px 0 0 24px; padding-left:36px;}
+  .tl .ev{margin:0 0 24px; position:relative;}
+  .tl .ev:before{content:''; position:absolute; left:-47px; top:8px; width:18px; height:18px; border-radius:50%;
+    background:var(--crimson); border:4px solid var(--bg); box-shadow:0 0 0 3px var(--gold);}
+  .tl .yr{font-size:29px; font-weight:900; color:var(--gold); letter-spacing:.04em;}
+  .tl .tx{font-size:27px; line-height:1.5; color:#e5ddc9; word-break:keep-all; margin-top:2px;}
+  /* 인용 */
+  .quote{border-left:6px solid var(--gold); padding:14px 22px; margin-top:20px;
+         font-size:29px; line-height:1.55; color:#f2ecdb; font-style:italic; word-break:keep-all; background:rgba(232,180,90,.07);}
+  .docquote{border-left:6px solid var(--gold); padding:16px 24px; margin-top:18px;
+            font-size:30px; line-height:1.6; color:#f2ecdb; word-break:keep-all; background:rgba(232,180,90,.07);}
+  .docquote small{display:block; font-size:21px; color:var(--sub); margin-top:8px; font-style:normal;}
+  /* 빅넘버 */
+  .bignum{font-size:190px; font-weight:900; color:var(--gold); line-height:1; letter-spacing:-.02em;}
+  /* 번호 리스트 */
+  .li{display:flex; gap:22px; align-items:flex-start; margin:22px 0; font-size:31px; line-height:1.5; word-break:keep-all; color:#eee6d2;}
+  .li .n{flex:0 0 54px; height:54px; border-radius:50%; background:var(--crimson); color:#fff;
+         font-weight:900; font-size:27px; display:flex; align-items:center; justify-content:center;}
+  .li b{color:var(--gold);}
+  /* 부채꼴 스택 — 제목 아래에만 배치할 것 */
+  .fanwrap{position:relative; height:480px;}
+  .fcard{position:absolute; width:600px; background:#f5efdf; color:#20242c; padding:22px 26px;
+         box-shadow:0 18px 40px rgba(0,0,0,.65); border:1px solid #d8d0bc;}
+  .fcard .no{font-family:Consolas,Menlo,monospace; font-weight:900; font-size:25px; color:#b3262f;}
+  .fcard .t{font-size:25px; font-weight:900; margin-top:4px; line-height:1.35; word-break:keep-all;}
+  .fcard .d{font-size:19px; color:#5a6070; margin-top:4px;}
+</style>
+<style>body{background:#000;padding:40px 20px;}.card{margin:0 auto 56px;}</style><style>body{margin:0!important;padding:0!important;}.card{margin:0!important;box-shadow:none!important;}</style></head><body><div class="card">
+  <div class="grain"></div><div class="frame"></div>
+  <div class="col">
+    <div><span class="kicker">발굴의 3단계</span></div>
+    <h2 style="margin:20px 0 4px;">0건도 정보입니다</h2>
+    <div style="margin-top:auto; margin-bottom:auto;">
+      <div style="display:flex; gap:18px;"><div class="tier" style="border-top-color:var(--green);"><div class="icon">🟢</div><div class="t">완전 공개</div><div class="d">원문·고해상도까지 열람 가능. 카드에 바로 쓸 수 있다.</div></div><div class="tier" style="border-top-color:var(--amber);"><div class="icon">🟡</div><div class="t">카탈로그만</div><div class="d">메타데이터만 공개. 제목·생산일자는 인용 가능, 이미지는 불가.</div></div><div class="tier" style="border-top-color:var(--crimson);"><div class="icon">🔴</div><div class="t">미공개</div><div class="d">검색 0건 ≠ 부재. 소장처 문의 대상으로 기록해 둔다.</div></div></div>
+      <p class="lead" style="margin-top:26px; font-size:27px;">검색 결과의 <b>공개 상태</b>를 먼저 판정하면 헛수고가 줄어든다.</p>
+    </div>
+  </div>
+  <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div><div class="brand">기록발굴 프로젝트</div><div class="pageno">6 / 8</div>
+</div></body></html>

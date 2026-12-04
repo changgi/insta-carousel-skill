@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://changgi.github.io/insta-carousel-skill/schema/carousel.schema.json",
+  "title": "insta-carousel spec",
+  "description": "1080×1080 인스타 캐러셀 카드뉴스 스펙 — scripts/build_carousel.py 입력",
+  "type": "object",
+  "required": ["slides"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "description": "작업 제목 (HTML <title>)" },
+    "brand": { "type": "string", "description": "모든 카드 하단에 고정되는 브랜드 표기" },
+    "size": {
+      "type": "string",
+      "pattern": "^[0-9]+x[0-9]+$",
+      "default": "1080x1080",
+      "description": "카드 크기. 기본 1080x1080, 세로형은 1080x1350"
+    },
+    "theme": {
+      "type": "object",
+      "description": "팔레트 오버라이드 (:root 토큰). 주제에 맞게 배경·강조색만 바꾼다",
+      "additionalProperties": false,
+      "properties": {
+        "bg": { "type": "string" },
+        "panel": { "type": "string" },
+        "cream": { "type": "string" },
+        "accent": { "type": "string", "description": "--gold" },
+        "second": { "type": "string", "description": "--crimson" },
+        "sub": { "type": "string" }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "카드 배열. 6~10장이 인스타 캐러셀 표준",
+      "items": { "$ref": "#/$defs/slide" }
+    }
+  },
+  "$defs": {
+    "richText": {
+      "type": "string",
+      "description": "`**강조**`는 골드 굵게, `\\n`은 줄바꿈으로 변환된다"
+    },
+    "imagePath": {
+      "type": "string",
+      "description": "스펙 파일 기준 상대경로 또는 절대경로. jpg/png/webp"
+    },
+    "slide": {
+      "type": "object",
+      "required": ["layout"],
+      "properties": {
+        "layout": {
+          "type": "string",
+          "enum": ["cover", "photo", "duo", "panorama", "bignum", "timeline", "list", "tiers", "quote", "fan", "cta"]
+        },
+        "kicker": { "$ref": "#/$defs/richText", "description": "좌상단 주제 배지" },
+        "title": {
+          "oneOf": [
+            { "$ref": "#/$defs/richText" },
+            { "type": "array", "items": { "type": "string" }, "maxItems": 2 }
+          ],
+          "description": "제목 — 2줄 이내. 배열이면 줄 단위"
+        },
+        "accent": { "type": "string", "enum": ["last"], "description": "cover에서 마지막 줄을 골드로" },
+        "lead": { "$ref": "#/$defs/richText", "description": "리드 — 140자 이내 권장" },
+        "sub": { "$ref": "#/$defs/richText" },
+        "credit": { "type": "string", "description": "출처: [기관 정식명칭], [식별번호] ([라이선스])" },
+        "stamp": { "type": "string", "description": "cover 우상단 도장 문구" },
+        "image": { "$ref": "#/$defs/imagePath" },
+        "images": { "type": "array", "items": { "$ref": "#/$defs/imagePath" } },
+        "image_height": { "type": "integer", "description": "픽셀 높이 — 고정 height + object-fit:cover 필수" },
+        "image_position": { "type": "string", "description": "object-position (예: center 30%)" },
+        "caption": { "type": "string", "description": "사진 캡션 — 무엇을 보는지" },
+        "captions": { "type": "array", "items": { "type": "string" }, "description": "duo 이미지별 캡션" },
+        "number": { "type": "string", "description": "bignum 주인공 숫자" },
+        "unit": { "type": "string", "description": "bignum 단위 (px, 년, 컷 …)" },
+        "events": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["year", "text"],
+            "properties": {
+              "year": { "type": "string" },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "list 레이아웃 행 (.reel)",
+          "items": {
+            "type": "object",
+            "required": ["no", "title"],
+            "properties": {
+              "no": { "type": "string", "description": "식별번호 (모노스페이스)" },
+              "title": { "type": "string" },
+              "sub": { "type": "string" },
+              "badge": { "type": "string", "enum": ["open", "half", "lock"] },
+              "badge_text": { "type": "string" }
+            }
+          }
+        },
+        "tiers": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "icon": { "type": "string" },
+              "title": { "type": "string" },
+              "desc": { "type": "string" }
+            }
+          }
+        },
+        "quote": { "type": "string", "description": "원문 인용 — 실증된 것만" },
+        "source": { "type": "string", "description": "인용 출처" },
+        "cards": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "fan(부채꼴 스택) 종이 카드",
+          "items": {
+            "type": "object",
+            "properties": {
+              "no": { "type": "string" },
+              "title": { "type": "string" },
+              "desc": { "type": "string" },
+              "badge": { "type": "string" }
+            }
+          }
+        },
+        "action": { "type": "string", "description": "cta 행동 1개" }
+      }
+    }
+  }
+}

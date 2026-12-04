@@ -100,6 +100,20 @@ description: >
 
 ## 4. 렌더링 — 번들 스크립트
 
+**권장: JSON 스펙으로 조립한다.** 손으로 HTML을 쓰면 세로 예산·안전영역 실수가 반복된다.
+`schema/carousel.schema.json` 형식으로 `carousel.json`을 쓰고:
+
+```bash
+python scripts/build_carousel.py carousel.json --check                # 렌더 전 스펙 검사
+python scripts/build_carousel.py carousel.json --outdir out           # HTML 생성 + PNG 렌더
+python scripts/verify_output.py out/png --expect 8                    # 규격·빈카드·중복 검증
+```
+
+`--check`는 장수(6~10), 필수 필드, 리드 길이(140자), 이미지 존재, 이미지 카드의 출처 누락,
+레이아웃 다양성(3종 이상)을 검사한다. 통과하면 렌더로 넘어간다.
+
+직접 HTML을 쓸 때는 기존 방식:
+
 ```bash
 python scripts/make_carousel.py template.html --outdir out --expect 8     # 전체 (장수 검증)
 python scripts/make_carousel.py template.html --outdir out --only 3,7     # 수정분만 재렌더
@@ -107,11 +121,13 @@ python scripts/make_carousel.py template.html --outdir out --only 3,7     # 수�
 토큰 임베드 → 카드 분리 → 헤드리스 크롬/엣지 캡처 → 크기 검증까지 한 명령.
 `--expect N`은 카드 수가 N과 다르면 오류로 중단한다 — 사용자가 장수를 지정한 작업에서는
 반드시 붙여서 약속한 개수를 기계적으로 보증하라. `--size 1080x1350`(세로형) 지원.
-의존성: Python+Pillow, Chrome/Edge.
+의존성: Python+Pillow, Chrome/Edge. 컨테이너·CI(root)에서 샌드박스 오류가 나면 `--no-sandbox`.
 
 ## 5. 육안 검수 — 생략 금지
 
 **PNG 전부를 Read 도구로 열어 확인한다.** 경험상 첫 렌더에서 2~4장은 결함이 있다.
+기계적으로 걸러낼 수 있는 것(픽셀 크기·장수·단색 카드·중복 카드·캡션/출처 동반)은
+먼저 `python scripts/verify_output.py out/png --expect N`으로 확인한다.
 1. **하단 겹침·세로 넘침** (최다 결함) — 출처 줄이 브랜드/페이지번호를 침범하는지
 2. **이미지 적합성** — 빈 컷·뒷면·무관한 컷·워터마크본·현대 2차창작이 섞이지 않았는지.
    단, 뒷면 메모·손글씨 같은 디테일은 버리지 말고 스토리로 살릴 것

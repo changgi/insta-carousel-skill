@@ -10,6 +10,7 @@
     python make_carousel.py template.html --outdir out --size 1080x1350
     python make_carousel.py template.html --outdir out --no-render   # HTML만
     python make_carousel.py template.html --outdir out --only 3,5    # 일부 카드만 재렌더
+    python make_carousel.py template.html --outdir out --no-sandbox  # Docker/CI(root) 환경
 
 이미지 토큰 (경로는 템플릿 파일 기준 상대경로 또는 절대경로):
     {{img:photos/cover.jpg}}                  원본 그대로 임베드
@@ -126,6 +127,10 @@ def main():
     ap.add_argument("--browser", default=None)
     ap.add_argument("--no-render", action="store_true", help="HTML 생성까지만")
     ap.add_argument("--only", default=None, help="재렌더할 카드 번호 (예: 3,5)")
+    ap.add_argument("--no-sandbox", action="store_true",
+                    help="Chrome 샌드박스 끄기 — 컨테이너·CI·root 실행에서 필요")
+    ap.add_argument("--extra-flag", action="append", default=[],
+                    help="Chrome에 넘길 추가 플래그 (여러 번 사용 가능)")
     ap.add_argument("--expect", type=int, default=None,
                     help="기대 카드 수 — 다르면 오류로 중단 (사용자가 장수를 지정한 작업에 필수)")
     args = ap.parse_args()
@@ -167,14 +172,18 @@ def main():
             continue
         src = (out / "cards" / f"card_{i:02d}.html").as_uri()
         png = out / "png" / f"card_{i:02d}.png"
-        subprocess.run(
-            [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-             "--force-device-scale-factor=1", f"--window-size={w},{h}",
-             f"--screenshot={png}", src],
-            capture_output=True, timeout=120,
-        )
+        flags = [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                 "--force-device-scale-factor=1", f"--window-size={w},{h}",
+                 f"--screenshot={png}"]
+        if args.no_sandbox or os.environ.get("CHROME_NO_SANDBOX") == "1":
+            flags.append("--no-sandbox")
+        flags += list(args.extra_flag)
+        flags.append(src)
+        proc = subprocess.run(flags, capture_output=True, timeout=120)
         if not png.exists():
-            report.append((png.name, "실패", "PNG가 생성되지 않음"))
+            err = (proc.stderr or b"").decode("utf-8", "replace").strip().splitlines()
+            hint = err[-1][:160] if err else "출력 없음"
+            report.append((png.name, "실패", f"PNG 미생성 — {hint}"))
             continue
         if HAS_PIL:
             iw, ih = Image.open(png).size

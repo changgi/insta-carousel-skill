@@ -63,12 +63,12 @@
   .shot .cap{font-size:20px; color:#3a3f49; padding:10px 4px 4px; font-weight:700; text-align:center; word-break:keep-all;}
   /* 파노라마 필름스트립 */
   .pano{border-top:16px solid #000; border-bottom:16px solid #000; background:#000; position:relative;
-        box-shadow:0 14px 40px rgba(0,0,0,.6);}
+        box-shadow:0 14px 40px rgba(0,0,0,.6); overflow:hidden;}
   .pano:before,.pano:after{content:''; position:absolute; left:0; right:0; height:14px;
     background-image:repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 44px); opacity:.9;}
   .pano:before{top:-15px;} .pano:after{bottom:-15px;}
   .pano .row{display:flex; gap:6px;}
-  .pano img{flex:1; height:300px; object-fit:cover; display:block; filter:contrast(1.15) brightness(1.05);}
+  .pano img{flex:1; min-width:0; height:300px; object-fit:cover; display:block; filter:contrast(1.15) brightness(1.05);}
   /* 시리즈 스트립 */
   .strip{display:flex; gap:10px;}
   .strip img{flex:1; height:130px; object-fit:cover; border:2px solid #3a4152;}

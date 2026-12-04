@@ -1,0 +1,85 @@
+{
+  "title": "8·15 광복 81주년 · 번외편 — 샘플 카드뉴스",
+  "brand": "기록발굴 프로젝트",
+  "size": "1080x1080",
+  "theme": {},
+  "slides": [
+    {
+      "layout": "cover",
+      "kicker": "8·15 광복 81주년 · 번외편",
+      "stamp": "실제 프레임",
+      "title": ["이 필름을 본 한국인은", "거의 없다"],
+      "accent": "last",
+      "lead": "1945년 개성. 손수 그린 태극기와 성조기를 단 트럭 —\n**미 육군 필름 111-ADC-5280**에서 방금 꺼낸 장면입니다.",
+      "image": "images/frame_000087.jpg",
+      "image_position": "center 35%",
+      "credit": "출처: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인) · archive.org 공개본"
+    },
+    {
+      "layout": "photo",
+      "kicker": "장면 ② — 창가",
+      "title": "사람들은 창틀에\n몸을 걸쳤다",
+      "image": "images/frame_000477.jpg",
+      "image_height": 420,
+      "caption": "개성 시내 — 트럭이 지나가자 창마다 사람이 붙었다",
+      "lead": "필름은 이 장면을 **소리 없이** 담았다. 80년 뒤 우리가 보는 방식도 그래서 낯설다.",
+      "credit": "출처: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인)"
+    },
+    {
+      "layout": "panorama",
+      "kicker": "장면 ③ — 같은 날",
+      "title": "한 캔에서 나온 세 컷",
+      "lead": "트럭 — 창가 — 광장.\n같은 날의 **연속된 시선**이 한 장에 펼쳐진다.",
+      "images": ["images/frame_000087.jpg", "images/frame_000477.jpg", "images/frame_000597.jpg"],
+      "credit": "출처: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인) · archive.org"
+    },
+    {
+      "layout": "bignum",
+      "kicker": "규격",
+      "number": "1080",
+      "unit": "px",
+      "title": "카드 한 장의 크기",
+      "lead": "인스타 캐러셀은 1080×1080 정사각.\n하단 **150px**는 페이지번호 안전영역으로 비워 둔다 — 세로 넘침의 8할이 여기서 난다."
+    },
+    {
+      "layout": "timeline",
+      "kicker": "8장의 서사",
+      "title": "나열이 아니라 흐름",
+      "events": [
+        { "year": "01", "text": "커버 — 8초 안에 스와이프를 결정시키는 훅" },
+        { "year": "02", "text": "디테일 — 가장 작은 증거 하나를 확대" },
+        { "year": "03", "text": "증거 — 실물 이미지 2~4장, 카드마다 출처 한 줄" },
+        { "year": "04", "text": "정리 → CTA — 행동은 하나만" }
+      ]
+    },
+    {
+      "layout": "tiers",
+      "kicker": "발굴의 3단계",
+      "title": "0건도 정보입니다",
+      "tiers": [
+        { "icon": "🟢", "title": "완전 공개", "desc": "원문·고해상도까지 열람 가능. 카드에 바로 쓸 수 있다." },
+        { "icon": "🟡", "title": "카탈로그만", "desc": "메타데이터만 공개. 제목·생산일자는 인용 가능, 이미지는 불가." },
+        { "icon": "🔴", "title": "미공개", "desc": "검색 0건 ≠ 부재. 소장처 문의 대상으로 기록해 둔다." }
+      ],
+      "lead": "검색 결과의 **공개 상태**를 먼저 판정하면 헛수고가 줄어든다."
+    },
+    {
+      "layout": "quote",
+      "kicker": "제목을 의심하라",
+      "title": "메타데이터가 먼저다",
+      "quote": "WELCOMING AMERICANS, KAESONG, KOREA ; ALLIED MEETING US AND RUSSIA NEAR SONG-DONG, KOREA",
+      "source": "— NARA 원판 111-ADC-5280, 아이템 제목 (archive.org 메타데이터)",
+      "lead": "제목·생산일자·원판번호가 서로 맞아떨어질 때 비로소 카드에 쓴다.\n**제목만 믿으면 틀린다.**"
+    },
+    {
+      "layout": "cta",
+      "kicker": "이제 당신 차례",
+      "title": ["한 문장이면", "카드뉴스가 됩니다"],
+      "lead": "발굴 · 소싱 · 디자인 · 렌더 · 검수를 한 번에.\n의존성은 **Python + Pillow** 하나, 설치 3분.",
+      "action": "스킬 설치하고 시작하기",
+      "image": "images/frame_000597.jpg",
+      "image_position": "center 45%",
+      "credit": "샘플 이미지: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인)"
+    }
+  ]
+}
