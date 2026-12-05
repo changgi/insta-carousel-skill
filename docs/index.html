@@ -4111,7 +4111,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     state.slides.forEach(function (s, i) {
       rows.push([
         String(i + 1),
-        s.layout + ' · ' + String(layName(s.layout)).replace(/ — /, ' · '),
+        String(layName(s.layout)).replace(/ — /, ' · '),
         titleLines(s.title).map(stripBold).join(' / '),
         slideBodyLines(s).join(' / '),
         creditPlain(s.credit || ''),
