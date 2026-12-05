@@ -2612,7 +2612,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       warnTitle: '{i}번 카드 제목 {n}줄 — 2줄 초과',
       warnCredit: '{i}번 카드 이미지에 출처(credit)가 없습니다',
       warnKinds: '아키타입 {n}종 — 3종 이상 섞어야 스와이프가 살아납니다',
-      okBudget: '✓ 예산 안입니다 — 렌더 전 --check 기준을 통과하는 구성',
+      okBudget: '✓ 스펙 규칙 통과 — 실제 줄바꿈·대비는 아래 진단에서 확인하세요',
       diagTitle: '🔍 가독성 · 여백 · 대비 자동 진단',
       diagGuideOn: '안전영역 숨기기', diagGuideOff: '안전영역 겹쳐 보기',
       diagNote: 'WCAG 2.1 AA · 본문 4.5:1 / 대형 3:1',
@@ -2675,7 +2675,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       warnTitle: 'Card {i}: title is {n} lines — over 2',
       warnCredit: 'Card {i}: image has no credit line',
       warnKinds: '{n} archetypes — mix at least 3 to keep the swipes alive',
-      okBudget: '✓ Within budget — this deck would pass --check before render',
+      okBudget: "✓ Passes the spec checks — see the audit below for wrap and contrast",
       diagTitle: '🔍 Legibility · margins · contrast audit',
       diagGuideOn: 'Hide safe area', diagGuideOff: 'Show safe area overlay',
       diagNote: 'WCAG 2.1 AA · body 4.5:1 / large 3:1',
@@ -3276,6 +3276,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 
   /* ─────────────── 가독성·여백·대비 자동 진단 ─────────────── */
   var CARD = 1080, SAFE_BOTTOM = 150, SIDE_MIN = 60;
+  var measureCtx = null;
   var CHAR_BUDGET = {
     cover: 210, photo: 260, duo: 240, panorama: 220, bignum: 200,
     timeline: 300, list: 280, tiers: 280, quote: 260, fan: 300, cta: 190
@@ -3431,7 +3432,18 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       var lines = titleLines(s.title).filter(function (x) { return stripBold(x).trim() !== ''; });
       var maxChars = 0;
       lines.forEach(function (x) { maxChars = Math.max(maxChars, textLen(x)); });
-      var limit = fs ? Math.max(8, Math.floor((CARD - 172) / (fs * 0.93))) : 12;
+      /* 글자 한도의 기준은 '평균 글자 폭' — 한글(약 0.93em)과 라틴(약 0.5em)을 함께 다루기 위해 실제 제목 글자로 잰다 */
+      var avgChar = 0;
+      if (fs && lines.length) {
+        try {
+          var cs0 = getComputedStyle(tEls[0] || scanBox);
+          var mcx = (measureCtx || (measureCtx = document.createElement('canvas').getContext('2d')));
+          mcx.font = (cs0.fontWeight || 700) + ' ' + fs + 'px ' + (cs0.fontFamily || 'sans-serif');
+          var sample = lines.join('').replace(/\*\*/g, '');
+          avgChar = sample ? mcx.measureText(sample).width / sample.length : 0;
+        } catch (e) { avgChar = 0; }
+      }
+      var limit = fs ? Math.max(6, Math.floor((CARD - 172) / (avgChar || fs * 0.93))) : 12;
       var tLevel = 'ok';
       if (!tEls.length) { add('warn', d('titleEmpty')); tLevel = 'warn'; }
       if (visual > 2) { add('bad', d('titleMany', { n: visual })); tLevel = 'bad'; }
@@ -3446,7 +3458,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       stats.title = { v: d('tStat', { n: (visual || 0), m: maxChars }), s: d('tSub', { limit: limit }), level: tLevel };
 
       /* ② 본문 밀도 — 글자 예산과 세로 넘침 */
-      var chars = densityChars(s), budget = CHAR_BUDGET[s.layout] || 340;
+      var chars = densityChars(s), budget = Math.round((CHAR_BUDGET[s.layout] || 340) * (LANG === 'en' ? 1.5 : 1));
       var pct = Math.round(chars / budget * 100);
       var col = scanBox.querySelector('.col');
       var over = col ? Math.max(0, col.scrollHeight - col.clientHeight) : 0;
