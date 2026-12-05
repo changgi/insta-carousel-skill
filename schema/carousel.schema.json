@@ -17,7 +17,7 @@
     },
     "theme": {
       "type": "object",
-      "description": "팔레트 오버라이드 (:root 토큰). 주제에 맞게 배경·강조색만 바꾼다",
+      "description": "팔레트 오버라이드 (:root 토큰). 주제에 맞게 배경·강조색만 바꾼다 — 브라우저 빌더의 브랜드 프리셋 4종도 같은 키로 내보낸다",
       "additionalProperties": false,
       "properties": {
         "bg": { "type": "string" },
@@ -25,7 +25,11 @@
         "cream": { "type": "string" },
         "accent": { "type": "string", "description": "--gold" },
         "second": { "type": "string", "description": "--crimson" },
-        "sub": { "type": "string" }
+        "sub": { "type": "string" },
+        "body": { "type": "string", "description": "리드·본문 글자색 (--body)" },
+        "line": { "type": "string", "description": "패널 테두리색 (--line)" },
+        "quotebg": { "type": "string", "description": "인용 박스 배경 (--quote-bg, rgba 포함)" },
+        "frame": { "type": "string", "description": "카드 테두리선 색 (--frame, rgba 포함)" }
       }
     },
     "slides": {

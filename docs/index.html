@@ -275,6 +275,25 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .preset .ps{display:block;font-size:10.5px;color:var(--sub2);margin-top:1px;line-height:1.45;word-break:keep-all}
 @media(max-width:860px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* 브랜드 컬러·톤 프리셋 */
+.themebar{border:1px solid var(--line);background:linear-gradient(180deg,rgba(232,180,90,.05),transparent 70%);
+  padding:13px 15px 15px;margin-bottom:18px}
+.tb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+.tb-head .tb-t{font-size:12.5px;font-weight:900;letter-spacing:.02em;color:var(--cream);white-space:nowrap}
+.tb-head .tb-s{font-size:11px;color:var(--sub2);line-height:1.5;word-break:keep-all}
+.tb-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.tcard{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line2);color:var(--cream);
+  padding:10px 11px 11px;cursor:pointer;font-family:inherit;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.tcard:hover{border-color:var(--line);transform:translateY(-2px)}
+.tcard.on{border-color:var(--gold);background:rgba(232,180,90,.09);box-shadow:inset 0 0 0 1px rgba(232,180,90,.28)}
+.tcard .tsw{display:flex;height:16px;border:1px solid rgba(0,0,0,.45);overflow:hidden}
+.tcard .tsw i{flex:1;display:block}
+.tcard .tn{font-size:12.5px;font-weight:900;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+.tcard .td{font-size:10.5px;color:var(--sub2);line-height:1.4;word-break:keep-all}
+.tcard .tk{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--crimson);font-weight:700}
+@media(max-width:860px){.tb-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.themebar{padding:11px 12px 12px}.tcard .tsw{height:14px}.tb-list{gap:7px}}
+
 .bld{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,2.6vw,34px);align-items:start}
 .bld-r{min-width:0}
 .deck{margin-bottom:12px;border:1px solid var(--line2);background:var(--panel);padding:9px 11px}
@@ -367,6 +386,8 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .xp-btns button.primary{background:var(--gold);border-color:var(--gold);color:#12141a}
 .xp-btns button.primary:hover{background:#f0c273;color:#12141a}
 .xp-btns button:disabled{opacity:.45;cursor:not-allowed}
+.xp-btns button.csv{background:rgba(95,208,127,.1);border-color:rgba(95,208,127,.5);color:#a8e8bd}
+.xp-btns button.csv:hover{background:rgba(95,208,127,.18);border-color:var(--green);color:#d6ffe3}
 .xp-prog{display:flex;align-items:center;gap:10px;margin-top:13px}
 .xp-bar{flex:1;height:6px;background:#08090d;border:1px solid var(--line2);overflow:hidden;min-width:40px}
 .xp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--crimson));transition:width .18s}
@@ -383,6 +404,8 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .xp-log{margin-top:10px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--sub2);word-break:break-all;min-height:1.1em}
 .xp-log .ok{color:var(--green)} .xp-log .bad{color:#ff8f7a}
 .xp-note{margin:10px 16px 14px;font-size:10.5px;line-height:1.7;color:var(--sub2);word-break:keep-all}
+.xp-csvnote{border-top:1px dashed var(--line2);padding-top:9px}
+.xp-csvnote b{color:var(--green);font-weight:800}
 @media(max-width:900px){.xp-body{grid-template-columns:1fr}}
 @media(max-width:560px){.xp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xp-btns button{flex:1 1 40%;padding:10px 8px;font-size:11.5px}}
 
@@ -495,35 +518,36 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .lc *{box-sizing:border-box;margin:0;padding:0}
 .lc .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lc .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.95) 64%)}
-.lc .shade.typo{background:radial-gradient(circle at 76% 16%,rgba(232,180,90,.16),transparent 54%),
+.lc .shade.typo{background:var(--ltypo,radial-gradient(circle at 76% 16%,rgba(232,180,90,.16),transparent 54%),
   repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 64px),
-  linear-gradient(158deg,#12161d,#07080b 62%)}
+  linear-gradient(158deg,#12161d,#07080b 62%))}
 .lc .grain{position:absolute;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:overlay;
-  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
-.lc .frame{position:absolute;inset:24px;border:2px solid rgba(232,180,90,.55);pointer-events:none}
+  background-image:repeating-linear-gradient(0deg,var(--lgrain,rgba(255,255,255,.03)) 0 1px,transparent 1px 3px)}
+/* 사진 위 카드(커버·CTA)는 팔레트와 무관하게 밝은 글자 + 어두운 셰이드 */
+.lc .frame{position:absolute;inset:24px;border:2px solid var(--lframe,rgba(232,180,90,.55));pointer-events:none}
 .lc .corner{position:absolute;width:34px;height:34px;border:4px solid var(--lgold);pointer-events:none}
 .lc .c-tl{top:16px;left:16px;border-right:none;border-bottom:none}
 .lc .c-tr{top:16px;right:16px;border-left:none;border-bottom:none}
 .lc .c-bl{bottom:16px;left:16px;border-right:none;border-top:none}
 .lc .c-br{bottom:16px;right:16px;border-left:none;border-top:none}
 .lc .col{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;padding:70px 86px 150px}
-.lc .kicker{display:inline-block;background:var(--lcrimson);color:#fff;font-weight:900;letter-spacing:.28em;
+.lc .kicker{display:inline-block;background:var(--lcrimson);color:var(--lkickink,#fff);font-weight:900;letter-spacing:.28em;
   font-size:24px;padding:13px 30px 13px 36px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.lc .h1{font-size:80px;line-height:1.24;font-weight:900;word-break:keep-all;color:#fff;letter-spacing:-.01em}
-.lc .h2{font-size:54px;line-height:1.27;font-weight:900;word-break:keep-all;color:#fff;letter-spacing:-.01em}
+.lc .h1{font-size:80px;line-height:1.24;font-weight:900;word-break:keep-all;color:var(--lhead,#fff);letter-spacing:-.01em}
+.lc .h2{font-size:54px;line-height:1.27;font-weight:900;word-break:keep-all;color:var(--lhead,#fff);letter-spacing:-.01em}
 .lc .gold{color:var(--lgold)} .lc .red{color:var(--lcrimson)}
-.lc .lead{font-size:31px;line-height:1.6;word-break:keep-all;color:#e5ddc9}
+.lc .lead{font-size:31px;line-height:1.6;word-break:keep-all;color:var(--lbody,#e5ddc9)}
 .lc .lead b,.lc b{color:var(--lgold)}
 .lc .credit{font-size:19px;color:var(--lsub);line-height:1.5;word-break:keep-all}
 .lc .divider{height:6px;width:150px;background:linear-gradient(90deg,var(--lgold),var(--lcrimson));margin:24px 0}
 .lc .stamp{position:absolute;top:150px;right:84px;border:5px solid var(--lcrimson);color:var(--lcrimson);border-radius:10px;
   padding:10px 22px;font-weight:900;font-size:28px;letter-spacing:.1em;transform:rotate(-8deg);
-  background:rgba(224,53,64,.08);z-index:6;max-width:420px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  background:var(--lstampbg,rgba(224,53,64,.08));z-index:6;max-width:420px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .lc .brand{position:absolute;bottom:46px;left:76px;font-size:23px;color:var(--lsub);z-index:9;max-width:520px;
   overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .lc .pageno{position:absolute;bottom:46px;right:76px;font-size:23px;color:var(--lsub);letter-spacing:.12em;z-index:9}
-.lc .shot{background:#fff;padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.7)}
-.lc .shot .cap{font-size:20px;color:#3a3f49;padding:10px 4px 4px;font-weight:700;text-align:center;word-break:keep-all}
+.lc .shot{background:var(--lshot,#fff);padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.7)}
+.lc .shot .cap{font-size:20px;color:var(--lcapink,#3a3f49);padding:10px 4px 4px;font-weight:700;text-align:center;word-break:keep-all}
 .lc .shot img{display:block;width:100%;height:100%;object-fit:cover}
 .lc .ph{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(150deg,#e7dabb,#cbb28a 55%,#a78d61)}
 .lc .ph::before{content:'';position:absolute;inset:0;opacity:.85;
@@ -543,16 +567,16 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .lc .pano .row{display:flex;gap:6px}
 .lc .pano .cell{flex:1;min-width:0;height:360px;overflow:hidden}
 .lc .pano img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.15) brightness(1.05)}
-.lc .reel{background:var(--lpanel);border:1px solid #262b35;border-left:10px solid var(--lgold);padding:15px 24px;margin:9px 0}
+.lc .reel{background:var(--lpanel);border:1px solid var(--lline,#262b35);border-left:10px solid var(--lgold);padding:15px 24px;margin:9px 0}
 .lc .reel.locked{border-left-color:var(--lcrimson)}
 .lc .reel .no{font-size:24px;font-weight:900;color:var(--lgold);letter-spacing:.06em;font-family:monospace}
-.lc .reel .t{font-size:26px;font-weight:700;margin-top:4px;word-break:keep-all;line-height:1.4;color:#f2ecdb}
+.lc .reel .t{font-size:26px;font-weight:700;margin-top:4px;word-break:keep-all;line-height:1.4;color:var(--lreelt,#f2ecdb)}
 .lc .reel .d{font-size:20px;color:var(--lsub);margin-top:4px;word-break:keep-all}
 .lc .badge{display:inline-block;border-radius:30px;padding:4px 16px;font-size:19px;font-weight:900;margin-left:10px;vertical-align:middle}
 .lc .b-lock{background:#38151a;color:#ff7a83;border:1px solid #ff7a83}
 .lc .b-half{background:#3a2c12;color:var(--lamber);border:1px solid var(--lamber)}
 .lc .b-open{background:#153019;color:var(--lgreen);border:1px solid var(--lgreen)}
-.lc .tier{flex:1;min-width:0;background:var(--lpanel);border:1px solid #262b35;border-top:10px solid;padding:24px}
+.lc .tier{flex:1;min-width:0;background:var(--lpanel);border:1px solid var(--lline,#262b35);border-top:10px solid;padding:24px}
 .lc .tier .ic{font-size:52px;line-height:1.2}
 .lc .tier .t{font-size:29px;font-weight:900;margin-top:10px;word-break:keep-all}
 .lc .tier .d{font-size:21px;color:var(--lsub);margin-top:6px;line-height:1.5;word-break:keep-all}
@@ -561,20 +585,27 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .lc .ev::before{content:'';position:absolute;left:-47px;top:8px;width:18px;height:18px;border-radius:50%;
   background:var(--lcrimson);border:4px solid var(--lbg);box-shadow:0 0 0 3px var(--lgold)}
 .lc .yr{font-size:29px;font-weight:900;color:var(--lgold);letter-spacing:.04em}
-.lc .tx{font-size:27px;line-height:1.5;color:#e5ddc9;word-break:keep-all;margin-top:2px}
+.lc .tx{font-size:27px;line-height:1.5;color:var(--lbody,#e5ddc9);word-break:keep-all;margin-top:2px}
 .lc .docquote{border-left:6px solid var(--lgold);padding:16px 24px;margin-top:18px;font-size:32px;line-height:1.6;
-  color:#f2ecdb;word-break:keep-all;background:rgba(232,180,90,.07)}
+  color:var(--lquote,#f2ecdb);word-break:keep-all;background:var(--lquotebg,rgba(232,180,90,.07))}
 .lc .docquote small{display:block;font-size:21px;color:var(--lsub);margin-top:8px;font-style:normal}
 .lc .bignum{font-size:190px;font-weight:900;color:var(--lgold);line-height:1;letter-spacing:-.02em}
 .lc .unit{font-size:52px;color:var(--lcrimson);font-weight:900;margin-left:14px}
 .lc .fanwrap{position:relative;height:520px;margin-top:34px}
-.lc .fcard{position:absolute;width:600px;background:#f5efdf;color:#20242c;padding:22px 26px;
-  box-shadow:0 18px 40px rgba(0,0,0,.65);border:1px solid #d8d0bc}
-.lc .fcard .no{font-family:monospace;font-weight:900;font-size:25px;color:#b3262f}
+.lc .fcard{position:absolute;width:600px;background:var(--lpaper,#f5efdf);color:var(--lpaperink,#20242c);padding:22px 26px;
+  box-shadow:0 18px 40px rgba(0,0,0,.65);border:1px solid var(--lpaperline,#d8d0bc)}
+.lc .fcard .no{font-family:monospace;font-weight:900;font-size:25px;color:var(--lpaperno,#b3262f)}
 .lc .fcard .t{font-size:25px;font-weight:900;margin-top:4px;line-height:1.35;word-break:keep-all}
-.lc .fcard .d{font-size:19px;color:#5a6070;margin-top:4px}
-.lc .action{display:inline-block;margin-top:26px;background:var(--lcrimson);color:#fff;font-weight:900;
+.lc .fcard .d{font-size:19px;color:var(--lpapersub,#5a6070);margin-top:4px}
+.lc .action{display:inline-block;margin-top:26px;background:var(--lcrimson);color:var(--lactink,#fff);font-weight:900;
   font-size:30px;padding:18px 34px;letter-spacing:.02em}
+
+/* 사진 위 카드(커버·CTA)는 팔레트와 무관하게 밝은 글자 — 어두운 셰이드 위에서 읽힌다 */
+.lc.onimg .h1,.lc.onimg .h2{color:#fff}
+.lc.onimg .lead{color:#e8e1d3}
+.lc.onimg .gold,.lc.onimg b,.lc.onimg .lead b{color:#f6d79b}
+.lc.onimg .credit,.lc.onimg .brand,.lc.onimg .pageno{color:rgba(255,255,255,.76)}
+.lc.onimg .stamp{color:#f6d79b;border-color:#f6d79b;background:rgba(0,0,0,.22)}
 
 /* 안전영역 가이드 오버레이 (진단 패널의 토글) */
 .sag{position:absolute;inset:0;z-index:60;pointer-events:none;display:none}
@@ -710,6 +741,14 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
       <span data-i18n="note6">SNS 캡션 · 해시태그 · 기획안 .doc</span>
     </div>
 
+    <div class="themebar rv" id="themeBar">
+      <div class="tb-head">
+        <span class="tb-t" data-i18n="themeTitle">🎨 1클릭 브랜드 컬러·톤 프리셋</span>
+        <span class="tb-s" data-i18n="themeSub">팔레트를 바꾸면 이 페이지의 모든 슬라이드·PNG·WCAG 명도 대비 진단이 즉시 따라갑니다.</span>
+      </div>
+      <div class="tb-list" id="themeRow" role="group" aria-label="브랜드 컬러·톤 프리셋"></div>
+    </div>
+
     <div class="presets rv" id="presetRow" role="group" aria-label="프로젝트 프리셋"></div>
 
     <div class="bld rv">
@@ -823,11 +862,12 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
             <input id="xpName" type="text" value="insta-carousel" autocomplete="off" spellcheck="false">
             <div class="hint" id="xpNameHint">insta-carousel_01_cover.png</div>
           </div>
-          <label class="xp-chk"><input type="checkbox" id="xpIncTxt" checked><span data-i18n="xpInc">carousel.json · caption.txt · sources.txt도 함께 담기</span></label>
+          <label class="xp-chk"><input type="checkbox" id="xpIncTxt" checked><span data-i18n="xpInc">carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기</span></label>
           <div class="xp-btns">
             <button type="button" id="xpZip" class="primary" data-i18n="xpZip">ZIP 한 번에 받기</button>
             <button type="button" id="xpCur" data-i18n="xpCur">현재 카드 PNG</button>
             <button type="button" id="xpAll" data-i18n="xpAll">개별 PNG 모두</button>
+            <button type="button" id="xpCsv" class="csv" data-i18n="xpCsv">📥 전체 슬라이드 문구·캡션 CSV</button>
           </div>
           <div class="xp-prog"><div class="xp-bar"><i id="xpBar"></i></div><span class="xp-stat" id="xpStat">대기</span></div>
           <div class="xp-log" id="xpLog"></div>
@@ -837,6 +877,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
         </div>
       </div>
       <p class="xp-note" data-i18n="xpNote">캔버스에 다시 그린 PNG는 미리보기와 같은 좌표·여백·글자 크기를 씁니다(1080×1080 정확). ZIP은 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.</p>
+      <p class="xp-note xp-csvnote" data-i18n="xpCsvNote">📥 <b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.</p>
     </div>
   </div>
 </section>
@@ -2630,7 +2671,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 
   /* ─────────────── 상태 ─────────────── */
   var state = {
-    key: 'archive', slides: [], brand: '', title: '', tags: '', tagsMore: '',
+    key: 'archive', theme: 'archive', slides: [], brand: '', title: '', tags: '', tagsMore: '',
     sourcesDetail: '', captionFixed: '', sel: 0, tab: 'json', dirty: false
   };
 
@@ -2640,6 +2681,144 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       outMeta = $('outMeta'), bgStats = $('bgStats'), bgList = $('bgList'),
       bpn = $('bpn'), blay = $('blay'), toastEl = $('toast'), brandIn = $('brandIn');
   if (!stage || !cardEl) return;
+
+  /* ─────────────── 브랜드 컬러·톤 프리셋 4종 ───────────────
+     비공개 전경은 HTML 프리뷰(.lc). 캔버스 PNG(CC)가 같은 값을 참조하도록
+     팔레트를 한 곳에서 정의한다. 팔레트를 바꾸면 WCAG 대비 진단도 그대로 다시 잰다. */
+  var THEME_ORDER = ['archive', 'hanji', 'fintech', 'mono'];
+  var THEMES = {
+    archive: {
+      no: 'THEME 01',
+      name: { ko: '공공 아카이브 네이비', en: 'Public archive navy' },
+      desc: { ko: '공공기관 보고서·기록물 · 신뢰', en: 'Official reports & records · trust' },
+      bg: '#0b1a2e', panel: '#13263d', line: '#2a4257', acc: '#d9b26a', acc2: '#c9453f',
+      head: '#fdfcf8', body: '#dbe4ef', muted: '#95a9bf', green: '#57c98d',
+      kickInk: '#ffffff', actInk: '#ffffff', shot: '#ffffff', capInk: '#3a3f49',
+      paper: '#f7f1e3', paperInk: '#20242c', paperSub: '#5a6070', paperNo: '#b3262f', paperLine: '#d8d0bc',
+      cover: 'contrast(1.14) brightness(.9) saturate(.92)',
+      cta: 'contrast(1.08) brightness(.42) saturate(.9)',
+      typo: 'radial-gradient(circle at 76% 16%,rgba(217,178,106,.16),transparent 54%),' +
+            'repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 64px),' +
+            'linear-gradient(158deg,#14283f,#081320 62%)',
+      glow: 'rgba(217,178,106,0.16)', scan: 'rgba(255,255,255,0.05)', grain: 'rgba(255,255,255,.03)'
+    },
+    hanji: {
+      no: 'THEME 02',
+      name: { ko: '기록유산 한지 베이지', en: 'Heritage hanji beige' },
+      desc: { ko: '고문서·유물·전시 · 따뜻한 종이', en: 'Old documents & exhibits · warm paper' },
+      bg: '#f4ecdb', panel: '#ece0c9', line: '#d9c8a7', acc: '#8a4f26', acc2: '#a33a2c',
+      head: '#241a12', body: '#3f3325', muted: '#736146', green: '#2f7a4f',
+      kickInk: '#ffffff', actInk: '#ffffff', shot: '#fffdf7', capInk: '#3a3020',
+      paper: '#fffdf6', paperInk: '#241a12', paperSub: '#6b5b45', paperNo: '#a33a2c', paperLine: '#e0d2b8',
+      cover: 'contrast(1.06) brightness(1.02) sepia(.3)',
+      cta: 'contrast(1.04) brightness(.46) sepia(.25)',
+      typo: 'radial-gradient(circle at 76% 16%,rgba(138,79,38,.12),transparent 54%),' +
+            'repeating-linear-gradient(90deg,rgba(90,60,20,.035) 0 1px,transparent 1px 64px),' +
+            'linear-gradient(158deg,#fbf5e8,#eee1c8 62%)',
+      glow: 'rgba(138,79,38,0.13)', scan: 'rgba(90,60,20,0.05)', grain: 'rgba(90,60,20,.03)'
+    },
+    fintech: {
+      no: 'THEME 03',
+      name: { ko: '금융·핀테크 다크골드', en: 'Fintech dark gold' },
+      desc: { ko: '금융 데이터·IR·프리미엄', en: 'Finance data & IR · premium' },
+      bg: '#0b0c0f', panel: '#15171c', line: '#2b2f38', acc: '#d8b04a', acc2: '#1f7a5a',
+      head: '#ffffff', body: '#e6e2d8', muted: '#9aa2af', green: '#35c08a',
+      kickInk: '#ffffff', actInk: '#ffffff', shot: '#ffffff', capInk: '#3a3f49',
+      paper: '#f6f1e2', paperInk: '#1c1e22', paperSub: '#5c6068', paperNo: '#9c7b1f', paperLine: '#dcd2b8',
+      cover: 'contrast(1.22) brightness(.86) sepia(.08)',
+      cta: 'contrast(1.18) brightness(.4) sepia(.06)',
+      typo: 'radial-gradient(circle at 76% 16%,rgba(216,176,74,.18),transparent 54%),' +
+            'repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 64px),' +
+            'linear-gradient(158deg,#171a20,#08090c 62%)',
+      glow: 'rgba(216,176,74,0.18)', scan: 'rgba(255,255,255,0.05)', grain: 'rgba(255,255,255,.03)'
+    },
+    mono: {
+      no: 'THEME 04',
+      name: { ko: '에디토리얼 모노', en: 'Editorial mono' },
+      desc: { ko: '잡지·브랜드 스토리 · 흑백', en: 'Magazine & brand story · mono' },
+      bg: '#ffffff', panel: '#f2f2ef', line: '#d6d6d0', acc: '#111111', acc2: '#111111',
+      head: '#111111', body: '#333333', muted: '#6b6b63', green: '#2b6b4a',
+      kickInk: '#ffffff', actInk: '#ffffff', shot: '#ffffff', capInk: '#333333',
+      paper: '#fafaf8', paperInk: '#111111', paperSub: '#5e5e58', paperNo: '#111111', paperLine: '#d6d6d0',
+      cover: 'grayscale(1) contrast(1.18) brightness(.95)',
+      cta: 'grayscale(1) contrast(1.15) brightness(.45)',
+      typo: 'radial-gradient(circle at 76% 16%,rgba(0,0,0,.06),transparent 54%),' +
+            'repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 64px),' +
+            'linear-gradient(158deg,#ffffff,#eaeae6 62%)',
+      glow: 'rgba(17,17,17,0.09)', scan: 'rgba(0,0,0,0.04)', grain: 'rgba(0,0,0,.03)'
+    }
+  };
+  var themeVars = {};
+
+  function hexA(hex, a) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return 'rgba(0,0,0,' + a + ')';
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  function themeCopy(key) {
+    var th = THEMES[key] || THEMES.archive;
+    return {
+      no: th.no,
+      name: th.name[LANG] || th.name.ko,
+      desc: th.desc[LANG] || th.desc.ko
+    };
+  }
+
+  function paintTheme(el) {
+    if (!el || !el.style) return;
+    Object.keys(themeVars).forEach(function (k) { el.style.setProperty(k, themeVars[k]); });
+  }
+
+  function applyTheme(key) {
+    var k = THEMES[key] ? key : 'archive', th = THEMES[k];
+    state.theme = k;
+    var quoteBg = hexA(th.acc, 0.08), stampBg = hexA(th.acc2, 0.08), frame = hexA(th.acc, 0.55);
+    themeVars = {
+      '--lbg': th.bg, '--lpanel': th.panel, '--lline': th.line, '--lgold': th.acc, '--lcrimson': th.acc2,
+      '--lcream': th.head, '--lsub': th.muted, '--lgreen': th.green, '--lamber': th.acc,
+      '--lhead': th.head, '--lbody': th.body, '--lreelt': th.body, '--lquote': th.body,
+      '--lquotebg': quoteBg, '--lshot': th.shot, '--lcapink': th.capInk,
+      '--lpaper': th.paper, '--lpaperink': th.paperInk, '--lpapersub': th.paperSub,
+      '--lpaperno': th.paperNo, '--lpaperline': th.paperLine,
+      '--lframe': frame, '--ltypo': th.typo, '--lkickink': th.kickInk, '--lactink': th.actInk,
+      '--lstampbg': stampBg, '--lgrain': th.grain,
+      '--lcoverfilter': th.cover, '--lctafilter': th.cta
+    };
+    /* 캔버스 PNG 렌더러도 같은 팔레트를 쓴다 */
+    CC.bg = th.bg; CC.panel = th.panel; CC.gold = th.acc; CC.crimson = th.acc2;
+    CC.cream = th.head; CC.head = th.head; CC.lead = th.body; CC.sub = th.muted;
+    CC.green = th.green; CC.line = th.line; CC.quoteBg = quoteBg; CC.quoteInk = th.body;
+    CC.stampBg = stampBg; CC.frame = frame; CC.kickerInk = th.kickInk; CC.actionInk = th.actInk;
+    CC.shot = th.shot; CC.shotInk = th.capInk;
+    CC.paper = th.paper; CC.paperInk = th.paperInk; CC.paperSub = th.paperSub;
+    CC.paperNo = th.paperNo; CC.paperLine = th.paperLine;
+    CC.glow = th.glow; CC.scan = th.scan;
+    CC.filters = { cover: th.cover, cta: th.cta };
+    if (cardEl && cardEl.firstChild) paintTheme(cardEl.firstChild);
+    if (typeof scanBox !== 'undefined' && scanBox) paintTheme(scanBox);
+    renderThemes();
+    renderCard();
+    renderDiag();
+    if (typeof scheduleOut === 'function') scheduleOut();
+  }
+
+  function renderThemes() {
+    var row = $('themeRow');
+    if (!row) return;
+    row.innerHTML = THEME_ORDER.map(function (k) {
+      var th = THEMES[k], c = themeCopy(k);
+      return '<button type="button" class="tcard' + (k === state.theme ? ' on' : '') + '" data-t="' + k + '"' +
+        ' aria-pressed="' + (k === state.theme) + '">' +
+        '<span class="tsw" aria-hidden="true"><i style="background:' + th.bg + '"></i><i style="background:' + th.panel +
+        '"></i><i style="background:' + th.acc + '"></i><i style="background:' + th.acc2 + '"></i></span>' +
+        '<span class="tk">' + th.no + '</span>' +
+        '<span class="tn">' + esc(c.name) + '</span>' +
+        '<span class="td">' + esc(c.desc) + '</span></button>';
+    }).join('');
+  }
 
   /* ─────────────── 유틸 ─────────────── */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -2693,6 +2872,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       note5: '전 슬라이드 1080×1080 PNG · ZIP',
       note6: 'SNS 캡션 · 해시태그 · 기획안 .doc',
       presetAria: '프로젝트 프리셋',
+      themeTitle: '🎨 1클릭 브랜드 컬러·톤 프리셋',
+      themeSub: '팔레트를 바꾸면 이 페이지의 모든 슬라이드·PNG·WCAG 명도 대비 진단이 즉시 따라갑니다.',
+      themeAria: '브랜드 컬러·톤 프리셋',
+      toastTheme: '테마 적용 — {name} · 전체 슬라이드 팔레트 전환',
+      xpCsv: '📥 전체 슬라이드 문구·캡션 CSV',
+      xpCsvNote: '📥 <b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.',
+      toastCsv: 'CSV 내려받기 — {name} · {n}행',
+      xpCsvDone: '문구·캡션 CSV 저장 완료 — {name} · {n}행',
       langAria: '카드 문구 언어',
       brandL: '브랜드', brandHint: '모든 카드 하단에 고정',
       addCard: '+ 카드 추가',
@@ -2733,7 +2920,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       metaCap: '{lines}줄 · 인스타 본문 + 릴스 + 해시태그', metaSrc: '{lines}줄 · 카드별 표기 + 원출처',
       xpTitle: '🖼️ 전 슬라이드 1080×1080 PNG · ZIP 내보내기', xpBadge: 'LOCAL · 외부 전송 0',
       xpCount: '{n}장 · 1080×1080', xpName: '파일명 접두어',
-      xpInc: 'carousel.json · caption.txt · sources.txt도 함께 담기',
+      xpInc: 'carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기',
       xpZip: 'ZIP 한 번에 받기', xpCur: '현재 카드 PNG', xpAll: '개별 PNG 모두',
       xpEmpty: '버튼을 누르면 표지부터 마무리 카드까지 1080×1080 PNG로 다시 그려 여기에 썸네일을 보여 줍니다. 이미지·폰트·문구는 이 브라우저 안에서만 처리되고 어디에도 전송되지 않습니다.',
       xpNote: '캔버스에 다시 그린 PNG는 미리보기와 같은 좌표·여백·글자 크기를 씁니다(1080×1080 정확). ZIP은 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.',
@@ -2774,6 +2961,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       note5: 'All slides as 1080×1080 PNG · ZIP',
       note6: 'Caption · hashtags · plan .doc',
       presetAria: 'Project presets',
+      themeTitle: '🎨 One-click brand colour & tone presets',
+      themeSub: 'Switch the palette and every slide, PNG and the WCAG contrast audit follow instantly.',
+      themeAria: 'Brand colour and tone presets',
+      toastTheme: 'Theme applied — {name} · every slide re-paletted',
+      xpCsv: '📥 Slide copy & caption CSV',
+      xpCsvNote: '📥 The <b>CSV</b> lists <b>card no. · layout · title · body · credit</b> plus the post caption line, hashtags and the full caption, built in this browser as <b>UTF-8 with BOM</b> (opens in Excel without broken Hangul) — nothing uploaded.',
+      toastCsv: 'CSV downloaded — {name} · {n} rows',
+      xpCsvDone: 'Copy & caption CSV saved — {name} · {n} rows',
       langAria: 'Card copy language',
       brandL: 'Brand', brandHint: 'Fixed on every card footer',
       addCard: '+ Add card',
@@ -2814,7 +3009,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       metaCap: '{lines} lines · main caption + reels + hashtags', metaSrc: '{lines} lines · per-card credits + sources',
       xpTitle: '🖼️ Export every slide as 1080×1080 PNG · ZIP', xpBadge: 'LOCAL · nothing uploaded',
       xpCount: '{n} cards · 1080×1080', xpName: 'File name prefix',
-      xpInc: 'Also include carousel.json · caption.txt · sources.txt',
+      xpInc: 'Also include carousel.json · caption.txt · sources.txt · copy.csv',
       xpZip: 'Download all as ZIP', xpCur: 'Current card PNG', xpAll: 'Every PNG separately',
       xpEmpty: 'Press a button to redraw every card — cover to closing — on a 1080×1080 canvas. Thumbnails appear here. Images, fonts and copy stay in this browser; nothing is uploaded.',
       xpNote: 'Each PNG is drawn on a real 1080×1080 canvas with the same coordinates, margins and type sizes as the preview. The ZIP is stored uncompressed and opens on macOS, Windows and phones.',
@@ -2945,6 +3140,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       el.innerHTML = t(el.getAttribute('data-i18n'));
     });
     if (presetRow) presetRow.setAttribute('aria-label', t('presetAria'));
+    var tr = $('themeRow');
+    if (tr) tr.setAttribute('aria-label', t('themeAria'));
     var sec = document.getElementById('builder');
     if (sec) sec.setAttribute('lang', LANG);
     var tog = $('langTog');
@@ -2981,6 +3178,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     });
     applyI18n();
     renderPresets();
+    renderThemes();
     loadPreset(state.key, true);
     if (!quiet) say(t('toastLang', { lang: langName() }));
   }
@@ -3026,7 +3224,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     }).join('');
     var bg = s.image
       ? '<img class="bgimg" src="' + esc(s.image) + '" alt="" style="object-position:' +
-        (s.image_position || 'center 30%') + ';filter:contrast(1.18) brightness(.92) sepia(.18)" ' +
+        (s.image_position || 'center 30%') + ';filter:var(--lcoverfilter,contrast(1.18) brightness(.92) sepia(.18))" ' +
         'onerror="this.style.display=\'none\'"><div class="shade"></div>'
       : '<div class="shade typo"></div>';
     var stamp = s.stamp ? '<div class="stamp">' + rich(s.stamp) + '</div>' : '';
@@ -3178,7 +3376,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     }).join('');
     var bg = s.image
       ? '<img class="bgimg" src="' + esc(s.image) + '" alt="" style="object-position:' +
-        (s.image_position || 'center 40%') + ';filter:contrast(1.1) brightness(.42) sepia(.15)" ' +
+        (s.image_position || 'center 40%') + ';filter:var(--lctafilter,contrast(1.1) brightness(.42) sepia(.15))" ' +
         'onerror="this.style.display=\'none\'"><div class="shade" style="background:rgba(0,0,0,.28)"></div>'
       : '<div class="shade typo"></div>';
     return bg + chrome(ctx) +
@@ -3193,7 +3391,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     var s = state.slides[state.sel];
     if (!s) { cardEl.innerHTML = ''; return; }
     var fn = R[s.layout] || R.quote;
-    cardEl.innerHTML = '<div class="lc">' + fn(s, { no: state.sel + 1, total: state.slides.length, brand: state.brand }) + '</div>';
+    var onImg = !!(s.image && (s.layout === 'cover' || s.layout === 'cta'));
+    cardEl.innerHTML = '<div class="lc' + (onImg ? ' onimg' : '') + '">' + fn(s, { no: state.sel + 1, total: state.slides.length, brand: state.brand }) + '</div>';
+    paintTheme(cardEl.firstChild);
     ensureGuides();
   }
 
@@ -3493,8 +3693,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     var layout = s.layout;
     if (layout !== 'cover' && layout !== 'cta') return lcBg;
     var im = root.querySelector('img.bgimg');
-    var px = im ? sampleImage(im, rect) : null;
-    var img = px || { r: 26, g: 29, b: 34 };
+    /* 사진이 없거나 못 읽었으면 카드 배경 그대로 — typo 그라디언트가 깔린 상태 */
+    if (!im || im.style.display === 'none' || !im.complete || !im.naturalWidth) return lcBg;
+    var px = sampleImage(im, rect);
+    if (!px) return lcBg;
+    var img = px;
     if (layout === 'cta') {          /* brightness(.42) + rgba(0,0,0,.28) */
       var f = 0.42 * 0.72;
       return { r: img.r * f, g: img.g * f, b: img.b * f, a: 1 };
@@ -3536,7 +3739,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     return '본문';
   }
 
-  var TEXT_SEL = '.kicker,.h1,.h2,.lead,.credit,.bignum,.unit,.docquote,.docquote small,' +
+  var TEXT_SEL = '.kicker,.h1,.h2,.lead,.lead b,.h1 b,.credit,.bignum,.unit,.docquote,.docquote small,' +
     '.reel .t,.reel .d,.reel .no,.tier .t,.tier .d,.yr,.tx,.fcard .t,.fcard .d,.cap,.action,.badge';
 
   function measureSlide(s, withContrast) {
@@ -3549,6 +3752,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     function add(lv, text) { issues.push({ level: lv, text: text }); }
 
     try {
+      scanBox.classList.toggle('onimg', !!(s.image && (s.layout === 'cover' || s.layout === 'cta')));
       scanBox.innerHTML = (R[s.layout] || R.quote)(s, { no: 1, total: 1, brand: state.brand });
 
       /* ① 제목 — 실제 렌더 줄 수와 글자수 */
@@ -3815,7 +4019,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   }
 
   function specText() {
-    var spec = { title: state.title, brand: state.brand, size: '1080x1080', theme: {} };
+    var spec = { title: state.title, brand: state.brand, size: '1080x1080', theme: themeSpec() };
     spec.slides = state.slides.map(cleanSlide);
     return JSON.stringify(spec, null, 2);
   }
@@ -3871,6 +4075,71 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     });
     out += t('srcDetail') + '\n' + (state.sourcesDetail || '');
     return out;
+  }
+
+  /* ─────────────── 스펙 테마 · 전체 문구⸱캡션 CSV (UTF-8 BOM) ─────────────── */
+  function themeSpec() {
+    var th = THEMES[state.theme] || THEMES.archive;
+    return {
+      bg: th.bg, panel: th.panel, cream: th.head, accent: th.acc, second: th.acc2, sub: th.muted,
+      body: th.body, line: th.line, quotebg: hexA(th.acc, 0.08), frame: hexA(th.acc, 0.55)
+    };
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v).replace(/\r\n|\r|\n/g, '\r\n');   /* 엑셀 호환: 셀 안 줄바꿈도 CRLF */
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  /* 게시 캡션 엔진(postBody)이 그 카드에 대해 실제로 내보내는 한 줄 — 표지 후킹 / 중간 요약 / 마무리 */
+  function cardCaptionLine(s, i, n) {
+    if (i === 0) return titleLines(s.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+    if (i === n - 1) {
+      var close = sentence(s.lead, LANG === 'en' ? 118 : 96);
+      var act = stripBold(s.action || '').trim();
+      return [close, act ? '→ ' + act : ''].filter(function (x) { return x; }).join(' ');
+    }
+    return capOneLine(s).replace(/^·\s*/, '');
+  }
+
+  function csvRows() {
+    var ko = LANG !== 'en';
+    var head = ko
+      ? ['카드 번호', '레이아웃', '제목', '본문', '출처', '카드 캡션(게시용)', '해시태그', '게시 캡션 전체']
+      : ['Card', 'Layout', 'Title', 'Body', 'Credit', 'Card caption (post)', 'Hashtags', 'Full post caption'];
+    var p = postText(), n = state.slides.length, rows = [head];
+    state.slides.forEach(function (s, i) {
+      rows.push([
+        String(i + 1),
+        s.layout + ' · ' + String(layName(s.layout)).replace(/ — /, ' · '),
+        titleLines(s.title).map(stripBold).join(' / '),
+        slideBodyLines(s).join(' / '),
+        creditPlain(s.credit || ''),
+        cardCaptionLine(s, i, n),
+        i === 0 ? p.tags : '',
+        i === 0 ? p.body : ''
+      ]);
+    });
+    return rows;
+  }
+
+  function csvText() {
+    return '\ufeff' + csvRows().map(function (r) {
+      return r.map(csvCell).join(',');
+    }).join('\r\n') + '\r\n';
+  }
+
+  function csvName() {
+    var base = LANG === 'en' ? 'carousel-copy' : '카드뉴스_문구';
+    return base + '_' + state.key + '_' + today() + '.csv';
+  }
+
+  function exportCsv() {
+    if (!state.slides.length) { say(t('xpNoSlide')); return; }
+    var rows = csvRows().length - 1;
+    download(csvName(), csvText(), 'text/csv;charset=utf-8');
+    say(t('toastCsv', { name: csvName(), n: rows }));
+    logLine(t('xpCsvDone', { name: csvName(), n: rows }), 'ok');
   }
 
   var outTimer = null;
@@ -4541,7 +4810,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   var CW = 1080, PX0 = 86, PY0 = 70, PY1 = 930, CCOL = CW - PX0 * 2;
   var CC = { bg: '#0a0c10', panel: '#14171d', gold: '#e8b45a', crimson: '#e03540',
              cream: '#faf3e3', sub: '#8d94a2', white: '#ffffff', lead: '#e5ddc9',
-             green: '#5fd07f', quoteBg: 'rgba(232,180,90,0.07)' };
+             green: '#5fd07f', quoteBg: 'rgba(232,180,90,0.07)',
+             head: '#ffffff', quoteInk: '#f2ecdb', line: '#262b35',
+             kickerInk: '#ffffff', actionInk: '#ffffff', shot: '#ffffff', shotInk: '#3a3f49',
+             paper: '#f5efdf', paperInk: '#20242c', paperSub: '#5a6070', paperNo: '#b3262f', paperLine: '#d8d0bc',
+             frame: 'rgba(232,180,90,0.55)', stampBg: 'rgba(224,53,64,0.08)',
+             glow: 'rgba(232,180,90,0.16)', scan: 'rgba(255,255,255,0.05)',
+             headTop: '#ffffff', leadTop: '#e5ddc9', accentTop: '#e8b45a',
+             filters: { cover: 'contrast(1.18) brightness(0.92) sepia(0.18)', cta: 'contrast(1.1) brightness(0.42) sepia(0.15)' } };
   var CFONT = "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
   function cfont(size, weight) { return (weight || 400) + ' ' + size + 'px ' + CFONT; }
   var imgEls = {};
@@ -4608,7 +4884,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         line.forEach(function (seg) {
           if (!seg.t) return;
           ctx.font = cfont(size, seg.b ? Math.max(700, weight || 400) : (weight || 400));
-          ctx.fillStyle = seg.b ? (boldColor || CC.gold) : color;
+          ctx.fillStyle = seg.b ? (boldColor || CC.accentTop) : color;
           ctx.fillText(seg.t, cx, baseY);
           cx += ctx.measureText(seg.t).width;
         });
@@ -4661,7 +4937,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   }
 
   function drawChrome(ctx) {
-    ctx.strokeStyle = 'rgba(232,180,90,0.55)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = CC.frame; ctx.lineWidth = 2;
     ctx.strokeRect(25, 25, CW - 50, CW - 50);
     ctx.strokeStyle = CC.gold; ctx.lineWidth = 4;
     var L = 34, P = [[16, 16, 1, 1], [CW - 16, 16, -1, 1], [16, CW - 16, 1, -1], [CW - 16, CW - 16, -1, -1]];
@@ -4671,7 +4947,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0], p[1] + L * p[3]);
       ctx.stroke();
     });
-    ctx.save(); ctx.globalAlpha = 0.05; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1;
+    ctx.save(); ctx.globalAlpha = 0.05; ctx.strokeStyle = CC.scan; ctx.lineWidth = 1;
     for (var yy = 2; yy < CW; yy += 4) { ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(CW, yy); ctx.stroke(); }
     ctx.restore();
   }
@@ -4694,7 +4970,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     var h = size * 1.6 + padY * 2;
     if (draw) {
       ctx.fillStyle = CC.crimson; ctx.fillRect(x, y, bw, h);
-      ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = CC.kickerInk; ctx.textBaseline = 'middle';
       ctx.fillText(label, x + padL, y + h / 2 + 1);
       ctx.textBaseline = 'alphabetic';
     }
@@ -4704,6 +4980,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 
   function drawStamp(ctx, text) {
     var label = stripBold(text);
+    var ink = CC.stampInk || CC.crimson;
     ctx.save();
     ctx.translate(CW - 84, 166);
     ctx.rotate(-8 * Math.PI / 180);
@@ -4711,10 +4988,10 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     try { ctx.letterSpacing = '2.8px'; } catch (e) { }
     var tw = Math.min(ctx.measureText(label).width, 376);
     var w = tw + 44, h = 28 * 1.4 + 20;
-    ctx.strokeStyle = CC.crimson; ctx.lineWidth = 5;
-    ctx.fillStyle = 'rgba(224,53,64,0.08)';
+    ctx.strokeStyle = ink; ctx.lineWidth = 5;
+    ctx.fillStyle = CC.stampBg;
     roundRect(ctx, -w, 0, w, h, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = CC.crimson; ctx.textBaseline = 'middle';
+    ctx.fillStyle = ink; ctx.textBaseline = 'middle';
     ctx.fillText(clipText(ctx, label, 376), -w + 22, h / 2 + 1);
     try { ctx.letterSpacing = '0px'; } catch (e) { }
     ctx.restore();
@@ -4729,12 +5006,12 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     if (draw) {
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 18;
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, total);
+      ctx.fillStyle = CC.shot; ctx.fillRect(x, y, w, total);
       ctx.restore();
       if (op.img) drawCover(ctx, op.img, x + pad, y + pad, innerW, ih, op.pos || 'center');
       else drawPlaceholder(ctx, x + pad, y + pad, innerW, ih);
       if (capLines.length) {
-        ctx.font = cfont(capSize, 700); ctx.fillStyle = '#3a3f49'; ctx.textAlign = 'center';
+        ctx.font = cfont(capSize, 700); ctx.fillStyle = CC.shotInk; ctx.textAlign = 'center';
         capLines.forEach(function (ln, i) {
           var txt = ln.map(function (s) { return s.t; }).join('');
           ctx.fillText(txt, x + w / 2, y + pad + ih + 10 + capSize * 1.55 * (i + 0.82));
@@ -4889,7 +5166,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     if (draw) {
       ctx.fillStyle = CC.quoteBg; ctx.fillRect(x, y, w, total);
       ctx.fillStyle = CC.gold; ctx.fillRect(x, y, bw, total);
-      opText(ctx, q, x + bw + padX, y + padY, innerW, 32, 1.6, '#f2ecdb', 400, true);
+      opText(ctx, q, x + bw + padX, y + padY, innerW, 32, 1.6, CC.quoteInk, 400, true);
       if (source) opText(ctx, source, x + bw + padX, y + padY + qh + 8, innerW, 21, 1.5, CC.sub, 400, true);
     }
     return total;
@@ -4902,7 +5179,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     var bw = ctx.measureText(label).width + padX * 2, h = size * 1.4 + padY * 2;
     if (draw) {
       ctx.fillStyle = CC.crimson; ctx.fillRect(x, y, bw, h);
-      ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = CC.actionInk; ctx.textBaseline = 'middle';
       ctx.fillText(label, x + padX, y + h / 2 + 1);
       ctx.textBaseline = 'alphabetic';
     }
@@ -4926,15 +5203,15 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         ctx.translate(x + p[1] + cw / 2, y + p[0] + ch / 2);
         ctx.rotate(rot);
         ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
-        ctx.fillStyle = '#f5efdf'; ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+        ctx.fillStyle = CC.paper; ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
         ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-        ctx.strokeStyle = '#d8d0bc'; ctx.lineWidth = 1; ctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
+        ctx.strokeStyle = CC.paperLine; ctx.lineWidth = 1; ctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
         var ox = -cw / 2 + padX, oy = -ch / 2 + padY;
-        ctx.font = '900 25px ui-monospace, Menlo, monospace'; ctx.fillStyle = '#b3262f';
+        ctx.font = '900 25px ui-monospace, Menlo, monospace'; ctx.fillStyle = CC.paperNo;
         ctx.fillText(stripBold(c.no), ox, oy + 25);
         var ty = oy + noH + 4;
-        ty += opText(ctx, c.title, ox, ty, innerW, 25, 1.35, '#20242c', 900, true);
-        if (c.desc) opText(ctx, c.desc, ox, ty + 4, innerW, 19, 1.4, '#5a6070', 400, true);
+        ty += opText(ctx, c.title, ox, ty, innerW, 25, 1.35, CC.paperInk, 900, true);
+        if (c.desc) opText(ctx, c.desc, ox, ty + 4, innerW, 19, 1.4, CC.paperSub, 400, true);
         ctx.restore();
       }
     });
@@ -4952,12 +5229,12 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
           var lines = String(op.text == null ? '' : op.text).split('\n'), hh = 0;
           lines.forEach(function (ln, i) {
             var gold = op.goldLast && i === lines.length - 1;
-            hh += opText(ctx, ln, x, cy + hh, w, 80, 1.24, gold ? CC.gold : '#ffffff', 900, draw);
+            hh += opText(ctx, ln, x, cy + hh, w, 80, 1.24, gold ? CC.accentTop : CC.headTop, 900, draw);
           });
           cy += hh; break;
         }
-        case 'h2': cy += opText(ctx, op.text, x, cy, w, op.size || 54, 1.27, '#ffffff', 900, draw); break;
-        case 'lead': cy += opText(ctx, op.text, x, cy, w, op.size || 31, op.lh || 1.6, CC.lead, 400, draw); break;
+        case 'h2': cy += opText(ctx, op.text, x, cy, w, op.size || 54, 1.27, CC.headTop, 900, draw); break;
+        case 'lead': cy += opText(ctx, op.text, x, cy, w, op.size || 31, op.lh || 1.6, CC.leadTop, 400, draw); break;
         case 'credit': cy += opText(ctx, op.text, x, cy, w, 19, 1.5, CC.sub, 400, draw); break;
         case 'divider':
           if (draw) {
@@ -4985,17 +5262,23 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     ctx.clearRect(0, 0, CW, CW);
     ctx.fillStyle = CC.bg; ctx.fillRect(0, 0, CW, CW);
     var bgImg = s.image ? imgEls[s.image] : null;
+    /* 사진 위(커버·CTA) 카드는 테마와 무관하게 밝은 글자 */
+    var onImg = !!(bgImg && (s.layout === 'cover' || s.layout === 'cta'));
+    CC.headTop = onImg ? '#ffffff' : CC.head;
+    CC.leadTop = onImg ? '#e5ddc9' : CC.lead;
+    CC.accentTop = onImg ? '#f6d79b' : CC.gold;
+    CC.stampInk = onImg ? '#f6d79b' : CC.crimson;
     if ((s.layout === 'cover' || s.layout === 'cta') && bgImg) {
       drawCover(ctx, bgImg, 0, 0, CW, CW, s.image_position || (s.layout === 'cover' ? 'center 30%' : 'center 40%'),
-        s.layout === 'cover' ? 'contrast(1.18) brightness(0.92) sepia(0.18)' : 'contrast(1.1) brightness(0.42) sepia(0.15)');
+        s.layout === 'cover' ? CC.filters.cover : CC.filters.cta);
       var g = ctx.createLinearGradient(0, 0, 0, CW);
       if (s.layout === 'cover') { g.addColorStop(0, 'rgba(0,0,0,0.34)'); g.addColorStop(0.64, 'rgba(0,0,0,0.95)'); g.addColorStop(1, 'rgba(0,0,0,0.95)'); }
       else { g.addColorStop(0, 'rgba(0,0,0,0.28)'); g.addColorStop(1, 'rgba(0,0,0,0.28)'); }
       ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CW);
     } else if (s.layout === 'cover' || s.layout === 'cta') {
-      ctx.fillStyle = '#07080b'; ctx.fillRect(0, 0, CW, CW);
+      ctx.fillStyle = CC.bg; ctx.fillRect(0, 0, CW, CW);
       var rg = ctx.createRadialGradient(CW * 0.76, CW * 0.16, 0, CW * 0.76, CW * 0.16, CW * 0.62);
-      rg.addColorStop(0, 'rgba(232,180,90,0.16)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      rg.addColorStop(0, CC.glow); rg.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = rg; ctx.fillRect(0, 0, CW, CW);
     }
     drawChrome(ctx);
@@ -5312,6 +5595,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         files.push({ name: 'carousel.json', blob: new Blob([specText()], { type: 'application/json;charset=utf-8' }) });
         files.push({ name: 'caption.txt', blob: new Blob([buildCaption()], { type: 'text/plain;charset=utf-8' }) });
         files.push({ name: 'sources.txt', blob: new Blob([buildSources()], { type: 'text/plain;charset=utf-8' }) });
+        files.push({ name: 'copy.csv', blob: new Blob([csvText()], { type: 'text/csv;charset=utf-8' }) });
       }
       return zipStore(files).then(function (z) {
         saveBlob(xpBase() + '_1080x1080.zip', z);
@@ -5358,6 +5642,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   if ($('xpZip')) $('xpZip').addEventListener('click', exportZip);
   if ($('xpAll')) $('xpAll').addEventListener('click', exportAllPng);
   if ($('xpCur')) $('xpCur').addEventListener('click', exportCurrent);
+  if ($('xpCsv')) $('xpCsv').addEventListener('click', exportCsv);
   if ($('xpName')) $('xpName').addEventListener('input', function () {
     var hint = $('xpNameHint');
     var s = state.slides[state.sel];
@@ -5379,7 +5664,18 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   window.addEventListener('orientationchange', fit);
 
   /* ─────────────── 시작 ─────────────── */
+  var themeBtnRow = $('themeRow');
+  if (themeBtnRow) themeBtnRow.addEventListener('click', function (e) {
+    var b = e.target.closest('.tcard');
+    if (!b) return;
+    var k = b.getAttribute('data-t');
+    if (!k || k === state.theme) return;
+    applyTheme(k);
+    say(t('toastTheme', { name: themeCopy(k).name }));
+  });
+
   applyI18n();
+  applyTheme('archive');
   renderPresets();
   loadPreset('archive', true);
   fit();

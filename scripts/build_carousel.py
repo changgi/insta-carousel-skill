@@ -137,8 +137,9 @@ def slide_cover(s, ctx):
              if s.get("stamp") else "")
     sub = (f'<p class="lead" style="font-size:27px; margin-top:14px;">{rich(s["sub"])}</p>'
            if s.get("sub") else "")
+    card_cls = "card onimg" if s.get("image") else "card"
     return f"""
-<div class="card">
+<div class="{card_cls}">
   {bg}<div class="grain"></div><div class="frame"></div>
   <div class="col">
     <div><span class="kicker">{rich(s.get('kicker'))}</span></div>
@@ -368,8 +369,9 @@ def slide_cta(s, ctx):
     action = (f'<div style="margin-top:26px; display:inline-block; background:var(--crimson); '
               f'color:#fff; font-weight:900; font-size:30px; padding:18px 34px; letter-spacing:.02em;">'
               f'{rich(s["action"])}</div>') if s.get("action") else ""
+    card_cls = "card onimg" if s.get("image") else "card"
     return f"""
-<div class="card">
+<div class="{card_cls}">
   {bg}<div class="grain"></div><div class="frame"></div>
   <div class="col">
     <div><span class="kicker">{rich(s.get('kicker'))}</span></div>
@@ -481,7 +483,8 @@ def build(spec: dict, spec_path: Path) -> str:
     theme = spec.get("theme") or {}
     theme_css = ""
     mapping = {"bg": "--bg", "panel": "--panel", "cream": "--cream",
-               "accent": "--gold", "second": "--crimson", "sub": "--sub"}
+               "accent": "--gold", "second": "--crimson", "sub": "--sub",
+               "body": "--body", "line": "--line", "quotebg": "--quote-bg", "frame": "--frame"}
     decls = " ".join(f"{mapping[k]}:{v};" for k, v in theme.items() if k in mapping)
     if decls:
         theme_css = f"<style>:root{{{decls}}}</style>"
