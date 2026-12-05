@@ -16,7 +16,7 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 | ![cover](docs/showcase_01_cover.png) | ![pano](docs/showcase_02_pano.png) | ![map](docs/showcase_03_map.png) |
 
 ▶ **[웹에서 실제 출력 8장을 넘겨 보기 → changgi.github.io/insta-carousel-skill](https://changgi.github.io/insta-carousel-skill/)**
-슬라이드 넘기기 · **브라우저 내 실시간 빌더(프리셋 7종)** · 캡션 복사 · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
+슬라이드 넘기기 · **브라우저 내 실시간 빌더(프리셋 7종 · KO/EN)** · **전 슬라이드 1080×1080 PNG/ZIP 내보내기** · 캡션 복사 · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
 
 ## 특징
 
@@ -38,6 +38,14 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
   아키타입·제목·리드·강조 수치를 고치면 1080×1080 프리뷰가 즉시 바뀌고, 리드 140자
   예산을 바로 경고합니다. 완성된 `carousel.json` · `caption.txt` · `sources.txt`를
   복사·다운로드하면 그대로 `build_carousel.py`에 넣을 수 있습니다(외부 CDN 0)
+- **전 슬라이드 1080×1080 PNG · ZIP 내보내기** — 빌더의 프리뷰(표지~마무리)를 **실제
+  1080×1080 캔버스에 다시 그려** 개별 PNG 또는 ZIP 한 묶음으로 내려받습니다. 압축 없이
+  묶은 ZIP에는 PNG와 함께 `carousel.json` · `caption.txt` · `sources.txt`도 들어가고,
+  내보낸 카드는 썸네일로 확인한 뒤 개별 저장할 수 있습니다. 이미지·폰트·문구는 브라우저
+  안에서만 처리되어 **외부 전송 0**(Canvas 2D, 외부 라이브러리 0)
+- **KO / EN 문구 전환** — 프리셋 7종의 카드 문구·브랜드·캡션·출처가 한국어/영어 두 벌로
+  들어 있고, 빌더 UI 라벨·진단 문구·내보내는 JSON/캡션/출처도 같은 언어로 따라갑니다.
+  영어 카드뉴스를 같은 화면에서 바로 뽑아낼 수 있습니다
 - **가독성·여백·대비 자동 진단** — 카드마다 ① 제목 줄바꿈·글자수 ② 본문 밀도(글자 예산·세로
   넘침) ③ 배경-글자 명도 대비(WCAG 2.1 AA, 사진 위에서는 글자 뒤 픽셀을 직접 샘플링)
   ④ 안전여백(하단 150px·좌우 60px·브랜드 겹침)을 실시간 계산해 통과/주의/위험 배지로
@@ -99,6 +107,21 @@ python scripts/verify_output.py out/png --expect 8
 전체 필드는 [`schema/carousel.schema.json`](schema/carousel.schema.json),
 실제 8장 예시는 [`examples/sample_carousel.json`](examples/sample_carousel.json)에 있습니다.
 샘플의 렌더 결과(PNG 8장)는 [`docs/preview/`](docs/preview/)에 커밋되어 있습니다.
+
+## 브라우저에서 PNG·ZIP으로 바로 내보내기
+
+[스킬 페이지](https://changgi.github.io/insta-carousel-skill/) 02번 섹션의 빌더에서
+프리셋을 골라 문구를 고친 뒤 **전 슬라이드 1080×1080 PNG · ZIP** 버튼을 누릅니다.
+
+- **ZIP 한 번에 받기** — `insta-carousel_01_cover.png` … `insta-carousel_08_cta.png` +
+  `carousel.json` · `caption.txt` · `sources.txt`를 한 폴더로 묶어 받습니다
+- **현재 카드 PNG / 개별 PNG 모두** — 한 장만, 또는 파일을 하나씩 따로 내려받습니다
+- 파일명 접두어는 입력칸에서 바꿀 수 있습니다(`my-deck_03_list.png`처럼 저장)
+- 내보낸 카드는 패널 썸네일로 바로 확인하고, 각 썸네일의 **저장**으로 개별 보관할 수 있습니다
+- **KO / EN 토글** — 같은 레이아웃·같은 수치로 카드 문구를 영어판으로 바꿔 뽑습니다
+
+렌더는 미리보기와 같은 좌표·여백·글자 크기를 쓰는 **Canvas 2D** 위에서 일어납니다.
+서버·CDN·외부 라이브러리가 없고 네트워크 요청도 보내지 않습니다.
 
 ## 렌더러 단독 사용
 

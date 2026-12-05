@@ -123,6 +123,16 @@ python scripts/make_carousel.py template.html --outdir out --only 3,7     # 수�
 반드시 붙여서 약속한 개수를 기계적으로 보증하라. `--size 1080x1350`(세로형) 지원.
 의존성: Python+Pillow, Chrome/Edge. 컨테이너·CI(root)에서 샌드박스 오류가 나면 `--no-sandbox`.
 
+### 4.5 브라우저에서 바로 — 1080×1080 PNG · ZIP 내보내기
+
+스킬 페이지(<https://changgi.github.io/insta-carousel-skill/>)의 02번 빌더는 설치 없이
+프리셋 7종(**KO/EN 두 벌**)을 불러와 문구를 고치고, **표지부터 마무리 카드까지 전부를
+실제 1080×1080 캔버스에 다시 그려** 개별 PNG 또는 ZIP 한 묶음으로 내려받는다.
+ZIP은 압축 없이 묶여 `carousel.json` · `caption.txt` · `sources.txt`를 함께 담고,
+이미지·폰트·문구는 브라우저 밖으로 나가지 않는다(Canvas 2D, 외부 라이브러리 0).
+용도: 급한 단발 홍보물·문구 A/B 비교·클라이언트에 뼈대 먼저 보여주기.
+정식 납품은 4번 스크립트 렌더 + 5번 육안 검수를 거친다.
+
 ## 5. 육안 검수 — 생략 금지
 
 **PNG 전부를 Read 도구로 열어 확인한다.** 경험상 첫 렌더에서 2~4장은 결함이 있다.
