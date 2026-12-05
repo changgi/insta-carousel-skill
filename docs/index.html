@@ -6094,6 +6094,23 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   }
 
   /* ③ 네이버 블로그 · 뉴스레터 — [카드뉴스] 제목 · ■ 소제목 · 출처 */
+  function blogBody(s) {
+    var out = [], ko = LANG !== 'en';
+    var lead = stripBold(s.lead || '').replace(/\s+/g, ' ').trim();
+    if (lead) out.push(lead);
+    if (s.number != null && s.number !== '') {
+      out.push((ko ? '핵심 수치: ' : 'Key figure: ') + s.number + (s.unit ? ' ' + s.unit : ''));
+    }
+    if (s.quote) out.push('“' + stripBold(s.quote) + '”' + (s.source ? ' ' + stripBold(s.source) : ''));
+    (s.items || []).forEach(function (it) { out.push('· ' + [it.no, it.title].filter(Boolean).join(' · ') + (it.sub ? ' — ' + it.sub : '')); });
+    (s.events || []).forEach(function (it) { out.push('· ' + [it.year, it.text].filter(Boolean).join(' ')); });
+    (s.tiers || []).forEach(function (it) { out.push('· ' + [it.icon, it.title, it.desc].filter(Boolean).join(' ')); });
+    (s.cards || []).forEach(function (it) { out.push('· ' + [it.no, it.title].filter(Boolean).join(' · ') + (it.desc ? ' — ' + it.desc : '')); });
+    (s.captions || []).forEach(function (c) { out.push('· ' + c); });
+    if (s.caption) out.push('· ' + s.caption);
+    return out;
+  }
+
   function chanBl() {
     var d = deckInfo(), ko = LANG !== 'en';
     if (!d.n) return '';
@@ -6105,11 +6122,15 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     d.sl.forEach(function (s, i) {
       if (i === 0) return;
       var ttl = titleLines(s.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
-      var body = slideBodyLines(s).join('\n');
-      if (!ttl && !body) return;
+      var body = blogBody(s);
+      if (i === d.n - 1) {
+        var act = stripBold(s.action || '').trim();
+        if (act) body.push('→ ' + act);
+      }
+      if (!ttl && !body.length) return;
       n++;
       L.push('', '■ ' + ('0' + n).slice(-2) + ' ' + (ttl || d.name || d.brand || ''));
-      if (body) L.push(body);
+      body.forEach(function (line) { L.push(line); });
     });
     L.push('', '―――');
     if (d.credit) L.push(chT('src') + d.credit);
