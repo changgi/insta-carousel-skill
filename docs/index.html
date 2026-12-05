@@ -446,6 +446,48 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .renderhint code{font-size:10.5px;white-space:normal;word-break:break-all}
 @media(max-width:980px){.bld{grid-template-columns:1fr}.bld-l{position:static}}
 
+/* ── 게시 세트 — SNS 캡션 · 기획안 .doc ── */
+.post{margin-top:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.post-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line2)}
+.post-head .pt{font-size:13px;font-weight:900;color:var(--cream);letter-spacing:-.01em;word-break:keep-all}
+.post-head .pb{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--green);border:1px solid rgba(95,208,127,.42);padding:3px 7px;white-space:nowrap}
+.post-head .pm{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--sub2);white-space:nowrap}
+.post-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;padding:16px;align-items:start}
+.pcard{border:1px solid var(--line2);background:#0b0d12;min-width:0;display:flex;flex-direction:column}
+.pcard-head{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.pcard-head .h{font-size:12px;font-weight:900;color:var(--cream);letter-spacing:.01em;word-break:keep-all}
+.pcard-head .n{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--sub2);white-space:nowrap}
+.pcard-head .n.over{color:#ff8f7a;font-weight:700}
+.ptabs{display:flex;gap:4px;padding:9px 12px 0;flex-wrap:wrap}
+.ptabs button{background:transparent;border:1px solid var(--line2);color:var(--sub);font-family:inherit;font-size:11px;font-weight:800;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.ptabs button:hover{border-color:var(--line);color:var(--cream)}
+.ptabs button.on{background:rgba(232,180,90,.1);border-color:var(--gold);color:var(--gold)}
+.pcard pre{flex:1;max-height:308px;overflow:auto;margin:9px 12px 0;padding:11px 12px;background:#08090d;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#d6dce6;white-space:pre-wrap;word-break:break-word}
+.pcard pre::-webkit-scrollbar{width:8px}
+.pcard pre::-webkit-scrollbar-thumb{background:#2a2f3a;border-radius:4px}
+.pfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 12px;margin-top:auto}
+.pfoot button{font-family:inherit;font-size:11.5px;font-weight:900;padding:8px 13px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream);transition:background .15s,border-color .15s,color .15s}
+.pfoot button:hover{border-color:var(--gold);color:var(--gold)}
+.pfoot button.primary{background:var(--gold);border-color:var(--gold);color:#12141a}
+.pfoot button.primary:hover{background:#f0c273;color:#12141a}
+.pfoot .lnk{background:none;border:none;padding:8px 2px;color:var(--sub2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pfoot .lnk:hover{color:var(--gold)}
+.pfoot .sp{margin-left:auto}
+.pnote{padding:0 12px 12px;font-size:10.5px;line-height:1.7;color:var(--sub2);word-break:keep-all}
+.pnote b{color:var(--gold-soft);font-weight:800}
+.doc-list{margin:11px 12px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.doc-list li{font-size:11.5px;line-height:1.55;color:var(--sub);padding-left:15px;position:relative;word-break:keep-all}
+.doc-list li::before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-weight:900}
+.doc-list li b{color:var(--cream);font-weight:800}
+.doc-info{margin:11px 12px 0;border:1px solid var(--line2);background:#08090d;padding:9px 11px;font-family:var(--mono);font-size:10.5px;line-height:1.65;color:var(--sub2);word-break:break-all}
+.doc-info b{color:var(--gold)}
+.doc-info .ok{color:var(--green)}
+.doc-info .warn{color:var(--gold)}
+.doc-info .bad{color:#ff8f7a}
+@media(max-width:900px){.post-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.post-grid{padding:12px;gap:12px}.pcard pre{font-size:11px;max-height:248px}.pfoot button{flex:1 1 40%;padding:8px 6px;font-size:11px}.pfoot .lnk{flex:1 1 auto}}
+
 /* ── 1080×1080 live card ── */
 .lc{--lbg:#0a0c10;--lpanel:#14171d;--lgold:#e8b45a;--lcrimson:#e03540;--lcream:#faf3e3;--lsub:#8d94a2;--lgreen:#5fd07f;--lamber:#e8b45a;
   width:1080px;height:1080px;position:relative;overflow:hidden;background:var(--lbg);color:var(--lcream);
@@ -665,6 +707,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
       <span data-i18n="note3">가독성·안전여백·WCAG 대비 자동 진단</span>
       <span data-i18n="note4">carousel.json · caption.txt · sources.txt</span>
       <span data-i18n="note5">전 슬라이드 1080×1080 PNG · ZIP</span>
+      <span data-i18n="note6">SNS 캡션 · 해시태그 · 기획안 .doc</span>
     </div>
 
     <div class="presets rv" id="presetRow" role="group" aria-label="프로젝트 프리셋"></div>
@@ -717,6 +760,53 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
           <div class="meta" id="outMeta"></div>
         </div>
         <p class="renderhint" id="renderHint">내려받은 <code>carousel.json</code>은 <code>python scripts/build_carousel.py carousel.json --outdir out</code>로 바로 렌더됩니다. 이미지 경로는 실행 폴더 기준으로 고치세요.</p>
+      </div>
+    </div>
+
+    <div class="post rv" id="post">
+      <div class="post-head">
+        <span class="pt" data-i18n="postTitle">📣 게시 세트 — SNS 캡션 · 해시태그 · 기획안</span>
+        <span class="pb" data-i18n="postBadge">LOCAL · 외부 전송 0</span>
+        <span class="pm" id="postMeta">—</span>
+      </div>
+      <div class="post-grid">
+        <div class="pcard" id="capCard">
+          <div class="pcard-head">
+            <span class="h" data-i18n="capTitle">📣 SNS 캡션 · 해시태그</span>
+            <span class="n" id="capStat">0 / 2,200</span>
+          </div>
+          <div class="ptabs" role="tablist" aria-label="캡션 보기">
+            <button type="button" class="on" data-capv="full" role="tab" aria-selected="true" data-i18n="capTabFull">본문 + 태그</button>
+            <button type="button" data-capv="body" role="tab" aria-selected="false" data-i18n="capTabBody">본문</button>
+            <button type="button" data-capv="tags" role="tab" aria-selected="false" data-i18n="capTabTags">해시태그</button>
+          </div>
+          <pre id="capOut" aria-live="polite" tabindex="0"></pre>
+          <div class="pfoot">
+            <button type="button" id="capCopy" class="primary" data-i18n="capCopy">현재 보기 복사</button>
+            <button type="button" id="capCopyBody" class="lnk" data-i18n="capCopyBody">본문만</button>
+            <button type="button" id="capCopyTags" class="lnk" data-i18n="capCopyTags">태그만</button>
+          </div>
+          <p class="pnote" data-i18n="capNote">인스타그램 본문 한도 <b>2,200자</b> 안에서, 지금 편집 중인 카드 문구로 훅·핵심 3~4개·출처를 다시 조립합니다. 해시태그는 프리셋 태그에서 <b>15개</b>를 골라 중복을 지웁니다.</p>
+        </div>
+        <div class="pcard" id="docCard">
+          <div class="pcard-head">
+            <span class="h" data-i18n="docTitle">📑 카드뉴스 제작·게시 기획안 (.doc)</span>
+            <span class="n" data-i18n="docBadge">A4 · 공문서형</span>
+          </div>
+          <ul class="doc-list">
+            <li data-i18n="docL1"><b>개요</b> — 콘텐츠명·채널·타깃·게시 예정·카드 수</li>
+            <li data-i18n="docL2"><b>슬라이드 문구 표</b> — 표지부터 마무리까지 연번·구성·제목·본문·출처</li>
+            <li data-i18n="docL3"><b>게시 캡션 · 해시태그</b> — 그대로 붙여 넣을 본문</li>
+            <li data-i18n="docL4"><b>자동 검수 결과</b> — 카드별 WCAG 명도 대비·제목 줄수·밀도·안전여백</li>
+            <li data-i18n="docL5"><b>검수 체크리스트 · 결재란</b> — 담당·검토·결재</li>
+          </ul>
+          <div class="doc-info" id="docInfo">—</div>
+          <div class="pfoot">
+            <button type="button" id="docDl" class="primary" data-i18n="docDl">기획안 .doc 내려받기</button>
+            <button type="button" id="docView" class="lnk" data-i18n="docView">미리보기</button>
+          </div>
+          <p class="pnote" data-i18n="docNote">Word·한글에서 바로 열리는 <b>.doc</b>(UTF-8 BOM, A4 세로)로 이 브라우저에서 만듭니다. 타깃·결재란은 빈칸으로 두었으니 부서 규칙에 맞게 채우세요.</p>
+        </div>
       </div>
     </div>
 
@@ -2562,7 +2652,10 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     return esc(v).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
   }
   function stripBold(v) { return String(v == null ? '' : v).replace(/\*\*/g, ''); }
-  function creditPlain(v) { return stripBold(v).replace(/^출처\s*:\s*/, '').trim(); }
+  function creditPlain(v) {
+    return stripBold(String(v == null ? '' : v))
+      .replace(/^\s*(출처|자료|제공|Source|Credit|Courtesy)\s*[:：]\s*/i, '').trim();
+  }
   function titleLines(v) {
     if (Array.isArray(v)) return v.slice();
     v = String(v == null ? '' : v);
@@ -2598,6 +2691,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       note3: '가독성·안전여백·WCAG 대비 자동 진단',
       note4: 'carousel.json · caption.txt · sources.txt',
       note5: '전 슬라이드 1080×1080 PNG · ZIP',
+      note6: 'SNS 캡션 · 해시태그 · 기획안 .doc',
       presetAria: '프로젝트 프리셋',
       langAria: '카드 문구 언어',
       brandL: '브랜드', brandHint: '모든 카드 하단에 고정',
@@ -2651,6 +2745,23 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       xpZipFail: 'ZIP을 만들지 못했습니다 — 개별 PNG로 받아 주세요',
       xpCanvasFail: '이 브라우저에서 캔버스 렌더가 막혔습니다 — Chrome·Edge 최신 버전에서 시도해 주세요',
       xpCurDone: '현재 카드 PNG 저장 — {name}',
+      postTitle: '📣 게시 세트 — SNS 캡션 · 해시태그 · 기획안', postBadge: 'LOCAL · 외부 전송 0',
+      capTitle: '📣 SNS 캡션 · 해시태그',
+      capTabFull: '본문 + 태그', capTabBody: '본문', capTabTags: '해시태그',
+      capCopy: '현재 보기 복사', capCopyBody: '본문만', capCopyTags: '태그만',
+      capStat: '{n} / {max}자 · 태그 {tags}', capEmpty: '카드 문구를 채우면 캡션이 여기에 생성됩니다.',
+      capNote: '인스타그램 본문 한도 <b>2,200자</b> 안에서, 지금 편집 중인 카드 문구로 훅·핵심 3~4개·출처를 다시 조립합니다. 해시태그는 프리셋 태그에서 <b>15개</b>를 골라 중복을 지웁니다.',
+      postMeta: '{name} · {n}장 · {lang}',
+      docTitle: '📑 카드뉴스 제작·게시 기획안 (.doc)', docBadge: 'A4 · 공문서형',
+      docL1: '<b>개요</b> — 콘텐츠명·채널·타깃·게시 예정·카드 수',
+      docL2: '<b>슬라이드 문구 표</b> — 표지부터 마무리까지 연번·구성·제목·본문·출처',
+      docL3: '<b>게시 캡션 · 해시태그</b> — 그대로 붙여 넣을 본문',
+      docL4: '<b>자동 검수 결과</b> — 카드별 WCAG 명도 대비·제목 줄수·밀도·안전여백',
+      docL5: '<b>검수 체크리스트 · 결재란</b> — 담당·검토·결재',
+      docDl: '기획안 .doc 내려받기', docView: '미리보기',
+      docInfo: '카드 {n}장 · 해시태그 {tags}개 · 캡션 {chars}자<br>표 3개(개요·문구·검수) · 체크리스트 10항목 · 결재란',
+      docNote: 'Word에서 바로 열리는 <b>.doc</b>(HTML 기반, UTF-8 BOM, A4 세로)로 이 브라우저에서 만듭니다. 타깃·결재란은 빈칸으로 두었으니 부서 규칙에 맞게 채우세요.',
+      toastDoc: '기획안 내려받기 — {name}', toastDocFail: '기획안을 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요',
       unitCard: '장'
     },
     en: {
@@ -2661,6 +2772,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       note3: 'Automatic legibility, safe-margin and WCAG contrast audit',
       note4: 'carousel.json · caption.txt · sources.txt',
       note5: 'All slides as 1080×1080 PNG · ZIP',
+      note6: 'Caption · hashtags · plan .doc',
       presetAria: 'Project presets',
       langAria: 'Card copy language',
       brandL: 'Brand', brandHint: 'Fixed on every card footer',
@@ -2714,6 +2826,23 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       xpZipFail: 'Could not build the ZIP — download the PNGs individually',
       xpCanvasFail: 'Canvas rendering is blocked in this browser — try the latest Chrome or Edge',
       xpCurDone: 'Current card PNG saved — {name}',
+      postTitle: '📣 Publishing set — caption · hashtags · plan', postBadge: 'LOCAL · nothing uploaded',
+      capTitle: '📣 Instagram caption · hashtags',
+      capTabFull: 'Caption + tags', capTabBody: 'Caption', capTabTags: 'Hashtags',
+      capCopy: 'Copy this view', capCopyBody: 'Caption only', capCopyTags: 'Tags only',
+      capStat: '{n} / {max} chars · {tags} tags', capEmpty: 'Fill in the card copy and the caption appears here.',
+      capNote: 'Rebuilt from the cards you are editing, kept inside Instagram’s <b>2,200-character</b> limit: hook, 3–4 key points, credit. Hashtags come from the preset tags — <b>15</b>, de-duplicated.',
+      postMeta: '{name} · {n} cards · {lang}',
+      docTitle: '📑 Production & publishing plan (.doc)', docBadge: 'A4 · official form',
+      docL1: '<b>Overview</b> — title, channel, audience, publish date, card count',
+      docL2: '<b>Slide copy table</b> — number, layout, title, body and credit, cover to close',
+      docL3: '<b>Caption & hashtags</b> — ready to paste',
+      docL4: '<b>Automated audit</b> — WCAG contrast, title lines, density and safe margin per card',
+      docL5: '<b>Checklist & sign-off</b> — prepared, reviewed, approved',
+      docDl: 'Download the .doc', docView: 'Preview',
+      docInfo: '{n} cards · {tags} hashtags · {chars} caption chars<br>3 tables (overview · copy · audit) · 10-item checklist · sign-off',
+      docNote: 'Built in this browser as a <b>.doc</b> (HTML-based, UTF-8 BOM, A4 portrait) that opens in Word. Audience and sign-off fields are left blank for your office rules.',
+      toastDoc: 'Downloading the plan — {name}', toastDocFail: 'Could not build the plan — try again in a moment',
       unitCard: ' slides'
     }
   };
@@ -2837,6 +2966,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     if (xc) xc.textContent = t('xpCount', { n: state.slides.length || 0 });
     var xs = $('xpStat');
     if (xs && !XP.busy && !XP.items.length) xs.textContent = t('xpIdle');
+    if (typeof renderPost === 'function' && $('capOut')) renderPost();
   }
 
   function setLang(next, quiet) {
@@ -3758,6 +3888,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       : state.tab === 'caption' ? t('metaCap', { lines: lines })
       : t('metaSrc', { lines: lines });
     outMeta.textContent = info;
+    schedulePost();
   }
 
   /* ─────────────── 프리셋 ─────────────── */
@@ -4043,6 +4174,365 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     var name = state.tab === 'json' ? 'carousel.json' : state.tab === 'caption' ? 'caption.txt' : 'sources.txt';
     download(name, outText.textContent, state.tab === 'json' ? 'application/json;charset=utf-8' : 'text/plain;charset=utf-8');
     say(t('toastDownload', { name: name }));
+  });
+
+  /* ═══════════════ 📣 SNS 캡션 · 해시태그 자동 생성 ═══════════════ */
+  var capOut = $('capOut'), capStat = $('capStat'), postMeta = $('postMeta'), docInfoBox = $('docInfo');
+  var CAPV = 'full';
+  var TAG_FALLBACK = {
+    ko: ['#카드뉴스', '#인스타카드뉴스', '#기록', '#아카이브', '#정보공유', '#기록관리', '#디지털아카이브', '#스토리텔링', '#공공데이터', '#콘텐츠'],
+    en: ['#cardnews', '#instagramcarousel', '#archives', '#records', '#digitalarchive', '#storytelling', '#publicservice', '#korea', '#history', '#content']
+  };
+
+  /* 프리셋 태그 → 15개 상한 · 10개 하한 · 중복 제거 (프리셋이 정한 순서를 지킨다) */
+  function tagList() {
+    var raw = String(state.tags || '') + '\n' + String(state.tagsMore || '');
+    var seen = {}, all = [];
+    raw.split(/[\s,]+/).forEach(function (tok) {
+      var w = String(tok || '').trim(), i = w.indexOf('#');
+      if (i < 0) return;
+      w = '#' + w.slice(i + 1).replace(/[^0-9A-Za-z_가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+      if (w.length < 2) return;
+      var k = w.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1;
+      all.push(w);
+    });
+    var out = all.slice(0, 15);
+    if (out.length < 10) {
+      (TAG_FALLBACK[LANG] || TAG_FALLBACK.ko).forEach(function (x) {
+        if (out.length >= 10 || seen[x.toLowerCase()]) return;
+        seen[x.toLowerCase()] = 1;
+        out.push(x);
+      });
+    }
+    return { tags: out, total: all.length };
+  }
+
+  /* 프리셋에 손으로 쓴 캡션이 있고 아직 편집하지 않았다면 본문만 떼어 쓴다 */
+  function fixedCaptionBody() {
+    if (!state.captionFixed || state.dirty) return '';
+    var lines = String(state.captionFixed).split('\n'), cut = lines.length;
+    for (var i = 0; i < lines.length; i++) if (/^\s*#/.test(lines[i])) { cut = i; break; }
+    return lines.slice(0, cut).join('\n').replace(/[\s\u00a0]+$/, '').replace(/\n{3,}/g, '\n\n');
+  }
+
+  function capOneLine(s) {
+    var ttl = titleLines(s.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+    var dd = sentence(s.lead, LANG === 'en' ? 92 : 62);
+    if (ttl && dd) return '· ' + ttl + ' — ' + dd;
+    return '· ' + (ttl || dd);
+  }
+
+  function postBody() {
+    var fixed = fixedCaptionBody();
+    if (fixed) return fixed;
+    var sl = state.slides || [];
+    if (!sl.length) return '';
+    var cover = sl[0], last = sl[sl.length - 1], L = [];
+    var hook = titleLines(cover.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+    if (hook) L.push(hook);
+    var lead1 = sentence(cover.lead, LANG === 'en' ? 150 : 118);
+    if (lead1 && lead1 !== hook) L.push(lead1);
+    var mids = sl.slice(1, -1).filter(function (s) {
+      return titleLines(s.title).join('').trim() || stripBold(s.lead).trim();
+    }).slice(0, 4);
+    if (mids.length) { L.push(''); mids.forEach(function (s) { L.push(capOneLine(s)); }); }
+    if (sl.length > 1) {
+      var close = sentence(last.lead, LANG === 'en' ? 118 : 96);
+      var act = stripBold(last.action || '').trim();
+      if (close) { L.push(''); L.push(close); }
+      if (act) L.push('→ ' + act);
+    }
+    var cr = creditPlain(last.credit || cover.credit || '');
+    if (cr) { L.push(''); L.push('―――'); L.push(t('capSource') + cr); }
+    if (state.brand) { L.push(''); L.push(state.brand); }
+    return L.join('\n').trim();
+  }
+
+  function postText() {
+    var body = postBody(), tl = tagList(), tags = tl.tags.join(' ');
+    return {
+      body: body, tags: tags, tagsArr: tl.tags, total: tl.total,
+      full: (body ? body + '\n\n' : '') + tags
+    };
+  }
+
+  function renderPost() {
+    if (!capOut) return;
+    var p = postText();
+    capOut.textContent = (CAPV === 'body' ? p.body : CAPV === 'tags' ? p.tags : p.full) || t('capEmpty');
+    var n = p.full.length;
+    if (capStat) {
+      capStat.textContent = t('capStat', { n: n.toLocaleString(), max: '2,200', tags: p.tagsArr.length });
+      capStat.classList.toggle('over', n > 2200);
+    }
+    if (postMeta) postMeta.textContent = t('postMeta', {
+      name: presetCopy(state.key).name, n: state.slides.length, lang: LANG === 'en' ? 'EN' : 'KO'
+    });
+    if (docInfoBox) docInfoBox.innerHTML = t('docInfo', { n: state.slides.length, tags: p.tagsArr.length, chars: n.toLocaleString() });
+  }
+
+  var postTimer = null;
+  function schedulePost() { clearTimeout(postTimer); postTimer = setTimeout(renderPost, 180); }
+
+  if (capOut) {
+    Array.prototype.forEach.call(document.querySelectorAll('#capCard .ptabs button'), function (b) {
+      b.addEventListener('click', function () {
+        CAPV = b.getAttribute('data-capv');
+        Array.prototype.forEach.call(document.querySelectorAll('#capCard .ptabs button'), function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderPost();
+      });
+    });
+    if ($('capCopy')) $('capCopy').addEventListener('click', function () {
+      var p = postText();
+      copyText(CAPV === 'body' ? p.body : CAPV === 'tags' ? p.tags : p.full);
+    });
+    if ($('capCopyBody')) $('capCopyBody').addEventListener('click', function () { copyText(postText().body); });
+    if ($('capCopyTags')) $('capCopyTags').addEventListener('click', function () { copyText(postText().tags); });
+  }
+
+  /* ═══════════════ 📑 카드뉴스 제작·게시 기획안 (.doc) ═══════════════ */
+  var DOC = {
+    ko: {
+      kind: '[별첨]', title: '카드뉴스 제작·게시 기획안', sub: '인스타그램 캐러셀 · 내부 검토·결재용',
+      docNo: '문서번호', issued: '시행일', dept: '부서', drafter: '담당',
+      s1: '1. 개요', s2: '2. 슬라이드별 문구', s3: '3. 게시 캡션 · 해시태그', s4: '4. 자동 검수 결과 (WCAG 2.1 AA)',
+      s5: '5. 검수 체크리스트', s6: '6. 결재',
+      fName: '콘텐츠명', fBrand: '브랜드·기관', fChannel: '게시 채널', fTarget: '타깃 독자', fWhen: '게시 예정일',
+      fDate: '작성일', fCards: '카드 수', fLang: '제작 언어', fPreset: '프리셋', fTool: '제작 도구',
+      channel: '인스타그램 피드 — 캐러셀 1080×1080',
+      target: '(예: 기록·문화유산에 관심 있는 20~40대)', when: '(검토 후 확정)',
+      tool: 'insta-carousel-skill 브라우저 빌더 · 외부 전송 0',
+      thNo: '연번', thLay: '구성', thTitle: '제목', thBody: '본문·리드', thCredit: '근거·출처',
+      thCard: '카드', thRatio: '명도 대비', thGrade: '등급', thTitleQ: '제목(줄·자)', thDens: '본문 밀도',
+      thSafe: '안전여백', thJudge: '판정',
+      capHead: '본문 캡션 (그대로 붙여 넣기)', tagHead: '해시태그',
+      sum: '자동 검수 요약',
+      sumText: '카드 {n}장 — 통과 {ok} · 주의 {warn} · 위험 {bad} · 최저 명도 대비 {min}',
+      thItem: '검수 항목', thRule: '기준', thResult: '측정 결과', thPass: '판정',
+      c1: '인스타그램 본문 한도', c2: '해시태그 개수', c3: '명도 대비(WCAG 2.1 AA)',
+      c4: '제목 줄수·글자 한도', c5: '본문 밀도(글자 예산)', c6: '하단 안전영역·좌우 여백',
+      c7: '이미지·폰트 라이선스', c8: '출처·원판번호 표기', c9: '개인정보·민감정보', c10: '최종 육안 검수(390px)',
+      r1: '본문은 2,200자 이내', r2: '10~15개 권장', r3: '본문 4.5:1 · 대형 3:1',
+      r4: '제목 2줄 · 한도 이내', r5: '100% 이하 권장', r6: '하단 150px · 좌우 60px',
+      r7: '퍼블릭 도메인·이용허락 확인', r8: '카드마다 출처 표기', r9: '인물·연락처 등 미포함', r10: '휴대폰 390px에서 확인',
+      byHand: '□ 직접 확인',
+      okWord: '통과', warnWord: '주의', badWord: '위험', minWord: '최저',
+      signRole: '구분', signName: '성명', signDate: '일자', signSeal: '서명·직인',
+      roleDraft: '담당', roleReview: '검토', roleApprove: '결재',
+      foot: '이 문서는 insta-carousel-skill 브라우저 빌더에서 생성했습니다. 카드 문구·이미지는 브라우저 밖으로 전송되지 않았습니다. 게시 전 이미지 권리 확인과 육안 검수를 마치세요.',
+      none: '—'
+    },
+    en: {
+      kind: '[Attachment]', title: 'Card news production & publishing plan', sub: 'Instagram carousel · internal review and sign-off',
+      docNo: 'Doc. no.', issued: 'Issue date', dept: 'Department', drafter: 'Prepared by',
+      s1: '1. Overview', s2: '2. Slide copy', s3: '3. Caption & hashtags', s4: '4. Automated audit (WCAG 2.1 AA)',
+      s5: '5. Review checklist', s6: '6. Sign-off',
+      fName: 'Content title', fBrand: 'Brand / institution', fChannel: 'Channel', fTarget: 'Target audience', fWhen: 'Planned publish',
+      fDate: 'Prepared', fCards: 'Cards', fLang: 'Language', fPreset: 'Preset', fTool: 'Tool',
+      channel: 'Instagram feed — carousel 1080×1080',
+      target: '(e.g. readers aged 20–40 interested in records and heritage)', when: '(to be fixed after review)',
+      tool: 'insta-carousel-skill browser builder · nothing uploaded',
+      thNo: 'No.', thLay: 'Layout', thTitle: 'Title', thBody: 'Lead & body', thCredit: 'Credit / source',
+      thCard: 'Card', thRatio: 'Contrast', thGrade: 'Grade', thTitleQ: 'Title (lines·chars)', thDens: 'Density',
+      thSafe: 'Safe margin', thJudge: 'Result',
+      capHead: 'Caption (paste as is)', tagHead: 'Hashtags',
+      sum: 'Audit summary',
+      sumText: '{n} cards — pass {ok} · watch {warn} · fail {bad} · lowest contrast {min}',
+      thItem: 'Check', thRule: 'Rule', thResult: 'Measured', thPass: 'Result',
+      c1: 'Instagram caption limit', c2: 'Hashtag count', c3: 'Contrast (WCAG 2.1 AA)',
+      c4: 'Title lines and width', c5: 'Text density', c6: 'Bottom safe area and side margins',
+      c7: 'Image and font licences', c8: 'Credits and reel numbers', c9: 'Personal or sensitive data', c10: 'Final visual check (390px)',
+      r1: 'Within 2,200 characters', r2: '10–15 recommended', r3: 'body 4.5:1 · large 3:1',
+      r4: '2 lines, within limit', r5: '100% or less recommended', r6: 'bottom 150px · sides 60px',
+      r7: 'public domain or permission confirmed', r8: 'credit on every card', r9: 'no names or contact details', r10: 'checked at 390px on a phone',
+      byHand: '□ check by hand',
+      okWord: 'PASS', warnWord: 'WATCH', badWord: 'FAIL', minWord: 'lowest',
+      signRole: 'Role', signName: 'Name', signDate: 'Date', signSeal: 'Signature / seal',
+      roleDraft: 'Prepared', roleReview: 'Reviewed', roleApprove: 'Approved',
+      foot: 'Generated by the insta-carousel-skill browser builder. Card copy and images never left this browser. Confirm image rights and run the visual check before publishing.',
+      none: '—'
+    }
+  };
+
+  function hx(v) { return esc(String(v == null ? '' : v)).replace(/\n/g, '<br>'); }
+
+  function slideBodyLines(s) {
+    var out = [], ko = LANG !== 'en';
+    var lead = stripBold(s.lead || '').replace(/\s+/g, ' ').trim();
+    if (lead) out.push(lead);
+    if (s.number != null && s.number !== '') out.push((ko ? '수치: ' : 'Figure: ') + s.number + ' ' + (s.unit || ''));
+    if (s.quote) out.push('“' + stripBold(s.quote) + '”' + (s.source ? ' ' + stripBold(s.source) : ''));
+    (s.items || []).forEach(function (it) { out.push('· ' + [it.no, it.title, it.sub].filter(function (x) { return x; }).join(' — ')); });
+    (s.events || []).forEach(function (it) { out.push('· ' + [it.year, it.text].filter(function (x) { return x; }).join(' ')); });
+    (s.tiers || []).forEach(function (it) { out.push('· ' + [it.icon, it.title, it.desc].filter(function (x) { return x; }).join(' ')); });
+    (s.cards || []).forEach(function (it) { out.push('· ' + [it.no, it.title, it.desc].filter(function (x) { return x; }).join(' — ')); });
+    (s.captions || []).forEach(function (c) { out.push((ko ? '· 사진 캡션: ' : '· photo caption: ') + c); });
+    if (s.caption) out.push((ko ? '· 사진 캡션: ' : '· photo caption: ') + s.caption);
+    if (s.action) out.push((ko ? '· 행동 유도: ' : '· call to action: ') + s.action);
+    return out;
+  }
+
+  function docHtml() {
+    var ko = LANG !== 'en', D = DOC[ko ? 'ko' : 'en'];
+    var p = postText();
+    var ds = state.slides.map(function (s) { try { return measureSlide(s, true); } catch (e) { return null; } });
+    var cnt = { ok: 0, warn: 0, bad: 0 }, minR = 0, densMax = 0, tWarn = 0, sWarn = 0;
+    ds.forEach(function (m) {
+      if (!m) return;
+      cnt[m.level] = (cnt[m.level] || 0) + 1;
+      var r = parseFloat(String(m.stats.contrast.text));
+      if (!isNaN(r) && (!minR || r < minR)) minR = r;
+      densMax = Math.max(densMax, m.stats.density.pct || 0);
+      if (m.stats.title.level !== 'ok') tWarn++;
+      if (m.stats.safe.level !== 'ok') sWarn++;
+    });
+    var n = state.slides.length, d = today(), name = presetCopy(state.key).name;
+    var credN = state.slides.filter(function (s) { return stripBold(s.credit || '').trim(); }).length;
+
+    var rows = state.slides.map(function (s, i) {
+      return '<tr><td class="c">' + (i + 1) + '</td>' +
+        '<td class="c">' + hx(String(layName(s.layout)).split(' — ')[0]) + '</td>' +
+        '<td>' + hx(titleLines(s.title).map(stripBold).join('\n') || D.none) + '</td>' +
+        '<td>' + hx(slideBodyLines(s).join('\n') || D.none) + '</td>' +
+        '<td class="sm">' + hx(creditPlain(s.credit || '') || D.none) + '</td></tr>';
+    }).join('');
+
+    var arows = state.slides.map(function (s, i) {
+      var m = ds[i];
+      if (!m) return '<tr><td class="c">' + (i + 1) + '</td><td colspan="7" class="c">' + D.none + '</td></tr>';
+      var st = m.stats;
+      return '<tr><td class="c">' + (i + 1) + '</td>' +
+        '<td class="c">' + hx(String(layName(s.layout)).split(' — ')[0]) + '</td>' +
+        '<td class="c">' + esc(st.contrast.text) + '</td>' +
+        '<td class="c">' + esc(st.contrast.grade) + '</td>' +
+        '<td class="c">' + esc(st.title.v) + '</td>' +
+        '<td class="c">' + esc(st.density.v) + '</td>' +
+        '<td class="c">' + esc(st.safe.v) + '</td>' +
+        '<td class="c"><b>' + esc(D[m.level + 'Word']) + '</b></td></tr>';
+    }).join('');
+
+    function cl(no, item, rule, result, pass) {
+      return '<tr><td class="c">' + no + '</td><td>' + item + '</td><td class="sm">' + rule +
+        '</td><td class="sm">' + result + '</td><td class="c">' + pass + '</td></tr>';
+    }
+    var capLen = p.full.length, tagN = p.tagsArr.length;
+    var cRows = '';
+    cRows += cl(1, D.c1, D.r1, capLen.toLocaleString() + (ko ? '자' : ' chars'), capLen <= 2200 ? '○' : '×');
+    cRows += cl(2, D.c2, D.r2, tagN + (ko ? '개' : ''), (tagN >= 10 && tagN <= 15) ? '○' : '×');
+    cRows += cl(3, D.c3, D.r3, (minR ? minR.toFixed(1) + ':1' : D.none), cnt.bad ? '×' : cnt.warn ? '△' : '○');
+    cRows += cl(4, D.c4, D.r4, tWarn ? (ko ? tWarn + '장 주의' : tWarn + ' cards watch') : (ko ? '전 카드 이상 없음' : 'all clear'), tWarn ? '△' : '○');
+    cRows += cl(5, D.c5, D.r5, densMax + '%', densMax > 130 ? '×' : densMax > 100 ? '△' : '○');
+    cRows += cl(6, D.c6, D.r6, sWarn ? (ko ? sWarn + '장 주의' : sWarn + ' cards watch') : (ko ? '전 카드 확보' : 'all clear'), sWarn ? '△' : '○');
+    cRows += cl(7, D.c7, D.r7, D.byHand, '□');
+    cRows += cl(8, D.c8, D.r8, n + (ko ? '장 중 ' : ' cards · ') + credN + (ko ? '장 표기' : ' with credit'), credN === n ? '○' : '△');
+    cRows += cl(9, D.c9, D.r9, D.byHand, '□');
+    cRows += cl(10, D.c10, D.r10, D.byHand, '□');
+
+    var sign = '<tr>' +
+      '<td class="c">' + D.roleDraft + '</td><td>' + D.roleReview + '</td><td>' + D.roleApprove + '</td></tr>' +
+      '<tr><td class="sig">' + D.signName + '</td><td class="sig">' + D.signName + '</td><td class="sig">' + D.signName + '</td></tr>' +
+      '<tr><td class="sig">' + D.signDate + '</td><td class="sig">' + D.signDate + '</td><td class="sig">' + D.signDate + '</td></tr>' +
+      '<tr><td class="seal">' + D.signSeal + '</td><td class="seal">' + D.signSeal + '</td><td class="seal">' + D.signSeal + '</td></tr>';
+
+    var css = '@page WordSection1{size:21cm 29.7cm;margin:2cm 1.8cm 1.8cm 1.8cm;}' +
+      'div.WordSection1{page:WordSection1;}' +
+      'body{font-family:\'맑은 고딕\',\'Malgun Gothic\',\'Apple SD Gothic Neo\',sans-serif;font-size:10pt;color:#111;line-height:1.6;}' +
+      'p{margin:0 0 6pt;}' +
+      '.hd{width:100%;border-collapse:collapse;margin-bottom:14pt;}' +
+      '.hd td{border:1px solid #333;padding:4pt 6pt;font-size:9pt;}' +
+      '.hd .lbl{width:16%;background:#eef1f5;font-weight:bold;color:#333;}' +
+      'h1{font-family:\'맑은 고딕\',\'Malgun Gothic\',sans-serif;font-size:19pt;letter-spacing:-0.5pt;margin:10pt 0 2pt;text-align:center;}' +
+      '.sub{text-align:center;font-size:9.5pt;color:#555;margin-bottom:12pt;}' +
+      '.kind{font-size:10pt;font-weight:bold;color:#444;letter-spacing:1pt;}' +
+      'h2{font-family:\'맑은 고딕\',\'Malgun Gothic\',sans-serif;font-size:11.5pt;margin:14pt 0 5pt;padding:3pt 0 3pt 6pt;border-left:4pt solid #1f3350;background:#f2f5f9;}' +
+      'table.tb{width:100%;border-collapse:collapse;margin:0 0 8pt;}' +
+      'table.tb th{border:1px solid #444;background:#e9edf3;padding:4pt 4pt;font-size:9pt;color:#1f2937;}' +
+      'table.tb td{border:1px solid #555;padding:4pt 4pt;font-size:9pt;vertical-align:top;}' +
+      'table.tb td.c{text-align:center;white-space:nowrap;}' +
+      'table.tb td.sm{font-size:8.2pt;color:#333;}' +
+      'table.tb td.sig{height:34pt;}' +
+      'table.tb td.seal{height:44pt;color:#888;font-size:8pt;}' +
+      '.cap{border:1px solid #999;background:#fafbfc;padding:8pt 10pt;font-size:9.5pt;line-height:1.7;white-space:pre-wrap;}' +
+      '.tags{margin-top:6pt;font-size:9.5pt;line-height:1.7;}' +
+      '.sum{margin:0 0 6pt;font-size:9.5pt;}' +
+      '.foot{margin-top:14pt;padding-top:6pt;border-top:1px solid #bbb;font-size:7.8pt;color:#666;line-height:1.5;}' +
+      '.muted{color:#555;}';
+
+    var H = [];
+    H.push('<!DOCTYPE html>');
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    H.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    H.push('<meta name="ProgId" content="Word.Document"><title>' + esc(D.title + ' — ' + (state.title || name)) + '</title>');
+    H.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->');
+    H.push('<style>' + css + '</style></head><body><div class="WordSection1">');
+    H.push('<p class="kind">' + esc(D.kind) + '</p>');
+    H.push('<h1>' + esc(D.title) + '</h1><p class="sub">' + esc(D.sub) + '</p>');
+    H.push('<table class="hd"><tr>' +
+      '<td class="lbl">' + D.docNo + '</td><td>' + D.none + '</td>' +
+      '<td class="lbl">' + D.issued + '</td><td>' + esc(d) + '</td>' +
+      '<td class="lbl">' + D.dept + '</td><td>' + D.none + '</td></tr></table>');
+
+    H.push('<h2>' + D.s1 + '</h2><table class="tb">');
+    [[D.fName, state.title || name], [D.fBrand, state.brand || D.none], [D.fChannel, D.channel],
+     [D.fTarget, D.target], [D.fWhen, D.when], [D.fDate, d],
+     [D.fCards, n + (ko ? '장' : '')], [D.fLang, LANG === 'en' ? 'English' : '한국어'],
+     [D.fPreset, name], [D.fTool, D.tool]].forEach(function (r) {
+      H.push('<tr><th style="width:22%">' + esc(r[0]) + '</th><td>' + hx(r[1]) + '</td></tr>');
+    });
+    H.push('</table>');
+
+    H.push('<h2>' + D.s2 + '</h2><table class="tb"><tr><th style="width:6%">' + D.thNo + '</th>' +
+      '<th style="width:13%">' + D.thLay + '</th><th style="width:27%">' + D.thTitle + '</th>' +
+      '<th>' + D.thBody + '</th><th style="width:20%">' + D.thCredit + '</th></tr>' + rows + '</table>');
+    H.push('<h2>' + D.s3 + '</h2>');
+    H.push('<p class="muted" style="font-size:9pt;margin-bottom:3pt"><b>' + D.capHead + '</b></p>');
+    H.push('<div class="cap">' + hx(p.body || D.none) + '</div>');
+    H.push('<p class="tags"><b>' + D.tagHead + ' (' + p.tagsArr.length + ')</b><br>' + hx(p.tags) + '</p>');
+
+    H.push('<h2>' + D.s4 + '</h2>');
+    H.push('<p class="sum"><b>' + D.sum + '</b> — ' + esc(D.sumText
+      .replace('{n}', n).replace('{ok}', cnt.ok).replace('{warn}', cnt.warn)
+      .replace('{bad}', cnt.bad).replace('{min}', minR ? minR.toFixed(1) + ':1' : D.none)) + '</p>');
+    H.push('<table class="tb"><tr><th>' + D.thCard + '</th><th>' + D.thLay + '</th><th>' + D.thRatio + '</th>' +
+      '<th>' + D.thGrade + '</th><th>' + D.thTitleQ + '</th><th>' + D.thDens + '</th><th>' + D.thSafe + '</th><th>' + D.thJudge + '</th></tr>' +
+      arows + '</table>');
+
+    H.push('<h2>' + D.s5 + '</h2><table class="tb"><tr><th style="width:6%">' + D.thNo + '</th><th style="width:30%">' + D.thItem +
+      '</th><th style="width:22%">' + D.thRule + '</th><th>' + D.thResult + '</th><th style="width:9%">' + D.thPass + '</th></tr>' + cRows + '</table>');
+
+    H.push('<h2>' + D.s6 + '</h2><table class="tb">' + sign + '</table>');
+    H.push('<p class="foot">' + esc(D.foot) + '</p>');
+    H.push('</div></body></html>');
+    return H.join('\n');
+  }
+
+  function docName() {
+    var base = LANG === 'en' ? 'cardnews-plan' : '카드뉴스_기획안';
+    return base + '_' + state.key + '_' + today() + '.doc';
+  }
+
+  if ($('docDl')) $('docDl').addEventListener('click', function () {
+    try {
+      download(docName(), '\ufeff' + docHtml(), 'application/msword;charset=utf-8');
+      say(t('toastDoc', { name: docName() }));
+    } catch (e) {
+      say(t('toastDocFail'));
+    }
+  });
+
+  if ($('docView')) $('docView').addEventListener('click', function () {
+    try {
+      var url = URL.createObjectURL(new Blob(['\ufeff' + docHtml()], { type: 'text/html;charset=utf-8' }));
+      var w = window.open(url, '_blank');
+      if (!w) say(t('toastDocFail'));
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    } catch (e) { say(t('toastDocFail')); }
   });
 
   /* ─────────────── 전 슬라이드 1080×1080 PNG · ZIP ─────────────── */
