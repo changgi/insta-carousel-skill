@@ -16,7 +16,7 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 | ![cover](docs/showcase_01_cover.png) | ![pano](docs/showcase_02_pano.png) | ![map](docs/showcase_03_map.png) |
 
 ▶ **[웹에서 실제 출력 8장을 넘겨 보기 → changgi.github.io/insta-carousel-skill](https://changgi.github.io/insta-carousel-skill/)**
-슬라이드 넘기기 · **브라우저 내 실시간 빌더(프리셋 4종)** · 캡션 복사 · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
+슬라이드 넘기기 · **브라우저 내 실시간 빌더(프리셋 7종)** · 캡션 복사 · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
 
 ## 특징
 
@@ -34,10 +34,15 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 - **JSON 스펙 빌더** (`scripts/build_carousel.py`) — HTML을 손으로 쓰지 않고
   `carousel.json` 하나로 8장을 조립. 렌더 전 `--check`가 장수·필수 필드·텍스트 예산·
   출처 누락을 잡아냅니다 (`schema/carousel.schema.json`)
-- **브라우저 내 실시간 빌더** (페이지 02번 섹션) — 프로젝트 프리셋 4종을 불러와
+- **브라우저 내 실시간 빌더** (페이지 02번 섹션) — 프로젝트 프리셋 **7종**을 불러와
   아키타입·제목·리드·강조 수치를 고치면 1080×1080 프리뷰가 즉시 바뀌고, 리드 140자
   예산을 바로 경고합니다. 완성된 `carousel.json` · `caption.txt` · `sources.txt`를
   복사·다운로드하면 그대로 `build_carousel.py`에 넣을 수 있습니다(외부 CDN 0)
+- **가독성·여백·대비 자동 진단** — 카드마다 ① 제목 줄바꿈·글자수 ② 본문 밀도(글자 예산·세로
+  넘침) ③ 배경-글자 명도 대비(WCAG 2.1 AA, 사진 위에서는 글자 뒤 픽셀을 직접 샘플링)
+  ④ 안전여백(하단 150px·좌우 60px·브랜드 겹침)을 실시간 계산해 통과/주의/위험 배지로
+  보여 줍니다. 카드별 칩으로 덱 전체를 한눈에 훑고, '안전영역 겹쳐 보기'로 150px 경계를
+  카드 위에 직접 확인합니다
 - **규격 검증기** (`scripts/verify_output.py`) — 1080×1080 픽셀·장수·빈 카드·중복 카드·
   캡션/출처 동반 여부를 한 번에 확인
 - **후킹형 캡션 가이드** (`references/copywriting.md`) — 한 줄 한 호흡 리듬, 훅 공식 4종, 표준 출처 표기

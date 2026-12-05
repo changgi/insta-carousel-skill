@@ -302,6 +302,46 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .bg-list .w{display:block;color:#f0b9a6}
 .bg-list .w::before{content:'⚠ ';color:var(--crimson)}
 
+/* ── 가독성·여백·대비 진단 ── */
+.diag{margin-top:12px;border:1px solid var(--line);background:var(--panel)}
+.diag-head{display:flex;align-items:center;gap:8px;padding:10px 11px;border-bottom:1px solid var(--line2)}
+.diag-head .dt{font-size:11.5px;font-weight:900;letter-spacing:.02em;color:var(--cream);word-break:keep-all}
+.diag-head .ov{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 10px;border-radius:20px;border:1px solid var(--line2)}
+.ov.ok{background:rgba(95,208,127,.13);color:#7ee89a;border-color:rgba(95,208,127,.45)}
+.ov.warn{background:rgba(232,180,90,.14);color:var(--gold);border-color:rgba(232,180,90,.45)}
+.ov.bad{background:rgba(224,53,64,.16);color:#ff8f7a;border-color:rgba(224,53,64,.5)}
+.diag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line2)}
+.dg{background:var(--panel);padding:9px 11px 10px;min-width:0}
+.dg .dl{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.07em;color:var(--sub2);font-weight:700}
+.dg .b2{margin-left:auto;flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:.02em;padding:1px 6px;border-radius:10px;border:1px solid var(--line2);color:var(--sub2)}
+.dg .b2.ok{background:rgba(95,208,127,.13);color:#7ee89a;border-color:rgba(95,208,127,.4)}
+.dg .b2.warn{background:rgba(232,180,90,.13);color:var(--gold);border-color:rgba(232,180,90,.4)}
+.dg .b2.bad{background:rgba(224,53,64,.15);color:#ff8f7a;border-color:rgba(224,53,64,.45)}
+.dg .v{margin-top:4px;font-family:var(--mono);font-size:12.5px;line-height:1.35;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dg .s{margin-top:2px;font-size:10px;line-height:1.45;color:var(--sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diag-list{padding:8px 11px 9px;font-size:11px;line-height:1.6;color:var(--sub);max-height:120px;overflow:auto}
+.diag-list .msg{display:block}
+.diag-list .msg::before{content:'· ';color:var(--sub2)}
+.diag-list .msg.ok{color:var(--green)}
+.diag-list .msg.ok::before{content:'✓ ';color:var(--green)}
+.diag-list .msg.warn{color:#f0b9a6}
+.diag-list .msg.warn::before{content:'⚠ ';color:var(--gold)}
+.diag-list .msg.bad{color:#ff8f7a}
+.diag-list .msg.bad::before{content:'✕ ';color:#ff8f7a}
+.diag-deck{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 9px}
+.diag-deck .dc{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;padding:3px 6px;border:1px solid var(--line2);background:#08090d;color:var(--sub2);cursor:pointer;font-family:inherit;line-height:1.2}
+.diag-deck .dc:hover{border-color:var(--line);color:var(--cream)}
+.diag-deck .dc.on{border-color:var(--gold);color:var(--gold)}
+.diag-deck .dc.warn{color:#f0b9a6;border-color:rgba(232,180,90,.35)}
+.diag-deck .dc.bad{color:#ff8f7a;border-color:rgba(224,53,64,.45)}
+.diag-deck .dc .mk{margin-left:3px;font-weight:900}
+.diag-foot{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.diag-foot button{background:transparent;border:1px solid var(--line);color:var(--gold);font-family:inherit;font-size:10.5px;font-weight:800;padding:4px 9px;cursor:pointer}
+.diag-foot button:hover{background:rgba(232,180,90,.08)}
+.diag-foot button[aria-pressed=true]{background:rgba(232,180,90,.14);border-color:var(--gold)}
+.diag-foot .dw{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--sub2);letter-spacing:.03em}
+@media(max-width:420px){.diag-deck .dc{font-size:9px},.diag-foot .dw{display:none}}
+
 .sl{border:1px solid var(--line2);background:var(--panel);margin-bottom:16px;max-height:270px;overflow:auto}.sl-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.045);cursor:pointer;
   transition:background .14s}
 .sl-row:last-child{border-bottom:none}
@@ -417,7 +457,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .lc .pano .row{display:flex;gap:6px}
 .lc .pano .cell{flex:1;min-width:0;height:360px;overflow:hidden}
 .lc .pano img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.15) brightness(1.05)}
-.lc .reel{background:var(--lpanel);border:1px solid #262b35;border-left:10px solid var(--lgold);padding:16px 24px;margin:11px 0}
+.lc .reel{background:var(--lpanel);border:1px solid #262b35;border-left:10px solid var(--lgold);padding:15px 24px;margin:9px 0}
 .lc .reel.locked{border-left-color:var(--lcrimson)}
 .lc .reel .no{font-size:24px;font-weight:900;color:var(--lgold);letter-spacing:.06em;font-family:monospace}
 .lc .reel .t{font-size:26px;font-weight:700;margin-top:4px;word-break:keep-all;line-height:1.4;color:#f2ecdb}
@@ -449,6 +489,16 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .lc .fcard .d{font-size:19px;color:#5a6070;margin-top:4px}
 .lc .action{display:inline-block;margin-top:26px;background:var(--lcrimson);color:#fff;font-weight:900;
   font-size:30px;padding:18px 34px;letter-spacing:.02em}
+
+/* 안전영역 가이드 오버레이 (진단 패널의 토글) */
+.sag{position:absolute;inset:0;z-index:60;pointer-events:none;display:none}
+.sag.on{display:block}
+.sag .sg-b{position:absolute;left:0;right:0;bottom:0;height:150px;background:rgba(224,53,64,.14);border-top:2px dashed rgba(224,53,64,.9)}
+.sag .sg-l,.sag .sg-r{position:absolute;top:0;bottom:0;width:86px;background:rgba(232,180,90,.10)}
+.sag .sg-l{left:0;border-right:2px dashed rgba(232,180,90,.7)}
+.sag .sg-r{right:0;border-left:2px dashed rgba(232,180,90,.7)}
+.sag .sg-lb{position:absolute;left:18px;bottom:18px;font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:19px;letter-spacing:.04em;color:#ffe3e5;background:rgba(224,53,64,.9);padding:5px 12px}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -558,12 +608,13 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
     <div class="sec-head rv">
       <span class="sec-no">02</span>
       <h2>브라우저에서 <span class="g">직접 만들어 보세요</span></h2>
-      <p class="sec-sub">창기님 실제 프로젝트 3종 프리셋을 불러와 카드의 아키타입·제목·리드·수치를 고치면, 1080×1080 프리뷰가 곧바로 따라옵니다. 결과 JSON·캡션·출처는 그대로 복사하거나 내려받으세요.</p>
+      <p class="sec-sub">창기님 실제 프로젝트 7종 프리셋을 불러와 카드의 아키타입·제목·리드·수치를 고치면, 1080×1080 프리뷰가 곧바로 따라옵니다. 결과 JSON·캡션·출처는 그대로 복사하거나 내려받으세요.</p>
     </div>
 
     <div class="bld-note rv">
       <span><b>외부 CDN 0</b> · 이 페이지 안에서만 동작</span>
       <span>글자 예산 즉시 경고 — 리드 140자·제목 2줄</span>
+      <span>가독성·안전여백·WCAG 대비 자동 진단</span>
       <span>carousel.json · caption.txt · sources.txt</span>
       <span>carousel.schema.json 대응</span>
     </div>
@@ -583,6 +634,19 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
         <div class="budget">
           <div class="bg-stats" id="bgStats"></div>
           <div class="bg-list" id="bgList"></div>
+        </div>
+        <div class="diag" id="diag">
+          <div class="diag-head">
+            <span class="dt">🔍 가독성 · 여백 · 대비 자동 진단</span>
+            <span class="ov ok" id="diagOv" aria-live="polite">통과</span>
+          </div>
+          <div class="diag-grid" id="diagGrid"></div>
+          <div class="diag-list" id="diagList"></div>
+          <div class="diag-deck" id="diagDeck" aria-label="카드별 진단"></div>
+          <div class="diag-foot">
+            <button id="diagGuide" aria-pressed="false">안전영역 겹쳐 보기</button>
+            <span class="dw">WCAG 2.1 AA · 본문 4.5:1 / 대형 3:1</span>
+          </div>
         </div>
       </div>
       <div class="bld-r">
@@ -1099,7 +1163,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 </script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
-   실시간 캐러셀 빌더 — 프리셋 4종 · 1080×1080 라이브 프리뷰
+   실시간 캐러셀 빌더 — 프리셋 7종 · 1080×1080 라이브 프리뷰
+   + 가독성·여백·대비 자동 진단 (WCAG 2.1 AA)
    외부 의존성 0. 이 파일 전체가 index.html 안에서 돕니다.
    ═══════════════════════════════════════════════════════════════ */
 (function () {
@@ -1113,7 +1178,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     fan: 'fan — 부채꼴 스택', cta: 'cta — 행동 유도'
   };
 
-  /* ─────────────── 프리셋 4종 ─────────────── */
+  /* ─────────────── 프리셋 7종 ─────────────── */
   var PRESETS = {
 
     /* ① 고문서 한 장 · archive-tools */
@@ -1514,10 +1579,281 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
           credit: '샘플 이미지: 미국 NARA RG 111, 111-ADC-5280 (퍼블릭 도메인)'
         }
       ]
+    },
+
+    /* ⑤ KoFIU 12·21 생성형 AI 특강 홍보 */
+    lecture: {
+      no: 'PRESET 05',
+      name: 'KoFIU AI 특강',
+      sub: '12·21 · 생성형 AI 역량 강화',
+      brand: '금융정보분석원 · 생성형 AI 특강',
+      title: 'KoFIU 생성형 AI 활용 특강 — 홍보 캐러셀',
+      tags: [
+        '#생성형AI #AI활용 #금융정보분석원 #KoFIU #공공AI',
+        '#기록물관리 #업무자동화 #프롬프트 #AI비서 #특강',
+        '#온라인교육 #상시학습 #공무원교육 #카드뉴스'
+      ].join('\n'),
+      tagsMore: [
+        '#금융감독 #자금세탁방지 #데이터분석 #엑셀자동화 #보고서작성',
+        '#AI도구 #클로드 #제미나이 #챗GPT #디지털전환'
+      ].join('\n'),
+      sourcesDetail: [
+        '[교육] 2026년도 FIU 전직원 기록물관리 기본 교육',
+        '  일시: 2026-12-21(월) 14:00~16:00 · 120분 · 상시학습 2시간',
+        '  대상: 전 직원 (온나라 PC영상회의)',
+        '  근거: 「공공기록물 관리에 관한 법률」 제13조',
+        '  주제: 생성형 인공지능(AI) 활용 역량 강화',
+        '',
+        '[강연자] 송창기 — 국가기록원 기록관리교육센터 집합교육 담당(인공지능)',
+        '',
+        '[자료] https://kofiu.archives.ai.kr/',
+        '  강의안 24장 PPTX·PDF · 단일 HTML 웹 덱',
+        '  포털 9개 화면 · 실무 프롬프트 12종 · 퀴즈 3문항',
+        '  이전 주소: https://changgi.github.io/kofiu-ai-lecture-2026/',
+        '',
+        '[구성] 1부 50분 — 최신 AI 지형·도구·비서 7종·영상',
+        '  2부 50분 — 1870년 소문기·다중 은행 엑셀·0바이트 분석기',
+        '  3부 10분 — 퀴즈 3문항·Q&A'
+      ].join('\n'),
+      slides: [
+        {
+          layout: 'cover', kicker: '12.21(월) 14:00 · 온나라 화상', stamp: '전 직원',
+          title: '기록과 금융을,\nAI로 다시 읽습니다', accent: 'last',
+          lead: '금융정보분석원 전 직원 대상 **2시간** 특강.\n도구 소개부터 무전송 분석 시연까지.',
+          credit: '출처: 2026년도 FIU 전직원 기록물관리 기본 교육 공문'
+        },
+        {
+          layout: 'bignum', kicker: '한 번에 몰아 보는 120분', title: '세 시간이 아니라 두 시간',
+          number: '120', unit: '분',
+          lead: '1부 **50분** · 휴식 10분 · 2부 **50분** · 퀴즈 10분.\n온라인 화면에 맞춰 글자를 키웠습니다.',
+          credit: '출처: 교육 공문 · v9 교육계획서'
+        },
+        {
+          layout: 'list', kicker: '1부 — 지금 쓰는 AI', title: '도구는 이미 곁에 있습니다',
+          items: [
+            { no: '01', title: 'AI 비서 7종', sub: '닷츠·피클·그록봇·Cue', badge: 'open', badge_text: '소개' },
+            { no: '02', title: '에이전트 도구', sub: '맡기면 끝까지 하는 일', badge: 'open', badge_text: '소개' },
+            { no: '03', title: '실무 인프라', sub: '깃허브·버셀·수파베이스', badge: 'half', badge_text: '예시' },
+            { no: '04', title: '영상 생성', sub: '베오·클링·힉스필드', badge: 'half', badge_text: '예시' }
+          ],
+          lead: '개발자 용어는 걷어내고, **복사해 쓰는** 예시로 채웁니다.'
+        },
+        {
+          layout: 'timeline', kicker: '2부 — 기록으로', title: '한 건의 기록을 따라갑니다',
+          events: [
+            { year: '1870', text: '소문기 한 장 — 금융 대차 기록' },
+            { year: '1870', text: '낱장에서 생애주기로' },
+            { year: '2026', text: '6개 기관 엑셀 무전송 분석' },
+            { year: '2026', text: '개인정보 마스킹과 복원' }
+          ],
+          lead: '도구 설명이 아니라 **한 사건**을 끝까지 따라가는 구성입니다.'
+        },
+        {
+          layout: 'tiers', kicker: '세 갈래 실습', title: '손으로 해 보는 세 가지',
+          tiers: [
+            { icon: '🧭', title: '찾기', desc: '질문 한 줄로 기록 검색' },
+            { icon: '📊', title: '세기', desc: '엑셀 그대로 R1~R13' },
+            { icon: '🔒', title: '가리기', desc: '0바이트 마스킹·복원' }
+          ],
+          lead: '모두 브라우저에서, 설치 없이 1분 안에.'
+        },
+        {
+          layout: 'quote', kicker: '공식 주제', title: '이번 교육의 제목',
+          quote: '생성형 인공지능(AI)\n활용 역량 강화',
+          source: '— 2026년도 FIU 전직원 기록물관리 기본 교육',
+          lead: '법적 근거는 「공공기록물 관리에 관한 법률」 제13조입니다.'
+        },
+        {
+          layout: 'cta', kicker: '12월 21일 월요일', title: '두 시간 뒤,\n손이 먼저 움직입니다',
+          lead: '강의안 24장 · 실습 6개 기관 · 퀴즈 3문항.\n자료는 **한 주소**에 모아 둡니다.',
+          action: 'kofiu.archives.ai.kr',
+          credit: '출처: kofiu.archives.ai.kr (2026-12-04)'
+        }
+      ]
+    },
+
+    /* ⑥ 고문서 훼손·빈칸(□) 복원 사례 */
+    lacuna: {
+      no: 'PRESET 06',
+      name: '고문서 훼손 복원',
+      sub: '빈칸(□) 179건 · 근거 8계열',
+      brand: '고문서 한 장 · 복원 기록',
+      title: '고문서 훼손 복원 — 빈칸(□) 추정 캐러셀',
+      tags: [
+        '#고문서 #훼손복원 #빈칸추정 #기록유산 #디지털아카이브',
+        '#한문 #초서 #전사 #큐레이션 #MCP #AI',
+        '#국가기록원 #장서각 #역사 #카드뉴스'
+      ].join('\n'),
+      tagsMore: [
+        '#고문서한장 #curation_lacuna #archive_tools #탈초 #국역',
+        '#디지털인문학 #기록관리 #보존처리 #사료 #역사스타그램'
+      ].join('\n'),
+      sourcesDetail: [
+        '[엔진] curation_lacuna v1.6.0 (2026-12-04)',
+        '  코퍼스: 「고문서 한 장」 748건 · 전시 203편',
+        '  본문 빈칸: 179건 · 91편 · 756자리 · 유형 85종',
+        '  자동 후보: 363자리 · 규칙 78종 · 근거 8계열',
+        '  미해결: 45건 393자리 (이유 6종 공개)',
+        '  의도적 공백: 초서·인명·지번·마스킹 39건',
+        '',
+        '[검증] Python↔JS 808자리 불일치 0 · verify 39/39 · golden 20/20',
+        '',
+        '[미해결 이유 6종] 훼손 과다 119 · 근거 부족 118 · 인명·지명 84',
+        '  초서·한글 63 · 수량·서식 6 · 앵커 없음 3',
+        '',
+        '[체험] https://archive-tools-web.archives.ai.kr/presentation/lacuna.html',
+        '  임의 한문 직접 입력(최대 2,000자) · 딥링크 · 보고서 복사',
+        '',
+        '[원칙] 원문의 □는 덮지 않고, 후보·근거·신뢰도만 별도 레이어로 제시'
+      ].join('\n'),
+      slides: [
+        {
+          layout: 'cover', kicker: '고문서 한 장 · 훼손 복원', stamp: '756자리',
+          title: '찢긴 글자도\n맥락은 남습니다', accent: 'last',
+          lead: '본문 빈칸 **179건·91편**. 원문은 덮지 않고\n후보·근거·신뢰도만 옆에 둡니다.',
+          credit: '출처: curation_lacuna v1.6.0 (2026-12-04)'
+        },
+        {
+          layout: 'bignum', kicker: '자동 후보', title: '되살린 자리의 수',
+          number: '363', unit: '자리',
+          lead: '규칙 **78종**·근거 8계열로 후보를 세웁니다.\n확정하지 않고 **근거를 함께** 보여 줍니다.',
+          credit: '출처: curation_lacuna v1.6.0 · 전시 기준 756자리'
+        },
+        {
+          layout: 'tiers', kicker: '비워 둔 이유', title: '억지로 채우지 않습니다',
+          tiers: [
+            { icon: '🕳', title: '근거 부족', desc: '118자리 — 코퍼스 교차 0건' },
+            { icon: '👤', title: '인명·지명', desc: '84자리 — 동명이인 위험' },
+            { icon: '✍️', title: '초서·한글', desc: '63자리 — 판독 자체가 난제' }
+          ],
+          lead: '미해결 **45건 393자리**는 이유까지 공개합니다.'
+        },
+        {
+          layout: 'quote', kicker: '⑦-d 괄호 판독 보조', title: '괄호가 힌트가 됩니다',
+          quote: '康熙□(三)十八年',
+          source: '→ 三 · 괄호 안 판독 보조로 후보 확정',
+          lead: '원문의 □는 그대로 두고, 옆에 **후보와 근거**를 붙입니다.'
+        },
+        {
+          layout: 'timeline', kicker: '복원 절차', title: '네 단계로 좁힙니다',
+          events: [
+            { year: '01', text: '남은 필획 확인 — 부수·획수' },
+            { year: '02', text: '문맥·투식·날짜 형식 대조' },
+            { year: '03', text: '코퍼스 748건 교차 검증' },
+            { year: '04', text: '후보·근거·신뢰도 표시' }
+          ],
+          lead: '초서·인명·지번 39건은 의도적으로 비워 둡니다.'
+        },
+        {
+          layout: 'list', kicker: '빈칸 유형 85종', title: '자주 걸리는 자리',
+          items: [
+            { no: '날짜', title: '간지·연호', sub: '康熙·乾隆 연대기', badge: 'open', badge_text: '추정' },
+            { no: '관직', title: '품계·관청', sub: '동반·서반 구분', badge: 'open', badge_text: '추정' },
+            { no: '수량', title: '곡물·전답', sub: '결·두·석 단위', badge: 'half', badge_text: '검증' },
+            { no: '인명', title: '성씨·이름', sub: '동명이인 주의', badge: 'lock', badge_text: '보류' }
+          ],
+          lead: '유형마다 **다른 근거 계열**을 먼저 봅니다.'
+        },
+        {
+          layout: 'cta', kicker: '직접 눌러 보세요', title: '빈칸을 누르면\n근거가 열립니다',
+          lead: '한문을 직접 입력해도 됩니다(최대 2,000자).\n보고서 복사·JSON 내보내기까지.',
+          action: '체험관 열기',
+          credit: '출처: archive-tools-web.archives.ai.kr/presentation/lacuna.html'
+        }
+      ]
+    },
+
+    /* ⑦ 기록관리 MCP 3종 소개 */
+    mcp3: {
+      no: 'PRESET 07',
+      name: '기록관리 MCP 3종',
+      sub: '고문서 · 통합검색 · 보존기간',
+      brand: '기록관리 MCP 3종',
+      title: '기록관리 MCP 3종 — 공무원이 만든 도구 소개',
+      tags: [
+        '#기록관리 #MCP #고문서 #통합검색 #보존기간 #디지털아카이브',
+        '#공공AI #국가기록원 #공무원 #AI에이전트 #클로드',
+        '#기록물관리기준표 #아카이브 #카드뉴스'
+      ].join('\n'),
+      tagsMore: [
+        '#koreaarchive #archive_tools #archive_bm_tools #MCP서버',
+        '#공공데이터 #기록유산 #역사 #큐레이션 #업무자동화'
+      ].join('\n'),
+      sourcesDetail: [
+        '[1] korea-archive-mcp — https://korea.archives.ai.kr/api/mcp',
+        '  도구 20종 · 8개국 43채널(국내 20·국외 21·자체 2)',
+        '  시대 표기 변환(Keijo·Chosen) · KCI 각주·공문서 표기 생성',
+        '',
+        '[2] archive-tools — https://archive-tools.archives.ai.kr/api/mcp',
+        '  도구 13종 · 「고문서 한 장」 748건 · 전시 203편',
+        '  빈칸(□) 추정 curation_lacuna v1.6.0 포함',
+        '',
+        '[3] archive-bm-tools — https://archive-bm-tools-mcp.vercel.app/api/mcp',
+        '  도구 11종 · 기록물관리기준표·법정 보존기간·이관 일정',
+        '  스킬 45종 · 회귀 테스트 176개',
+        '',
+        '[확인] 세 엔드포인트 2026-12-05 GET /api/mcp → 405 JSON-RPC',
+        '  (Streamable HTTP MCP 정상 응답) · 모두 읽기 전용',
+        '',
+        '[발제] 공공AX 언컨퍼런스 2026 · UC137 · #t/56 (12-18)'
+      ].join('\n'),
+      slides: [
+        {
+          layout: 'cover', kicker: '공무원이 직접 만든 기록관리 MCP', stamp: '읽기 전용',
+          title: '기록관리,\n세 개의 문으로', accent: 'last',
+          lead: '고문서 **748건** · 43채널 통합검색 · 법정 보존기간.\n모두 주소 한 줄로 연결합니다.'
+        },
+        {
+          layout: 'list', kicker: '3종 한눈에', title: '맡은 일이 다릅니다',
+          items: [
+            { no: 'KAM', title: 'korea-archive-mcp', sub: '8개국 43채널 · 20도구', badge: 'open', badge_text: '검색' },
+            { no: 'AT', title: 'archive-tools', sub: '고문서 748건 · 13도구', badge: 'open', badge_text: '해석' },
+            { no: 'BM', title: 'archive-bm-tools', sub: '보존기간·기준표 · 11도구', badge: 'open', badge_text: '판단' }
+          ],
+          lead: '찾고 → 읽고 → 판단하는 순서로 나눴습니다.'
+        },
+        {
+          layout: 'bignum', kicker: '통합검색', title: '한 문장으로 여는 문서고',
+          number: '43', unit: '채널',
+          lead: '8개국 + EU·국제기구 3곳. **Keijo·Chosen** 같은\n시대 표기를 대신 바꿔 검색합니다.',
+          credit: '출처: korea-archive-mcp (도구 20종)'
+        },
+        {
+          layout: 'tiers', kicker: '쓰는 순서', title: '세 도구를 잇는 법',
+          tiers: [
+            { icon: '🔎', title: '찾기', desc: 'KAM — 43채널 동시 검색' },
+            { icon: '📖', title: '읽기', desc: 'AT — 원문·전시 해설' },
+            { icon: '⚖️', title: '판단', desc: 'BM — 보존기간·기준표' }
+          ],
+          lead: '한 대화 안에서 **세 번** 도구를 부르면 끝납니다.'
+        },
+        {
+          layout: 'timeline', kicker: '연결은 3분', title: '주소 하나면 됩니다',
+          events: [
+            { year: '01', text: 'Claude·Cursor에 MCP 주소 등록' },
+            { year: '02', text: '한국어로 질문 — 표기 자동 변환' },
+            { year: '03', text: '결과 카드에서 출처·권리 확인' },
+            { year: '04', text: 'KCI 각주·공문서 표기로 복사' }
+          ],
+          lead: '설치 파일도, 서버도 없습니다.'
+        },
+        {
+          layout: 'quote', kicker: '공공AX 언컨퍼런스 2026', title: '발제 제목 그대로',
+          quote: '한문·초서 고문서부터\n기록물관리기준표까지',
+          source: '— UC137 · 경험 나눔 30분 (#t/56)',
+          lead: '공무원이 직접 만들고 **운영 중인** 도구 이야기입니다.'
+        },
+        {
+          layout: 'cta', kicker: '지금 연결', title: '주소 세 개를\n그대로 붙여 넣으세요',
+          lead: 'korea · archive-tools · archive-bm.\n셋 다 읽기 전용이라 원본을 건드리지 않습니다.',
+          action: 'korea.archives.ai.kr/api/mcp',
+          credit: '출처: 각 MCP 운영 엔드포인트 (2026-12-05 확인)'
+        }
+      ]
     }
   };
 
-  var ORDER = ['archive', 'kofiu', 'restore', 'sample'];
+  var ORDER = ['archive', 'kofiu', 'restore', 'sample', 'lecture', 'lacuna', 'mcp3'];
 
   /* ─────────────── 상태 ─────────────── */
   var state = {
@@ -1700,7 +2036,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       '<div><span class="kicker">' + rich(s.kicker) + '</span></div>' +
       '<div class="h2" style="margin:20px 0 4px">' + rich(s.title) + '</div>' +
       '<div style="margin-top:auto;margin-bottom:auto">' + rows + '</div>' +
-      '<div class="lead" style="margin-top:14px;font-size:26px">' + rich(s.lead) + '</div>' + foot(ctx);
+      '<div class="lead" style="margin-top:10px;font-size:26px">' + rich(s.lead) + '</div>' + foot(ctx);
   };
 
   R.tiers = function (s, ctx) {
@@ -1776,6 +2112,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     if (!s) { cardEl.innerHTML = ''; return; }
     var fn = R[s.layout] || R.quote;
     cardEl.innerHTML = '<div class="lc">' + fn(s, { no: state.sel + 1, total: state.slides.length, brand: state.brand }) + '</div>';
+    ensureGuides();
   }
 
   /* ─────────────── 편집 폼 ─────────────── */
@@ -1962,7 +2299,354 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         return '<span class="w">' + esc(w) + '</span>';
       }).join('');
     }
+    renderDiag();
   }
+
+  /* ─────────────── 가독성·여백·대비 자동 진단 ─────────────── */
+  var CARD = 1080, SAFE_BOTTOM = 150, SIDE_MIN = 60;
+  var CHAR_BUDGET = {
+    cover: 210, photo: 260, duo: 240, panorama: 220, bignum: 200,
+    timeline: 300, list: 280, tiers: 280, quote: 260, fan: 300, cta: 190
+  };
+  var LEVEL = { ok: '통과', warn: '주의', bad: '위험' };
+  var diagGrid = $('diagGrid'), diagListEl = $('diagList'), diagOv = $('diagOv'), diagDeck = $('diagDeck');
+
+  /* 화면 밖 1080×1080 측정 상자 — 스테이지 축소 배율과 무관하게 잰다 */
+  var scanBox = document.createElement('div');
+  scanBox.className = 'lc';
+  scanBox.setAttribute('aria-hidden', 'true');
+  scanBox.style.cssText = 'position:fixed;left:-4200px;top:0;width:1080px;height:1080px;visibility:hidden;pointer-events:none;z-index:-1';
+  document.body.appendChild(scanBox);
+
+  function textLen(v) { return stripBold(String(v == null ? '' : v)).replace(/\s+/g, ' ').trim().length; }
+
+  function densityChars(s) {
+    var n = textLen(s.kicker) + textLen(s.title) + textLen(s.lead) + textLen(s.credit) +
+            textLen(s.quote) + textLen(s.source) + textLen(s.caption);
+    (s.items || []).forEach(function (it) { n += textLen(it.no) + textLen(it.title) + textLen(it.sub); });
+    (s.events || []).forEach(function (it) { n += textLen(it.year) + textLen(it.text); });
+    (s.tiers || []).forEach(function (it) { n += textLen(it.title) + textLen(it.desc); });
+    (s.cards || []).forEach(function (it) { n += textLen(it.no) + textLen(it.title) + textLen(it.desc); });
+    (s.captions || []).forEach(function (c) { n += textLen(c); });
+    return n;
+  }
+
+  function relRect(el, root) {
+    var r = el.getBoundingClientRect(), r0 = root.getBoundingClientRect();
+    return { x: r.left - r0.left, y: r.top - r0.top, w: r.width, h: r.height, bottom: r.bottom - r0.top };
+  }
+
+  function parseColor(v) {
+    var m = String(v || '').match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.%]+))?\s*\)/i);
+    if (!m) return null;
+    var a = m[4] == null ? 1 : (String(m[4]).indexOf('%') > -1 ? parseFloat(m[4]) / 100 : parseFloat(m[4]));
+    return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]), a: isNaN(a) ? 1 : a };
+  }
+
+  function luminance(c) {
+    function ch(v) {
+      v = Math.max(0, Math.min(255, v)) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+  }
+
+  function contrast(a, b) {
+    var l1 = luminance(a), l2 = luminance(b);
+    if (l1 < l2) { var t = l1; l1 = l2; l2 = t; }
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
+
+  function blend(fg, bg) {
+    var a = fg.a == null ? 1 : fg.a;
+    return { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a), a: 1 };
+  }
+
+  /* 배경 이미지에서 글자 뒤 영역만 잘라 평균색을 구한다(object-fit:cover 역산) */
+  function sampleImage(im, rect) {
+    if (!im || !im.complete || !im.naturalWidth) return null;
+    try {
+      var cv = sampleImage.cv || (sampleImage.cv = document.createElement('canvas'));
+      cv.width = 24; cv.height = 24;
+      var ctx = cv.getContext('2d', { willReadFrequently: true });
+      var nw = im.naturalWidth, nh = im.naturalHeight;
+      var sc = Math.max(CARD / nw, CARD / nh);
+      var dw = nw * sc, dh = nh * sc, ox = (CARD - dw) / 2, oy = (CARD - dh) / 2;
+      var sx = Math.max(0, (rect.x - ox) / sc), sy = Math.max(0, (rect.y - oy) / sc);
+      var sw = Math.min(nw - sx, Math.max(16, rect.w / sc)), sh = Math.min(nh - sy, Math.max(16, rect.h / sc));
+      if (sw <= 0 || sh <= 0) return null;
+      ctx.clearRect(0, 0, 24, 24);
+      ctx.drawImage(im, sx, sy, sw, sh, 0, 0, 24, 24);
+      var d = ctx.getImageData(0, 0, 24, 24).data, r = 0, g = 0, b = 0, n = 0;
+      for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+      return { r: r / n, g: g / n, b: b / n, a: 1 };
+    } catch (e) { return null; }
+  }
+
+  /* 카드 바닥색 — 사진 위에서는 그 영역의 픽셀 + 셰이드 오버레이로 계산 */
+  function baseBg(s, root, rect) {
+    var lcBg = parseColor(getComputedStyle(root).backgroundColor) || { r: 10, g: 12, b: 16 };
+    lcBg.a = 1;
+    var layout = s.layout;
+    if (layout !== 'cover' && layout !== 'cta') return lcBg;
+    var im = root.querySelector('img.bgimg');
+    var px = im ? sampleImage(im, rect) : null;
+    var img = px || { r: 26, g: 29, b: 34 };
+    if (layout === 'cta') {          /* brightness(.42) + rgba(0,0,0,.28) */
+      var f = 0.42 * 0.72;
+      return { r: img.r * f, g: img.g * f, b: img.b * f, a: 1 };
+    }
+    img = { r: img.r * 0.92, g: img.g * 0.92, b: img.b * 0.92 };
+    var yc = Math.min(1, Math.max(0, (rect.y + rect.h * 0.6) / CARD));
+    var a = yc < 0.64 ? 0.34 + 0.61 * (yc / 0.64) : 0.95;   /* .shade 그라디언트 */
+    return { r: img.r * (1 - a), g: img.g * (1 - a), b: img.b * (1 - a), a: 1 };
+  }
+
+  function stackBg(el, root, base) {
+    var layers = [], n = el;
+    while (n && n !== root) {
+      var c = parseColor(getComputedStyle(n).backgroundColor);
+      if (c && c.a > 0.002) layers.push(c);
+      n = n.parentElement;
+    }
+    var out = base;
+    for (var i = layers.length - 1; i >= 0; i--) out = blend(layers[i], out);
+    return out;
+  }
+
+  function labelFor(el) {
+    var c = ' ' + (el.className || '') + ' ';
+    if (c.indexOf(' kicker ') > -1) return '키커';
+    if (c.indexOf(' h1 ') > -1 || c.indexOf(' h2 ') > -1) return '제목';
+    if (c.indexOf(' lead ') > -1) return '리드';
+    if (c.indexOf(' credit ') > -1) return '출처';
+    if (c.indexOf(' docquote ') > -1) return '인용문';
+    if (c.indexOf(' bignum ') > -1) return '강조 수치';
+    if (c.indexOf(' unit ') > -1) return '단위';
+    if (c.indexOf(' badge ') > -1) return '배지';
+    if (c.indexOf(' action ') > -1) return '행동 버튼';
+    if (c.indexOf(' cap ') > -1) return '사진 캡션';
+    if (el.closest('.reel')) return '목록 행';
+    if (el.closest('.tier')) return '3단 열';
+    if (el.closest('.fcard')) return '부채꼴 카드';
+    if (el.closest('.ev')) return '타임라인';
+    return '본문';
+  }
+
+  var TEXT_SEL = '.kicker,.h1,.h2,.lead,.credit,.bignum,.unit,.docquote,.docquote small,' +
+    '.reel .t,.reel .d,.reel .no,.tier .t,.tier .d,.yr,.tx,.fcard .t,.fcard .d,.cap,.action,.badge';
+
+  function measureSlide(s, withContrast) {
+    var issues = [], stats = {
+      title: { v: '—', s: '', level: 'ok' },
+      density: { v: '—', s: '', pct: 0, level: 'ok' },
+      contrast: { text: '—', grade: '—', label: '', level: 'ok' },
+      safe: { v: '—', s: '', level: 'ok' }
+    };
+    function add(lv, text) { issues.push({ level: lv, text: text }); }
+
+    try {
+      scanBox.innerHTML = (R[s.layout] || R.quote)(s, { no: 1, total: 1, brand: state.brand });
+
+      /* ① 제목 — 실제 렌더 줄 수와 글자수 */
+      var tEls = scanBox.querySelectorAll('.h1, .h2'), visual = 0, fs = 0, lh = 24;
+      Array.prototype.forEach.call(tEls, function (el) {
+        var cs = getComputedStyle(el);
+        fs = parseFloat(cs.fontSize) || fs;
+        lh = parseFloat(cs.lineHeight) || (fs * 1.25);
+        visual += Math.max(1, Math.round(el.getBoundingClientRect().height / lh));
+      });
+      var lines = titleLines(s.title).filter(function (x) { return stripBold(x).trim() !== ''; });
+      var maxChars = 0;
+      lines.forEach(function (x) { maxChars = Math.max(maxChars, textLen(x)); });
+      var limit = fs ? Math.max(8, Math.floor((CARD - 172) / (fs * 0.93))) : 12;
+      var tLevel = 'ok';
+      if (!tEls.length) { add('warn', '제목이 비었습니다 — 커버와 CTA는 제목이 훅입니다'); tLevel = 'warn'; }
+      if (visual > 2) { add('bad', '제목 ' + visual + '줄 — 2줄을 넘으면 첫 장에서 읽히지 않습니다'); tLevel = 'bad'; }
+      else if (tEls.length && visual > lines.length) {
+        add('warn', '제목이 ' + lines.length + '→' + visual + '줄로 접혔습니다 — 줄바꿈을 직접 넣으세요');
+        if (tLevel === 'ok') tLevel = 'warn';
+      }
+      if (maxChars > limit) {
+        add('warn', '제목 한 줄 ' + maxChars + '자 — ' + limit + '자 이내 권장');
+        if (tLevel === 'ok') tLevel = 'warn';
+      }
+      stats.title = { v: (visual || 0) + '줄 · 최장 ' + maxChars + '자', s: '권장 ' + limit + '자 · 2줄 이내', level: tLevel };
+
+      /* ② 본문 밀도 — 글자 예산과 세로 넘침 */
+      var chars = densityChars(s), budget = CHAR_BUDGET[s.layout] || 340;
+      var pct = Math.round(chars / budget * 100);
+      var col = scanBox.querySelector('.col');
+      var over = col ? Math.max(0, col.scrollHeight - col.clientHeight) : 0;
+      var leadLen = textLen(s.lead);
+      var dLevel = 'ok';
+      if (pct > 130) { add('bad', '본문 밀도 ' + pct + '% — ' + chars + '자 / ' + budget + '자, 문장을 덜어내세요'); dLevel = 'bad'; }
+      else if (pct > 100) { add('warn', '본문 밀도 ' + pct + '% — ' + chars + '자 / ' + budget + '자 권장'); dLevel = 'warn'; }
+      if (leadLen > 140) { add('warn', '리드 ' + leadLen + '자 — 140자 예산 초과'); if (dLevel === 'ok') dLevel = 'warn'; }
+      if (over > 1) { add('bad', '세로 넘침 ' + Math.round(over) + 'px — 카드 밖으로 잘립니다'); dLevel = 'bad'; }
+      stats.density = { v: pct + '% · ' + chars + '자', s: budget + '자 예산 · 넘침 ' + Math.round(over) + 'px', pct: pct, level: dLevel };
+
+      /* ④ 안전여백 — 하단 150px·좌우 60px·브랜드 겹침 */
+      var maxB = 0, minL = CARD, maxR = 0;
+      if (col) Array.prototype.forEach.call(col.children, function (ch) {
+        var r = relRect(ch, scanBox);
+        if (r.h <= 0 || ch.classList.contains('stamp')) return;   /* 도장은 CSS 고정 위치 */
+        maxB = Math.max(maxB, r.bottom);
+        minL = Math.min(minL, r.x);
+        maxR = Math.max(maxR, r.x + r.w);
+      });
+      var intrude = Math.round(maxB - (CARD - SAFE_BOTTOM));
+      var rightMargin = Math.round(CARD - maxR);
+      var sLevel = 'ok';
+      if (maxB > CARD - 70) { add('bad', '본문이 브랜드·페이지 번호 줄과 겹칩니다 — 문장을 줄이세요'); sLevel = 'bad'; }
+      else if (intrude > 1) {
+        add('warn', '하단 안전영역 ' + intrude + 'px 침범 — 페이지 번호 자리(150px)를 비우세요');
+        if (sLevel === 'ok') sLevel = 'warn';
+      }
+      if (over > 1 && sLevel === 'ok') sLevel = 'warn';
+      if (minL < SIDE_MIN - 1 || rightMargin < SIDE_MIN - 1) {
+        add('warn', '좌우 여백 ' + Math.round(minL) + '/' + rightMargin + 'px — ' + SIDE_MIN + 'px 이상 권장');
+        if (sLevel === 'ok') sLevel = 'warn';
+      }
+      var brandEl = scanBox.querySelector('.brand'), pnEl = scanBox.querySelector('.pageno');
+      if (brandEl && pnEl) {
+        var br = relRect(brandEl, scanBox), pr = relRect(pnEl, scanBox);
+        if (br.x + br.w > pr.x - 4) {
+          add('warn', '브랜드와 페이지 번호가 겹칩니다 — 브랜드를 줄이세요');
+          if (sLevel === 'ok') sLevel = 'warn';
+        }
+      }
+      stats.safe = {
+        v: maxB > CARD - 70 ? '브랜드 줄과 겹침' : intrude > 0 ? intrude + 'px 침범' : '침범 0px',
+        s: '하단 150px 확보 · 좌우 ' + Math.round(minL) + '/' + rightMargin,
+        level: sLevel
+      };
+
+      /* ③ 명도 대비 — WCAG 2.1 상대 휘도 */
+      if (withContrast) {
+        var worst = null, main = null;
+        Array.prototype.forEach.call(scanBox.querySelectorAll(TEXT_SEL), function (el) {
+          var r = relRect(el, scanBox);
+          if (r.w < 4 || r.h < 4) return;
+          var cs = getComputedStyle(el);
+          if (cs.display === 'none' || parseFloat(cs.opacity) === 0) return;
+          var bg = stackBg(el, scanBox, baseBg(s, scanBox, r));
+          var fg = parseColor(cs.color) || { r: 246, g: 239, b: 224, a: 1 };
+          if (fg.a < 0.999) fg = blend(fg, bg);
+          var cRatio = contrast(fg, bg);
+          var fsz = parseFloat(cs.fontSize) || 16;
+          var fw = parseInt(cs.fontWeight, 10) || 400;
+          var large = fsz >= 24 || (fsz >= 18.66 && fw >= 700);
+          var need = large ? 3 : 4.5;
+          var label = labelFor(el);
+          if (!worst || cRatio / need < worst.score) {
+            worst = { score: cRatio / need, ratio: cRatio, need: need, large: large, label: label };
+          }
+          if (!main && (label === '리드' || label === '제목')) main = { ratio: cRatio, large: large };
+        });
+        if (worst) {
+          var ref = main || worst, txt = ref.ratio.toFixed(1) + ':1';
+          var grade = ref.ratio >= 7 ? 'AAA' : ref.ratio >= 4.5 ? 'AA'
+            : ref.ratio >= 3 ? (ref.large ? 'AA 대형' : 'AA 미달') : '미달';
+          var cLevel = 'ok';
+          if (worst.ratio < 3) { add('bad', '명도 대비 최저 ' + worst.ratio.toFixed(1) + ':1 — ' + worst.label + '가 읽히지 않습니다'); cLevel = 'bad'; }
+          else if (worst.ratio < worst.need) {
+            add('warn', '명도 대비 최저 ' + worst.ratio.toFixed(1) + ':1 — ' + worst.label + ' ' + worst.need + ':1 미달');
+            cLevel = 'warn';
+          }
+          stats.contrast = {
+            text: txt, grade: grade, level: cLevel,
+            label: (worst === ref ? '' : '최저 ' + worst.ratio.toFixed(1) + ' · ' + worst.label)
+          };
+        }
+      }
+    } catch (e) {
+      add('warn', '진단을 계산하지 못했습니다 — 카드 내용을 확인하세요');
+    }
+
+    var lv = 'ok';
+    issues.forEach(function (it) {
+      if (it.level === 'bad') lv = 'bad';
+      else if (it.level === 'warn' && lv === 'ok') lv = 'warn';
+    });
+    return { level: lv, issues: issues, stats: stats };
+  }
+
+  function dgCell(label, value, sub, level) {
+    return '<div class="dg"><div class="dl">' + label +
+      '<span class="b2 ' + level + '">' + LEVEL[level] + '</span></div>' +
+      '<div class="v">' + esc(value) + '</div><div class="s">' + esc(sub) + '</div></div>';
+  }
+
+  var diagTimer = null, deckTimer = null, guideOn = false;
+
+  function scheduleDiag() {
+    clearTimeout(diagTimer);
+    diagTimer = setTimeout(renderDiag, 130);
+  }
+
+  function scanDeck() {
+    if (!diagDeck) return;
+    var levels = state.slides.map(function (s) { return measureSlide(s, false).level; });
+    diagDeck.innerHTML = levels.map(function (lv, i) {
+      return '<button class="dc ' + lv + (i === state.sel ? ' on' : '') + '" data-i="' + i + '" ' +
+        'aria-label="' + (i + 1) + '번 카드 진단 ' + LEVEL[lv] + '" title="' +
+        (i + 1) + '번 카드 · ' + LEVEL[lv] + '">' + pad(i + 1) +
+        '<span class="mk">' + (lv === 'ok' ? '✓' : lv === 'warn' ? '!' : '✕') + '</span></button>';
+    }).join('');
+  }
+
+  function renderDiag() {
+    if (!diagGrid) return;
+    var s = state.slides[state.sel];
+    if (!s) { diagGrid.innerHTML = ''; return; }
+    var m = measureSlide(s, true), st = m.stats;
+    diagGrid.innerHTML =
+      dgCell('제목', st.title.v, st.title.s, st.title.level) +
+      dgCell('본문 밀도', st.density.v, st.density.s, st.density.level) +
+      dgCell('명도 대비', st.contrast.text, st.contrast.grade + (st.contrast.label ? ' · ' + st.contrast.label : ''), st.contrast.level) +
+      dgCell('안전여백', st.safe.v, st.safe.s, st.safe.level);
+    diagOv.className = 'ov ' + m.level;
+    diagOv.textContent = m.level === 'ok' ? '통과' : LEVEL[m.level] + ' ' + m.issues.length;
+    diagListEl.innerHTML = m.issues.length
+      ? m.issues.slice(0, 6).map(function (it) {
+          return '<span class="msg ' + it.level + '">' + esc(it.text) + '</span>';
+        }).join('')
+      : '<span class="msg ok">네 규칙 통과 — 제목 ' + st.title.v + ' · 밀도 ' + st.density.pct +
+        '% · 대비 ' + st.contrast.text + ' · ' + st.safe.v + '</span>';
+    clearTimeout(deckTimer);
+    deckTimer = setTimeout(scanDeck, 240);
+  }
+
+  if (diagDeck) diagDeck.addEventListener('click', function (e) {
+    var b = e.target.closest('.dc');
+    if (!b) return;
+    goto(+b.getAttribute('data-i'));
+  });
+
+  /* 카드 렌더가 #bcard 안을 갈아끼우므로, 오버레이도 매 렌더 뒤 다시 붙인다 */
+  function ensureGuides() {
+    if (!cardEl || document.getElementById('sag')) return;
+    var g = document.createElement('div');
+    g.id = 'sag';
+    g.className = 'sag' + (guideOn ? ' on' : '');
+    g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<div class="sg-b"></div><div class="sg-l"></div><div class="sg-r"></div>' +
+      '<div class="sg-lb">하단 안전영역 150px · 페이지 번호 자리</div>';
+    cardEl.appendChild(g);
+  }
+
+  var guideBtn = $('diagGuide');
+  if (guideBtn) guideBtn.addEventListener('click', function () {
+    guideOn = !guideOn;
+    ensureGuides();
+    var g = document.getElementById('sag');
+    if (g) g.classList.toggle('on', guideOn);
+    guideBtn.setAttribute('aria-pressed', guideOn ? 'true' : 'false');
+    guideBtn.textContent = guideOn ? '안전영역 숨기기' : '안전영역 겹쳐 보기';
+  });
+
+  ensureGuides();
 
   /* ─────────────── 출력물 ─────────────── */
   var KEEP = {
@@ -2130,6 +2814,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     renderList();
     renderEditor();
     renderCard();
+    renderDiag();
     updatePager();
     var row = slideList.querySelector('.sl-row[data-i="' + state.sel + '"]');
     if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
@@ -2169,7 +2854,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     var row = e.target.closest('.sl-row');
     if (!row) return;
     state.sel = +row.getAttribute('data-i');
-    renderList(); renderEditor(); renderCard(); updatePager();
+    renderList(); renderEditor(); renderCard(); renderDiag(); updatePager();
   });
 
   $('slideAdd').addEventListener('click', function () {
@@ -2278,6 +2963,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     state.brand = brandIn.value;
     state.dirty = true;
     renderCard();
+    renderDiag();
     scheduleOut();
   });
 
