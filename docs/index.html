@@ -480,7 +480,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .doc-list li{font-size:11.5px;line-height:1.55;color:var(--sub);padding-left:15px;position:relative;word-break:keep-all}
 .doc-list li::before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-weight:900}
 .doc-list li b{color:var(--cream);font-weight:800}
-.doc-info{margin:11px 12px 0;border:1px solid var(--line2);background:#08090d;padding:9px 11px;font-family:var(--mono);font-size:10.5px;line-height:1.65;color:var(--sub2);word-break:break-all}
+.doc-info{margin:11px 12px 0;border:1px solid var(--line2);background:#08090d;padding:9px 11px;font-family:var(--mono);font-size:10.5px;line-height:1.65;color:var(--sub2);word-break:keep-all;overflow-wrap:anywhere}
 .doc-info b{color:var(--gold)}
 .doc-info .ok{color:var(--green)}
 .doc-info .warn{color:var(--gold)}
@@ -2840,7 +2840,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       docL4: '<b>Automated audit</b> — WCAG contrast, title lines, density and safe margin per card',
       docL5: '<b>Checklist & sign-off</b> — prepared, reviewed, approved',
       docDl: 'Download the .doc', docView: 'Preview',
-      docInfo: '{n} cards · {tags} hashtags · {chars} caption chars<br>3 tables (overview · copy · audit) · 10-item checklist · sign-off',
+      docInfo: '{n} cards · {tags} hashtags · {chars} caption chars<br>3 tables · 10-item checklist · sign-off',
       docNote: 'Built in this browser as a <b>.doc</b> (HTML-based, UTF-8 BOM, A4 portrait) that opens in Word. Audience and sign-off fields are left blank for your office rules.',
       toastDoc: 'Downloading the plan — {name}', toastDocFail: 'Could not build the plan — try again in a moment',
       unitCard: ' slides'
