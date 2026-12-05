@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insta-carousel — 발굴조사에서 인스타 카드뉴스까지</title>
-<meta name="description" content="한 문장이면 1080×1080 인스타 캐러셀 카드뉴스 8장이 나옵니다. 발굴조사·실물 이미지 소싱·카드 디자인·PNG 렌더·육안 검수·후킹 캡션까지 한 번에 하는 Claude Agent Skill.">
+<meta name="description" content="한 문장이면 1080×1080 인스타 캐러셀 카드뉴스 8장이 나옵니다. 발굴조사·실물 이미지 소싱·카드 디자인·PNG 렌더·육안 검수·후킹 캡션에 더해 인스타·링크드인·블로그 3채널 원고 변환과 발행 일정 .ics까지 브라우저에서 끝내는 Claude Agent Skill.">
 <meta property="og:title" content="insta-carousel — 발굴조사에서 인스타 카드뉴스까지">
 <meta property="og:description" content="1080×1080 카드뉴스를 JSON 스펙 하나로. 발굴·소싱·디자인·렌더·검수·캡션을 한 번에.">
 <meta property="og:image" content="preview/png/card_01.png">
@@ -520,6 +520,60 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 @media(max-width:900px){.post-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.post-grid{padding:12px;gap:12px}.pcard pre{font-size:11px;max-height:248px}.pfoot button{flex:1 1 40%;padding:8px 6px;font-size:11px}.pfoot .lnk{flex:1 1 auto}}
 
+/* ── 3채널 원고 변환 ── */
+.chan,.ics{margin-top:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.chan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;align-items:stretch}
+.ccard{border:1px solid var(--line2);background:#0b0d12;min-width:0;display:flex;flex-direction:column}
+.cc-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.cc-head .ci{font-size:15px;line-height:1}
+.cc-head .ct{font-size:12.5px;font-weight:900;color:var(--cream);letter-spacing:.01em;word-break:keep-all}
+.cc-head .cn{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--sub2);white-space:nowrap}
+.cc-head .cn.over{color:#ff8f7a;font-weight:700}
+.csub{padding:9px 12px 0;font-size:13px;line-height:1.65;color:var(--sub2);word-break:keep-all}
+.cseg{display:flex;gap:4px;padding:9px 12px 0;flex-wrap:wrap}
+.cseg button{background:transparent;border:1px solid var(--line2);color:var(--sub);font-family:inherit;font-size:11px;font-weight:800;padding:5px 10px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.cseg button:hover{border-color:var(--line);color:var(--cream)}
+.cseg button.on{background:rgba(232,180,90,.1);border-color:var(--gold);color:var(--gold)}
+.ccard pre{flex:1;max-height:336px;overflow:auto;margin:9px 12px 0;padding:11px 12px;background:#08090d;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#d6dce6;white-space:pre-wrap;word-break:break-word}
+.ccard pre::-webkit-scrollbar{width:8px}
+.ccard pre::-webkit-scrollbar-thumb{background:#2a2f3a;border-radius:4px}
+.cc-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 12px;margin-top:auto}
+.cc-foot button{font-family:inherit;font-size:11.5px;font-weight:900;padding:8px 12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream);transition:background .15s,border-color .15s,color .15s}
+.cc-foot button:hover{border-color:var(--gold);color:var(--gold)}
+.cc-foot button.primary{background:var(--gold);border-color:var(--gold);color:#12141a}
+.cc-foot button.primary:hover{background:#f0c273;color:#12141a}
+.chan-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px 14px}
+.chan-foot button{font-family:inherit;font-size:12px;font-weight:900;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream);transition:background .15s,border-color .15s,color .15s}
+.chan-foot button:hover{border-color:var(--gold);color:var(--gold)}
+.chan-foot button.primary{background:var(--gold);border-color:var(--gold);color:#12141a}
+.chan-foot button.primary:hover{background:#f0c273;color:#12141a}
+.chan-note{font-size:13px;line-height:1.6;color:var(--sub2);word-break:keep-all}
+@media(max-width:1000px){.chan-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.chan-grid{padding:12px;gap:12px}.ccard pre{font-size:11px;max-height:264px}.chan-foot{padding:0 12px 14px}.chan-foot button{flex:1 1 100%}}
+
+/* ── 발행 일정 .ics ── */
+.ics-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:16px;align-items:start}
+.ics-form{display:flex;flex-direction:column;gap:11px;min-width:0}
+.ics-form .frow{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ics-form label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--sub2);text-transform:uppercase}
+.ics-form input,.ics-form select{width:100%;min-width:0;background:#08090d;border:1px solid var(--line2);color:var(--cream);
+  font-family:var(--mono);font-size:13px;padding:9px 10px;min-height:44px;color-scheme:dark}
+.ics-form input:focus-visible,.ics-form select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.ics-dates{display:flex;gap:6px;flex-wrap:wrap;padding:1px 0 2px}
+.ics-dates .chip{font-family:var(--mono);font-size:11px;color:var(--gold-soft);border:1px solid var(--line);background:rgba(232,180,90,.06);padding:4px 8px;white-space:nowrap}
+.ics-dates .more{font-family:var(--mono);font-size:11px;color:var(--sub2);padding:4px 2px}
+.ics-hint{font-size:13px;line-height:1.65;color:var(--sub2);word-break:keep-all}
+.ics-view{border:1px solid var(--line2);background:#0b0d12;min-width:0;display:flex;flex-direction:column}
+.ics-vhead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line2);flex-wrap:wrap;
+  font-size:11.5px;font-weight:900;color:var(--cream);word-break:keep-all}
+.ics-vhead span:last-child{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:400;color:var(--sub2);white-space:nowrap}
+.ics-view pre{max-height:430px;overflow:auto;margin:0;padding:12px 13px;font-family:var(--mono);font-size:11px;line-height:1.7;color:#ccd3de;white-space:pre;overflow-wrap:normal}
+.ics-view pre::-webkit-scrollbar{width:8px;height:8px}
+.ics-view pre::-webkit-scrollbar-thumb{background:#2a2f3a;border-radius:4px}
+@media(max-width:900px){.ics-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.ics-grid{padding:12px;gap:12px}.ics-view pre{font-size:10.5px;max-height:330px}}
+
 /* ── 1080×1080 live card ── */
 .lc{--lbg:#0a0c10;--lpanel:#14171d;--lgold:#e8b45a;--lcrimson:#e03540;--lcream:#faf3e3;--lsub:#8d94a2;--lgreen:#5fd07f;--lamber:#e8b45a;
   width:1080px;height:1080px;position:relative;overflow:hidden;background:var(--lbg);color:var(--lcream);
@@ -796,6 +850,8 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
       <span data-i18n="note4">carousel.json · caption.txt · sources.txt</span>
       <span data-i18n="note5">전 슬라이드 1080×1080 PNG · ZIP</span>
       <span data-i18n="note6">SNS 캡션 · 해시태그 · 기획안 .doc</span>
+      <span data-i18n="note7">3채널 원고 — 인스타 · 링크드인 · 블로그</span>
+      <span data-i18n="note8">발행 일정 .ics — RFC 5545 · 알림 포함</span>
     </div>
 
     <div class="themebar rv" id="themeBar">
@@ -904,6 +960,121 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
           <p class="pnote" data-i18n="docNote">Word·한글에서 바로 열리는 <b>.doc</b>(UTF-8 BOM, A4 세로)로 이 브라우저에서 만듭니다. 타깃·결재란은 빈칸으로 두었으니 부서 규칙에 맞게 채우세요.</p>
         </div>
       </div>
+    </div>
+
+    <div class="chan rv" id="chan">
+      <div class="post-head">
+        <span class="pt" data-i18n="chTitle">📮 3채널 원고 자동 변환 — 인스타 · 링크드인 · 블로그</span>
+        <span class="pb" data-i18n="chBadge">LOCAL · 외부 전송 0B</span>
+        <span class="pm" id="chanMeta">—</span>
+      </div>
+      <div class="chan-grid">
+        <article class="ccard">
+          <div class="cc-head">
+            <span class="ci" aria-hidden="true">📷</span>
+            <span class="ct" data-i18n="chIgName">인스타그램 캐러셀</span>
+            <span class="cn" id="igStat">—</span>
+          </div>
+          <p class="csub" data-i18n="chIgSub">캡션 — 훅 · 핵심 4개 · 출처 · 태그 15 + 첫 댓글 태그 15</p>
+          <pre id="igOut" tabindex="0" aria-live="polite"></pre>
+          <div class="cc-foot">
+            <button type="button" class="primary" id="igCopy" data-i18n="chCopy">이 채널 원고 복사</button>
+            <button type="button" id="igDl" data-i18n="chTxt">.txt</button>
+          </div>
+        </article>
+        <article class="ccard">
+          <div class="cc-head">
+            <span class="ci" aria-hidden="true">💼</span>
+            <span class="ct" data-i18n="chLiName">링크드인 · 스레드</span>
+            <span class="cn" id="liStat">—</span>
+          </div>
+          <p class="csub" data-i18n="chLiSub">전문가 포스트 — 첫 두 줄 후킹 · 번호 목록 · 출처 · 태그 5</p>
+          <div class="cseg" id="liSeg" role="group" aria-label="링크드인 · 스레드 보기">
+            <button type="button" data-li="li" class="on" aria-pressed="true" data-i18n="chLiTab">링크드인 3,000자</button>
+            <button type="button" data-li="th" aria-pressed="false" data-i18n="chThTab">스레드 500자</button>
+          </div>
+          <pre id="liOut" tabindex="0" aria-live="polite"></pre>
+          <div class="cc-foot">
+            <button type="button" class="primary" id="liCopy" data-i18n="chCopy">이 채널 원고 복사</button>
+            <button type="button" id="liDl" data-i18n="chTxt">.txt</button>
+          </div>
+        </article>
+        <article class="ccard">
+          <div class="cc-head">
+            <span class="ci" aria-hidden="true">📝</span>
+            <span class="ct" data-i18n="chBlName">네이버 블로그 · 뉴스레터</span>
+            <span class="cn" id="blStat">—</span>
+          </div>
+          <p class="csub" data-i18n="chBlSub">요약글 — [카드뉴스] 제목 · 소제목별 본문 · 출처 · 태그 10</p>
+          <pre id="blOut" tabindex="0" aria-live="polite"></pre>
+          <div class="cc-foot">
+            <button type="button" class="primary" id="blCopy" data-i18n="chCopy">이 채널 원고 복사</button>
+            <button type="button" id="blDl" data-i18n="chTxt">.txt</button>
+          </div>
+        </article>
+      </div>
+      <div class="chan-foot">
+        <button type="button" class="primary" id="chanAll" data-i18n="chAll">3채널 한 번에 복사</button>
+        <button type="button" id="chanDlAll" data-i18n="chAllDl">3채널 원고 .txt 내려받기</button>
+        <span class="chan-note" data-i18n="chFoot">UTF-8 · 외부 전송 0B · 카드 문구를 고치면 세 채널이 즉시 다시 쓰입니다</span>
+      </div>
+      <p class="pnote" data-i18n="chNote">한 벌의 카드 문구로 채널마다 다른 글을 씁니다 — 인스타는 해시태그와 첫 댓글, 링크드인은 번호 목록, 블로그는 소제목(■) 구조. 인스타 본문은 위 게시 세트와 <b>같은 캡션 엔진</b>을 쓰므로 두 곳의 문장이 어긋나지 않고, 모든 변환은 이 브라우저 안에서 끝납니다(외부 전송 0B).</p>
+    </div>
+
+    <div class="ics rv" id="ics">
+      <div class="post-head">
+        <span class="pt" data-i18n="icsTitle">🗓 발행 일정 캘린더 (.ics)</span>
+        <span class="pb" data-i18n="icsBadge">RFC 5545 · CRLF · VALARM</span>
+        <span class="pm" id="icsMeta">—</span>
+      </div>
+      <div class="ics-grid">
+        <div class="ics-form">
+          <div class="frow">
+            <label for="icsDate" data-i18n="icsDate">발행 시작일</label>
+            <input id="icsDate" type="date">
+          </div>
+          <div class="frow">
+            <label for="icsTime" data-i18n="icsTime">발행 시간 (KST)</label>
+            <input id="icsTime" type="time" value="09:00" step="300">
+          </div>
+          <div class="frow">
+            <label for="icsCad" data-i18n="icsCad">발행 주기</label>
+            <select id="icsCad">
+              <option value="w1" selected data-i18n="cdW1">주 1회</option>
+              <option value="w2" data-i18n="cdW2">주 2회</option>
+              <option value="w3" data-i18n="cdW3">주 3회</option>
+              <option value="bw" data-i18n="cdBw">격주 1회</option>
+              <option value="d1" data-i18n="cdD1">매일</option>
+            </select>
+          </div>
+          <div class="frow">
+            <label for="icsCount" data-i18n="icsCount">시리즈 편수</label>
+            <input id="icsCount" type="number" min="1" max="52" value="8" inputmode="numeric">
+          </div>
+          <div class="frow">
+            <label for="icsAlarm" data-i18n="icsAlarm">알림</label>
+            <select id="icsAlarm">
+              <option value="2" selected data-i18n="alBoth">게시 30분 전 + 하루 전 검수</option>
+              <option value="1" data-i18n="alPub">게시 30분 전</option>
+              <option value="0" data-i18n="alNone">알림 없음</option>
+            </select>
+          </div>
+          <div class="ics-dates" id="icsDates" aria-live="polite"></div>
+          <p class="ics-hint" id="icsHint">—</p>
+          <div class="cc-foot">
+            <button type="button" class="primary" id="icsDl" data-i18n="icsDl">.ics 내려받기</button>
+            <button type="button" id="icsCopy" data-i18n="icsCopy">복사</button>
+          </div>
+        </div>
+        <div class="ics-view">
+          <div class="ics-vhead">
+            <span data-i18n="icsPreview">미리보기 — 캘린더에 그대로 들어가는 텍스트</span>
+            <span id="icsStat">—</span>
+          </div>
+          <pre id="icsOut" tabindex="0" aria-live="polite"></pre>
+        </div>
+      </div>
+      <p class="pnote" data-i18n="icsNote">RFC 5545 표준 <b>.ics</b>를 UTF-8 · CRLF · 75옥텟 폴딩으로 만듭니다. 애플 캘린더·구글 캘린더·아웃룩에서 열면 편마다 일정과 알림이 등록되고, 다시 받아도 UID가 같아 중복되지 않고 갱신됩니다. 일정은 <b>KST(UTC+9)</b> 기준입니다.</p>
     </div>
 
     <div class="xp rv" id="xp">
@@ -1159,7 +1330,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     <div>
       <h6>출처 · 라이선스 · 버전</h6>
       <p>코드는 MIT License. 카드에 쓰인 콘텐츠 이미지의 라이선스는 별개이며, 이미지별 출처는 <code>sources.txt</code>에 남깁니다. 국가기록원 서식·표는 공공저작물로 출처를 밝혀 씁니다.</p>
-      <p class="fmeta">문서 버전 v1.0.0 · 최종 갱신 2026-12-05</p>
+      <p class="fmeta">문서 버전 v1.1.0 · 최종 갱신 2026-12-06</p>
     </div>
   </div>
 </footer>
@@ -2933,13 +3104,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   var UI = {
     ko: {
       secH: '브라우저에서 <span class="g">직접 만들어 보세요</span>',
-      secP: '창기님 실제 프로젝트 7종 프리셋을 불러와 카드의 아키타입·제목·리드·수치를 고치면, 1080×1080 프리뷰가 곧바로 따라옵니다. 결과 JSON·캡션·출처와 전 슬라이드 PNG까지 한 번에 내려받으세요.',
+      secP: '창기님 실제 프로젝트 7종 프리셋을 불러와 카드의 아키타입·제목·리드·수치를 고치면, 1080×1080 프리뷰가 곧바로 따라옵니다. 결과 JSON·캡션·출처·전 슬라이드 PNG에 더해 인스타·링크드인·블로그 3채널 원고와 발행 일정 .ics까지 한 번에 내려받으세요.',
       note1: '<b>외부 CDN 0</b> · 이 페이지 안에서만 동작',
       note2: '글자 예산 즉시 경고 — 리드 140자·제목 2줄',
       note3: '가독성·안전여백·WCAG 대비 자동 진단',
       note4: 'carousel.json · caption.txt · sources.txt',
       note5: '전 슬라이드 1080×1080 PNG · ZIP',
       note6: 'SNS 캡션 · 해시태그 · 기획안 .doc',
+      note7: '3채널 원고 — 인스타 · 링크드인 · 블로그', note8: '발행 일정 .ics — RFC 5545 · 알림 포함',
       presetAria: '프로젝트 프리셋',
       themeTitle: '🎨 1클릭 브랜드 컬러·톤 프리셋',
       themeSub: '팔레트를 바꾸면 이 페이지의 모든 슬라이드·PNG·WCAG 명도 대비 진단이 즉시 따라갑니다.',
@@ -3008,6 +3180,26 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       capStat: '{n} / {max}자 · 태그 {tags}', capEmpty: '카드 문구를 채우면 캡션이 여기에 생성됩니다.',
       capNote: '인스타그램 본문 한도 <b>2,200자</b> 안에서, 지금 편집 중인 카드 문구로 훅·핵심 3~4개·출처를 다시 조립합니다. 해시태그는 프리셋 태그에서 <b>15개</b>를 골라 중복을 지웁니다.',
       postMeta: '{name} · {n}장 · {lang}',
+      chTitle: '📮 3채널 원고 자동 변환 — 인스타 · 링크드인 · 블로그', chBadge: 'LOCAL · 외부 전송 0B',
+      chIgName: '인스타그램 캐러셀', chIgSub: '캡션 — 훅 · 핵심 4개 · 출처 · 태그 15 + 첫 댓글 태그 15',
+      chLiName: '링크드인 · 스레드', chLiSub: '전문가 포스트 — 첫 두 줄 후킹 · 번호 목록 · 출처 · 태그 5',
+      chLiTab: '링크드인 3,000자', chThTab: '스레드 500자',
+      chBlName: '네이버 블로그 · 뉴스레터', chBlSub: '요약글 — [카드뉴스] 제목 · 소제목별 본문 · 출처 · 태그 10',
+      chCopy: '이 채널 원고 복사', chTxt: '.txt',
+      chAll: '3채널 한 번에 복사', chAllDl: '3채널 원고 .txt 내려받기',
+      chFoot: 'UTF-8 · 외부 전송 0B · 카드 문구를 고치면 세 채널이 즉시 다시 쓰입니다',
+      chNote: '한 벌의 카드 문구로 채널마다 다른 글을 씁니다 — 인스타는 해시태그와 첫 댓글, 링크드인은 번호 목록, 블로그는 소제목(■) 구조. 인스타 본문은 위 게시 세트와 <b>같은 캡션 엔진</b>을 쓰므로 두 곳의 문장이 어긋나지 않고, 모든 변환은 이 브라우저 안에서 끝납니다(외부 전송 0B).',
+      chIgStat: '{n} / 2,200자 · 태그 {tags}+{extra}', chLiStat: '{n} / 3,000자',
+      chThStat: '{n} / 500자', chBlStat: '{n}자 · 소제목 {s}',
+      chEmpty: '카드 문구를 채우면 세 채널 원고가 여기에 생성됩니다.',
+      icsTitle: '🗓 발행 일정 캘린더 (.ics)', icsBadge: 'RFC 5545 · CRLF · VALARM',
+      icsMeta: '{n}개 일정 · KST', icsDate: '발행 시작일', icsTime: '발행 시간 (KST)',
+      icsCad: '발행 주기', icsCount: '시리즈 편수', icsAlarm: '알림',
+      icsDl: '.ics 내려받기', icsCopy: '복사', icsPreview: '미리보기 — 캘린더에 그대로 들어가는 텍스트',
+      icsStat: '{n}개 일정 · 알림 {a} · {bytes}',
+      icsNote: 'RFC 5545 표준 <b>.ics</b>를 UTF-8 · CRLF · 75옥텟 폴딩으로 만듭니다. 애플 캘린더·구글 캘린더·아웃룩에서 열면 편마다 일정과 알림이 등록되고, 다시 받아도 UID가 같아 중복되지 않고 갱신됩니다. 일정은 <b>KST(UTC+9)</b> 기준입니다.',
+      cdW1: '주 1회', cdW2: '주 2회', cdW3: '주 3회', cdBw: '격주 1회', cdD1: '매일',
+      alBoth: '게시 30분 전 + 하루 전 검수', alPub: '게시 30분 전', alNone: '알림 없음',
       docTitle: '📑 카드뉴스 제작·게시 기획안 (.doc)', docBadge: 'A4 · 공문서형',
       docL1: '<b>개요</b> — 콘텐츠명·채널·타깃·게시 예정·카드 수',
       docL2: '<b>슬라이드 문구 표</b> — 표지부터 마무리까지 연번·구성·제목·본문·출처',
@@ -3022,13 +3214,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     },
     en: {
       secH: 'Build it <span class="g">right here in the browser</span>',
-      secP: 'Load one of seven presets from real projects, then edit each card’s archetype, title, lead and figures. The 1080×1080 preview follows instantly, and you can download the JSON, caption, sources and every slide as PNG.',
+      secP: 'Load one of seven presets from real projects, then edit each card’s archetype, title, lead and figures. The 1080×1080 preview follows instantly, and you can download the JSON, caption, sources and every slide as PNG — plus copy for Instagram, LinkedIn and a blog, and a publishing schedule as .ics.',
       note1: '<b>Zero external CDN</b> · runs inside this page',
       note2: 'Live text budget — lead 140 chars · title 2 lines',
       note3: 'Automatic legibility, safe-margin and WCAG contrast audit',
       note4: 'carousel.json · caption.txt · sources.txt',
       note5: 'All slides as 1080×1080 PNG · ZIP',
       note6: 'Caption · hashtags · plan .doc',
+      note7: '3-channel copy — Instagram · LinkedIn · blog', note8: 'Publishing .ics — RFC 5545 with reminders',
       presetAria: 'Project presets',
       themeTitle: '🎨 One-click brand colour & tone presets',
       themeSub: 'Switch the palette and every slide, PNG and the WCAG contrast audit follow instantly.',
@@ -3097,6 +3290,26 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       capStat: '{n} / {max} chars · {tags} tags', capEmpty: 'Fill in the card copy and the caption appears here.',
       capNote: 'Rebuilt from the cards you are editing, kept inside Instagram’s <b>2,200-character</b> limit: hook, 3–4 key points, credit. Hashtags come from the preset tags — <b>15</b>, de-duplicated.',
       postMeta: '{name} · {n} cards · {lang}',
+      chTitle: '📮 Three-channel copy — Instagram · LinkedIn · blog', chBadge: 'LOCAL · 0B uploaded',
+      chIgName: 'Instagram carousel', chIgSub: 'Caption — hook, 4 key points, credit, 15 tags + 15 first-comment tags',
+      chLiName: 'LinkedIn · Threads', chLiSub: 'Expert post — two-line hook, numbered points, credit, 5 tags',
+      chLiTab: 'LinkedIn 3,000', chThTab: 'Threads 500',
+      chBlName: 'Naver blog · newsletter', chBlSub: 'Summary — [Card news] title, headed sections, credit, 10 tags',
+      chCopy: 'Copy this channel', chTxt: '.txt',
+      chAll: 'Copy all three at once', chAllDl: 'Download all three (.txt)',
+      chFoot: 'UTF-8 · 0B uploaded · edit a card and all three rewrites instantly',
+      chNote: 'One set of card copy becomes three different posts — Instagram keeps the hashtags and a first comment, LinkedIn gets a numbered list, the blog gets ■ section headings. The Instagram text uses <b>the same caption engine</b> as the publishing set above, so the two never disagree, and every conversion happens inside this browser (0B uploaded).',
+      chIgStat: '{n} / 2,200 chars · {tags}+{extra} tags', chLiStat: '{n} / 3,000 chars',
+      chThStat: '{n} / 500 chars', chBlStat: '{n} chars · {s} sections',
+      chEmpty: 'Fill in the card copy and all three versions appear here.',
+      icsTitle: '🗓 Publishing calendar (.ics)', icsBadge: 'RFC 5545 · CRLF · VALARM',
+      icsMeta: '{n} events · KST', icsDate: 'First publish date', icsTime: 'Publish time (KST)',
+      icsCad: 'Cadence', icsCount: 'Episodes', icsAlarm: 'Reminders',
+      icsDl: 'Download the .ics', icsCopy: 'Copy', icsPreview: 'Preview — the text that goes into the calendar',
+      icsStat: '{n} events · {a} reminders · {bytes}',
+      icsNote: 'Built as a standard RFC 5545 <b>.ics</b> in UTF-8 with CRLF line endings and 75-octet folding. Apple Calendar, Google Calendar and Outlook register an event and its reminders per episode, and a re-download updates the same UID instead of duplicating it. Times are <b>KST (UTC+9)</b>.',
+      cdW1: 'Weekly', cdW2: 'Twice a week', cdW3: 'Three a week', cdBw: 'Every other week', cdD1: 'Daily',
+      alBoth: '30 min before + D-1 review', alPub: '30 min before', alNone: 'No reminders',
       docTitle: '📑 Production & publishing plan (.doc)', docBadge: 'A4 · official form',
       docL1: '<b>Overview</b> — title, channel, audience, publish date, card count',
       docL2: '<b>Slide copy table</b> — number, layout, title, body and credit, cover to close',
@@ -3233,6 +3446,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     var xs = $('xpStat');
     if (xs && !XP.busy && !XP.items.length) xs.textContent = t('xpIdle');
     if (typeof renderPost === 'function' && $('capOut')) renderPost();
+    if (typeof renderChannels === 'function') renderChannels();
+    if (typeof renderIcs === 'function') renderIcs();
   }
 
   function setLang(next, quiet) {
@@ -4612,7 +4827,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   }
 
   var postTimer = null;
-  function schedulePost() { clearTimeout(postTimer); postTimer = setTimeout(renderPost, 180); }
+  function schedulePost() {
+    clearTimeout(postTimer);
+    postTimer = setTimeout(function () {
+      renderPost();
+      if (typeof renderChannels === 'function') renderChannels();
+      if (typeof renderIcs === 'function') renderIcs();
+    }, 180);
+  }
 
   if (capOut) {
     Array.prototype.forEach.call(document.querySelectorAll('#capCard .ptabs button'), function (b) {
@@ -5742,6 +5964,471 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     applyTheme(k);
     say(t('toastTheme', { name: themeCopy(k).name }));
   });
+
+  /* ═══════════════ 📮 3채널 원고 변환 — 인스타 · 링크드인/스레드 · 블로그 ═══════════════ */
+  var CHAN_VIEW = 'li';
+  var CHAN_OUT = { ig: '', li: '', th: '', bl: '' };
+
+  var CHAN_TXT = {
+    ko: {
+      firstComment: '— 첫 댓글 태그 —',
+      listHead: '카드 {n}장에서 짚은 것:',
+      src: '출처: ', pub: '발행: ', blogTag: '[카드뉴스] ',
+      allHead1: '① 인스타그램 캐러셀 캡션 + 해시태그',
+      allHead2: '② 링크드인 전문가 포스트',
+      allHead3: '③ 네이버 블로그 · 뉴스레터 요약글'
+    },
+    en: {
+      firstComment: '— first-comment tags —',
+      listHead: 'What the {n}-card set covers:',
+      src: 'Source: ', pub: 'Published by: ', blogTag: '[Card news] ',
+      allHead1: '① Instagram carousel caption + hashtags',
+      allHead2: '② LinkedIn expert post',
+      allHead3: '③ Naver blog · newsletter summary'
+    }
+  };
+
+  function chT(k, p) {
+    var v = (CHAN_TXT[LANG] && CHAN_TXT[LANG][k] != null) ? CHAN_TXT[LANG][k] : (CHAN_TXT.ko[k] || '');
+    if (p) Object.keys(p).forEach(function (x) { v = v.split('{' + x + '}').join(p[x]); });
+    return v;
+  }
+
+  function chanClip(s, max) {
+    s = stripBold(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (!max) return '';
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max - 1), sp = cut.lastIndexOf(' ');
+    if (sp > max * 0.6) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,.·—\-]+$/, '') + '…';
+  }
+
+  function chanCardLine(s, max) {
+    var ttl = titleLines(s.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+    var dd = chanClip(s.lead, max || (LANG === 'en' ? 80 : 60));
+    return [ttl, dd].filter(Boolean).join(' — ');
+  }
+
+  function deckInfo() {
+    var sl = state.slides || [];
+    var pc = presetCopy(state.key) || {};
+    var cover = sl[0] || {}, last = sl[sl.length - 1] || {};
+    return {
+      n: sl.length, sl: sl, cover: cover, last: last, pc: pc,
+      name: String(pc.name || state.brand || '').trim(),
+      title: String(state.title || pc.title || '').trim(),
+      hook: titleLines(cover.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim(),
+      lead: stripBold(cover.lead || '').replace(/\s+/g, ' ').trim(),
+      brand: String(state.brand || pc.brand || '').trim(),
+      credit: creditPlain(last.credit || cover.credit || ''),
+      mids: sl.slice(1, -1)
+    };
+  }
+
+  /* 프리셋의 확장 태그 중 본문 15개에 들지 않은 것 — 첫 댓글용 */
+  function extraTags(main) {
+    var seen = {};
+    (main || []).forEach(function (x) { seen[String(x).toLowerCase()] = 1; });
+    var out = [];
+    String(state.tagsMore || '').split(/[\s,]+/).forEach(function (tok) {
+      if (out.length >= 15) return;
+      var w = String(tok || '').trim(), i = w.indexOf('#');
+      if (i < 0) return;
+      w = '#' + w.slice(i + 1).replace(/[^0-9A-Za-z_가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+      if (w.length < 2 || seen[w.toLowerCase()]) return;
+      seen[w.toLowerCase()] = 1;
+      out.push(w);
+    });
+    return out;
+  }
+
+  /* ① 인스타그램 — 게시 세트와 같은 캡션 엔진 + 첫 댓글 태그 */
+  function chanIg() {
+    var p = postText();
+    if (!p.body && !p.tags) return '';
+    var out = p.full, ex = extraTags(p.tagsArr);
+    if (ex.length) out += '\n\n' + chT('firstComment') + '\n' + ex.join(' ');
+    return out;
+  }
+
+  /* ② 링크드인 — 첫 두 줄 후킹 · 번호 목록 · 출처 · 태그 5 */
+  function chanLi() {
+    var d = deckInfo(), ko = LANG !== 'en';
+    if (!d.n || (!d.hook && !d.lead)) return '';
+    var mids = d.mids.filter(function (s) { return chanCardLine(s, 90).trim(); }).slice(0, 4);
+    var L = [];
+    if (d.hook) L.push(d.hook);
+    var lead = chanClip(d.lead, ko ? 170 : 200);
+    if (lead && lead !== d.hook) { L.push(''); L.push(lead); }
+    if (mids.length) {
+      L.push('');
+      L.push(chT('listHead', { n: d.n }));
+      mids.forEach(function (s, i) { L.push((i + 1) + '. ' + chanCardLine(s, ko ? 66 : 86)); });
+    }
+    var close = chanClip(d.last.lead, ko ? 150 : 180);
+    if (close) { L.push(''); L.push(close); }
+    var act = stripBold(d.last.action || '').trim();
+    if (act) L.push('→ ' + act);
+    if (d.credit) { L.push(''); L.push(chT('src') + d.credit); }
+    if (d.brand) { L.push(''); L.push(d.brand); }
+    var tags = tagList().tags.slice(0, 5).join(' ');
+    if (tags) { L.push(''); L.push(tags); }
+    return L.join('\n').trim();
+  }
+
+  /* ②-b 스레드 — 500자 안으로 줄인 축약판 */
+  function chanTh() {
+    var d = deckInfo(), ko = LANG !== 'en';
+    if (!d.n || (!d.hook && !d.lead)) return '';
+    var foot = [d.brand, tagList().tags.slice(0, 3).join(' ')].filter(Boolean).join(' · ');
+    var hook = chanClip(d.hook, ko ? 90 : 110);
+    var limits = [130, 100, 70, 40, 0];
+    for (var i = 0; i < limits.length; i++) {
+      var lead = chanClip(d.lead, limits[i]);
+      var txt = [hook, lead].filter(Boolean).join('\n');
+      if (foot) txt += '\n\n' + foot;
+      if (txt.length <= 500) return txt.trim();
+    }
+    return (hook + '\n\n' + foot).slice(0, 500).replace(/\s+$/, '');
+  }
+
+  /* ③ 네이버 블로그 · 뉴스레터 — [카드뉴스] 제목 · ■ 소제목 · 출처 */
+  function chanBl() {
+    var d = deckInfo(), ko = LANG !== 'en';
+    if (!d.n) return '';
+    var title = (d.title || d.hook || d.name || d.brand).replace(/\s+/g, ' ').trim();
+    var L = [chT('blogTag') + title, ''];
+    if (d.hook && d.hook !== title) L.push(d.hook);
+    if (d.lead && d.lead !== d.hook) L.push(d.lead);
+    var n = 0;
+    d.sl.forEach(function (s, i) {
+      if (i === 0) return;
+      var ttl = titleLines(s.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+      var body = slideBodyLines(s).join('\n');
+      if (!ttl && !body) return;
+      n++;
+      L.push('', '■ ' + ('0' + n).slice(-2) + ' ' + (ttl || d.name || d.brand || ''));
+      if (body) L.push(body);
+    });
+    L.push('', '―――');
+    if (d.credit) L.push(chT('src') + d.credit);
+    if (d.brand) L.push(chT('pub') + d.brand);
+    var tags = tagList().tags.slice(0, 10).join(' ');
+    if (tags) L.push('', tags);
+    return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function chanAllText() {
+    if (!CHAN_OUT.ig && !CHAN_OUT.li && !CHAN_OUT.bl) return '';
+    var sep = new Array(31).join('=');
+    var parts = [
+      '■ ' + chT('allHead1') + '\n' + sep + '\n' + CHAN_OUT.ig,
+      '■ ' + chT('allHead2') + '\n' + sep + '\n' + (CHAN_VIEW === 'th' ? CHAN_OUT.th : CHAN_OUT.li),
+      '■ ' + chT('allHead3') + '\n' + sep + '\n' + CHAN_OUT.bl
+    ];
+    return parts.join('\n\n\n');
+  }
+
+  function setStat(id, txt, over) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = txt;
+    el.classList.toggle('over', !!over);
+  }
+
+  function renderChannels() {
+    var igOut = $('igOut');
+    if (!igOut) return;
+    var d = deckInfo(), p = postText();
+    var empty = !d.n || (!d.hook && !d.lead);
+    CHAN_OUT.ig = empty ? '' : chanIg();
+    CHAN_OUT.li = empty ? '' : chanLi();
+    CHAN_OUT.th = empty ? '' : chanTh();
+    CHAN_OUT.bl = empty ? '' : chanBl();
+    igOut.textContent = CHAN_OUT.ig || t('chEmpty');
+    $('liOut').textContent = (CHAN_VIEW === 'th' ? CHAN_OUT.th : CHAN_OUT.li) || t('chEmpty');
+    $('blOut').textContent = CHAN_OUT.bl || t('chEmpty');
+
+    var igLen = p.full.length, liLen = CHAN_OUT.li.length,
+        thLen = CHAN_OUT.th.length, blLen = CHAN_OUT.bl.length;
+    setStat('igStat', t('chIgStat', {
+      n: igLen.toLocaleString(), tags: p.tagsArr.length, extra: extraTags(p.tagsArr).length
+    }), igLen > 2200);
+    setStat('liStat', CHAN_VIEW === 'th'
+      ? t('chThStat', { n: thLen.toLocaleString() })
+      : t('chLiStat', { n: liLen.toLocaleString() }), CHAN_VIEW === 'th' ? thLen > 500 : liLen > 3000);
+    var secs = (CHAN_OUT.bl.match(/^■ /gm) || []).length - 0;
+    setStat('blStat', t('chBlStat', { n: blLen.toLocaleString(), s: secs }), false);
+    var meta = $('chanMeta');
+    if (meta) meta.textContent = t('postMeta', {
+      name: presetCopy(state.key).name, n: d.n, lang: LANG === 'en' ? 'EN' : 'KO'
+    });
+  }
+
+  function chanFileName(kind) {
+    var base = LANG === 'en' ? 'carousel' : '카드뉴스';
+    var label = { instagram: 'instagram', linkedin: 'linkedin', threads: 'threads', blog: 'blog', all: '3channels' }[kind] || kind;
+    return base + '_' + state.key + '_' + label + '_' + today() + '.txt';
+  }
+
+  function chanDownload(kind) {
+    var txt = kind === 'all' ? chanAllText()
+      : kind === 'instagram' ? CHAN_OUT.ig
+      : kind === 'linkedin' ? CHAN_OUT.li
+      : kind === 'threads' ? CHAN_OUT.th : CHAN_OUT.bl;
+    if (!txt) { say(t('chEmpty')); return; }
+    var name = chanFileName(kind);
+    download(name, txt, 'text/plain;charset=utf-8');
+    say(t('toastDownload', { name: name }));
+  }
+
+  var liSeg = $('liSeg');
+  if (liSeg) {
+    liSeg.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      CHAN_VIEW = b.getAttribute('data-li');
+      Array.prototype.forEach.call(liSeg.children, function (x) {
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderChannels();
+    });
+  }
+  if ($('igCopy')) $('igCopy').addEventListener('click', function () { copyText(CHAN_OUT.ig); });
+  if ($('liCopy')) $('liCopy').addEventListener('click', function () {
+    copyText(CHAN_VIEW === 'th' ? CHAN_OUT.th : CHAN_OUT.li);
+  });
+  if ($('blCopy')) $('blCopy').addEventListener('click', function () { copyText(CHAN_OUT.bl); });
+  if ($('chanAll')) $('chanAll').addEventListener('click', function () { copyText(chanAllText()); });
+  if ($('igDl')) $('igDl').addEventListener('click', function () { chanDownload('instagram'); });
+  if ($('liDl')) $('liDl').addEventListener('click', function () { chanDownload(CHAN_VIEW === 'th' ? 'threads' : 'linkedin'); });
+  if ($('blDl')) $('blDl').addEventListener('click', function () { chanDownload('blog'); });
+  if ($('chanDlAll')) $('chanDlAll').addEventListener('click', function () { chanDownload('all'); });
+
+  /* ═══════════════ 🗓 발행 일정 .ics — RFC 5545 ═══════════════ */
+  var ICS_CAD = {
+    w1: { gaps: [7] }, w2: { gaps: [3, 4] }, w3: { gaps: [2, 2, 3] }, bw: { gaps: [14] }, d1: { gaps: [1] }
+  };
+  var ICS_WD = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+  var ICS_CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+  var ICS_TXT = {
+    ko: {
+      calName: '{name} 발행 일정',
+      calDesc: '{name} — 카드 {c}장 · {n}편 · insta-carousel 브라우저 빌더에서 만든 발행 일정',
+      ev: '카드뉴스 {no} — {name}',
+      alPub: '게시 30분 전 — 카드뉴스 {no}',
+      alRev: '하루 전 검수 — 카드뉴스 {no}',
+      episode: '{i}/{n}편 · 카드 {c}장',
+      cover: '표지: {t}', points: '핵심: {t}', src: '출처: {t}',
+      prep: '준비: 빌더에서 문구 수정 → 1080×1080 PNG 내보내기',
+      hint: 'KST(UTC+9) 기준 · 앱에서 열면 일정과 알림이 그대로 등록됩니다.'
+    },
+    en: {
+      calName: '{name} publishing schedule',
+      calDesc: '{name} — {c} cards · {n} episodes · schedule built in the insta-carousel browser builder',
+      ev: 'Card news {no} — {name}',
+      alPub: '30 min before publishing — card news {no}',
+      alRev: 'Review the day before — card news {no}',
+      episode: 'Episode {i}/{n} · {c} cards',
+      cover: 'Cover: {t}', points: 'Key points: {t}', src: 'Source: {t}',
+      prep: 'Prep: edit the copy in the builder → export the 1080×1080 PNGs',
+      hint: 'Times are KST (UTC+9) · opening the file registers each event and its reminders.'
+    }
+  };
+
+  function icT(k, p) {
+    var v = (ICS_TXT[LANG] && ICS_TXT[LANG][k] != null) ? ICS_TXT[LANG][k] : (ICS_TXT.ko[k] || '');
+    if (p) Object.keys(p).forEach(function (x) { v = v.split('{' + x + '}').join(p[x]); });
+    return v;
+  }
+
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function icsYmd(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
+    if (m) return { y: +m[1], m: +m[2], d: +m[3] };
+    var n = new Date();
+    return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() };
+  }
+  function icsAddDays(a, n) {
+    var t = new Date(Date.UTC(a.y, a.m - 1, a.d) + n * 86400000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+  function icsDow(a) { return new Date(Date.UTC(a.y, a.m - 1, a.d)).getUTCDay(); }
+  function icsDateStr(a) { return a.y + p2(a.m) + p2(a.d); }
+  function icsEnd(a, tm) {
+    var mins = tm.h * 60 + tm.m + 30;
+    var add = Math.floor(mins / 1440), rem = mins % 1440;
+    return icsDateStr(icsAddDays(a, add)) + 'T' + p2(Math.floor(rem / 60)) + p2(rem % 60) + '00';
+  }
+  function icsTimeStr(v) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(v || ''));
+    var h = m ? +m[1] : 9, mi = m ? +m[2] : 0;
+    h = Math.min(23, Math.max(0, h)); mi = Math.min(59, Math.max(0, mi));
+    return { h: h, m: mi, s: p2(h) + p2(mi) + '00' };
+  }
+  function icsChip(a) {
+    return p2(a.m) + '/' + p2(a.d) + '(' + ICS_WD[LANG === 'en' ? 'en' : 'ko'][icsDow(a)] + ')';
+  }
+  function icsEsc(v) {
+    return String(v == null ? '' : v)
+      .replace(/\\/g, '\\\\')
+      .replace(/\r\n|\r|\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+  /* RFC 5545 3.1 — 75옥텟 줄바꿈, 이어지는 줄은 공백 하나로 시작(멀티바이트 문자를 쪼개지 않는다) */
+  function icsOctal(ch) {
+    try { return new TextEncoder().encode(ch).length; } catch (e) { return 1; }
+  }
+  function icsFold(line) {
+    var lines = [], cur = '', n = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i), w = icsOctal(ch);
+      if (n + w > 75) { lines.push(cur); cur = ' '; n = 1; }
+      cur += ch; n += w;
+    }
+    lines.push(cur);
+    return lines.join('\r\n');
+  }
+  function icsDefaultDate() {
+    var n = new Date();
+    var a = { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() };
+    return icsAddDays(a, (1 - icsDow(a) + 7) % 7);
+  }
+
+  function icsEvents() {
+    var deck = deckInfo();
+    var cad = ICS_CAD[$('icsCad') ? $('icsCad').value : 'w1'] || ICS_CAD.w1;
+    var count = num($('icsCount') ? $('icsCount').value : 8, 8);
+    count = Math.min(52, Math.max(1, count || 1));
+    var tm = icsTimeStr($('icsTime') ? $('icsTime').value : '09:00');
+    var cur = icsYmd($('icsDate') ? $('icsDate').value : '');
+    var dates = [];
+    for (var i = 0; i < count; i++) {
+      dates.push(cur);
+      cur = icsAddDays(cur, cad.gaps[i % cad.gaps.length]);
+    }
+    return { dates: dates, tm: tm, count: count, deck: deck };
+  }
+
+  function icsText(ev) {
+    var d = ev.deck, alarm = $('icsAlarm') ? $('icsAlarm').value : '2';
+    var name = d.name || d.title || 'insta-carousel';
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    var L = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//changgi//insta-carousel-skill//' + (LANG === 'en' ? 'EN' : 'KO'),
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + icsEsc(icT('calName', { name: name })),
+      'X-WR-CALDESC:' + icsEsc(icT('calDesc', { name: name, c: d.n, n: ev.count })),
+      'X-WR-TIMEZONE:Asia/Seoul',
+      'BEGIN:VTIMEZONE',
+      'TZID:Asia/Seoul',
+      'X-LIC-LOCATION:Asia/Seoul',
+      'BEGIN:STANDARD',
+      'DTSTART:19700101T000000',
+      'TZOFFSETFROM:+0900',
+      'TZOFFSETTO:+0900',
+      'TZNAME:KST',
+      'END:STANDARD',
+      'END:VTIMEZONE'
+    ];
+    var points = d.mids.map(function (s) {
+      return titleLines(s.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+    }).filter(Boolean).slice(0, 3).join(' / ');
+    ev.dates.forEach(function (a, i) {
+      var no = i < 20 ? ICS_CIRC.charAt(i) : String(i + 1);
+      var desc = [
+        icT('episode', { i: i + 1, n: ev.count, c: d.n }),
+        d.hook ? icT('cover', { t: d.hook }) : '',
+        points ? icT('points', { t: points }) : '',
+        d.credit ? icT('src', { t: d.credit }) : '',
+        icT('prep')
+      ].filter(Boolean).join('\n');
+      L.push('BEGIN:VEVENT');
+      L.push('UID:insta-carousel-' + state.key + '-' + icsDateStr(a) + '-' + (i + 1) + '@changgi.github.io');
+      L.push('DTSTAMP:' + stamp);
+      L.push('DTSTART;TZID=Asia/Seoul:' + icsDateStr(a) + 'T' + ev.tm.s);
+      L.push('DTEND;TZID=Asia/Seoul:' + icsEnd(a, ev.tm));
+      L.push('SUMMARY:' + icsEsc(icT('ev', { no: no, name: name })));
+      L.push('DESCRIPTION:' + icsEsc(desc));
+      L.push('CATEGORIES:' + icsEsc(LANG === 'en' ? 'Card news' : '카드뉴스'));
+      L.push('STATUS:CONFIRMED');
+      L.push('TRANSP:TRANSPARENT');
+      if (alarm === '2' || alarm === '1') {
+        L.push('BEGIN:VALARM');
+        L.push('ACTION:DISPLAY');
+        L.push('DESCRIPTION:' + icsEsc(icT('alPub', { no: no })));
+        L.push('TRIGGER:-PT30M');
+        L.push('END:VALARM');
+      }
+      if (alarm === '2') {
+        L.push('BEGIN:VALARM');
+        L.push('ACTION:DISPLAY');
+        L.push('DESCRIPTION:' + icsEsc(icT('alRev', { no: no })));
+        L.push('TRIGGER:-P1D');
+        L.push('END:VALARM');
+      }
+      L.push('END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(icsFold).join('\r\n') + '\r\n';
+  }
+
+  function renderIcs() {
+    var pre = $('icsOut');
+    if (!pre) return;
+    var ev = icsEvents();
+    var text = icsText(ev);
+    pre.textContent = text;
+    var alarm = $('icsAlarm') ? $('icsAlarm').value : '2';
+    var alarms = alarm === '2' ? 2 : alarm === '1' ? 1 : 0;
+    var bytes = 0;
+    try { bytes = new TextEncoder().encode(text).length; } catch (e) { bytes = text.length; }
+    setStat('icsStat', t('icsStat', { n: ev.count, a: alarms, bytes: (bytes / 1024).toFixed(1) + 'KB' }));
+    var meta = $('icsMeta');
+    if (meta) meta.textContent = t('icsMeta', { n: ev.count });
+    var dates = $('icsDates');
+    if (dates) {
+      var chips = ev.dates.slice(0, 4).map(function (a) { return '<span class="chip">' + icsChip(a) + '</span>'; });
+      if (ev.dates.length > 4) chips.push('<span class="more">+' + (ev.dates.length - 4) + '</span>');
+      dates.innerHTML = chips.join('');
+    }
+    var hint = $('icsHint');
+    if (hint) hint.textContent = icT('hint');
+  }
+
+  function icsDownload() {
+    var ev = icsEvents();
+    var text = icsText(ev);
+    var name = (LANG === 'en' ? 'carousel_schedule_' : '카드뉴스_발행일정_') +
+      state.key + '_' + today().replace(/-/g, '') + '.ics';
+    download(name, text, 'text/calendar;charset=utf-8');
+    say(t('toastDownload', { name: name }));
+  }
+
+  Array.prototype.forEach.call(['icsDate', 'icsTime', 'icsCad', 'icsCount', 'icsAlarm'], function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', renderIcs);
+    el.addEventListener('change', renderIcs);
+  });
+  if ($('icsDl')) $('icsDl').addEventListener('click', icsDownload);
+  if ($('icsCopy')) $('icsCopy').addEventListener('click', function () {
+    copyText($('icsOut') ? $('icsOut').textContent : '');
+  });
+
+  /* 첫 시작일이 비어 있으면 다음 월요일로 채운다 */
+  if ($('icsDate') && !$('icsDate').value) {
+    var dflt = icsDefaultDate();
+    $('icsDate').value = dflt.y + '-' + p2(dflt.m) + '-' + p2(dflt.d);
+  }
 
   applyI18n();
   applyTheme('archive');
