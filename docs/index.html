@@ -388,6 +388,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
 .xp-btns button:disabled{opacity:.45;cursor:not-allowed}
 .xp-btns button.csv{background:rgba(95,208,127,.1);border-color:rgba(95,208,127,.5);color:#a8e8bd}
 .xp-btns button.csv:hover{background:rgba(95,208,127,.18);border-color:var(--green);color:#d6ffe3}
+@media(max-width:560px){.xp-btns button#xpCsv{flex:1 1 100%}}
 .xp-prog{display:flex;align-items:center;gap:10px;margin-top:13px}
 .xp-bar{flex:1;height:6px;background:#08090d;border:1px solid var(--line2);overflow:hidden;min-width:40px}
 .xp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--crimson));transition:width .18s}
@@ -866,7 +867,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:12.5px}
             <button type="button" id="xpZip" class="primary" data-i18n="xpZip">ZIP 한 번에 받기</button>
             <button type="button" id="xpCur" data-i18n="xpCur">현재 카드 PNG</button>
             <button type="button" id="xpAll" data-i18n="xpAll">개별 PNG 모두</button>
-            <button type="button" id="xpCsv" class="csv" data-i18n="xpCsv">📥 전체 슬라이드 문구·캡션 CSV</button>
+            <button type="button" id="xpCsv" class="csv" data-i18n="xpCsv">📥 전체 슬라이드 문구·캡션 CSV (UTF-8 BOM)</button>
           </div>
           <div class="xp-prog"><div class="xp-bar"><i id="xpBar"></i></div><span class="xp-stat" id="xpStat">대기</span></div>
           <div class="xp-log" id="xpLog"></div>
@@ -2875,7 +2876,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       themeSub: '팔레트를 바꾸면 이 페이지의 모든 슬라이드·PNG·WCAG 명도 대비 진단이 즉시 따라갑니다.',
       themeAria: '브랜드 컬러·톤 프리셋',
       toastTheme: '테마 적용 — {name} · 전체 슬라이드 팔레트 전환',
-      xpCsv: '📥 전체 슬라이드 문구·캡션 CSV',
+      xpCsv: '📥 전체 슬라이드 문구·캡션 CSV (UTF-8 BOM)',
       xpCsvNote: '📥 <b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.',
       toastCsv: 'CSV 내려받기 — {name} · {n}행',
       xpCsvDone: '문구·캡션 CSV 저장 완료 — {name} · {n}행',
@@ -2964,7 +2965,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       themeSub: 'Switch the palette and every slide, PNG and the WCAG contrast audit follow instantly.',
       themeAria: 'Brand colour and tone presets',
       toastTheme: 'Theme applied — {name} · every slide re-paletted',
-      xpCsv: '📥 Slide copy & caption CSV',
+      xpCsv: '📥 Slide copy & caption CSV (UTF-8 BOM)',
       xpCsvNote: '📥 The <b>CSV</b> lists <b>card no. · layout · title · body · credit</b> plus the post caption line, hashtags and the full caption, built in this browser as <b>UTF-8 with BOM</b> (opens in Excel without broken Hangul) — nothing uploaded.',
       toastCsv: 'CSV downloaded — {name} · {n} rows',
       xpCsvDone: 'Copy & caption CSV saved — {name} · {n} rows',
