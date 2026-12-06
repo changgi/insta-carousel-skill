@@ -16,7 +16,7 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 | ![cover](docs/showcase_01_cover.png) | ![pano](docs/showcase_02_pano.png) | ![map](docs/showcase_03_map.png) |
 
 ▶ **[웹에서 실제 출력 8장을 넘겨 보기 → changgi.github.io/insta-carousel-skill](https://changgi.github.io/insta-carousel-skill/)**
-슬라이드 넘기기 · **브라우저 내 실시간 빌더(프리셋 7종 · KO/EN)** · **1클릭 브랜드 컬러·톤 프리셋 4종** · **전 슬라이드 1080×1080 PNG/ZIP 내보내기** · **전체 슬라이드 문구·캡션 CSV(UTF-8 BOM)** · **SNS 캡션·해시태그 자동 생성(1클릭 복사)** · **3채널 원고 변환(인스타·링크드인·블로그)** · **발행 일정 `.ics`** · **카드뉴스 제작·게시 기획안 `.doc`** · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
+슬라이드 넘기기 · **실전 예시 프리셋 갤러리(실제 렌더 표지 7종)** · **브라우저 내 실시간 빌더(프리셋 7종 · KO/EN)** · **1클릭 브랜드 컬러·톤 프리셋 4종** · **📦 원클릭 풀패키지 `.zip`(PNG + 기획안 `.doc` + 캡션·3채널 + 발행 `.ics` + README)** · **전 슬라이드 1080×1080 PNG/ZIP 내보내기** · **실시간 자가진단 배지(대비·여백·글자수)** · **전체 슬라이드 문구·캡션 CSV(UTF-8 BOM)** · **SNS 캡션·해시태그 자동 생성(1클릭 복사)** · **3채널 원고 변환(인스타·링크드인·블로그)** · **발행 일정 `.ics`** · **카드뉴스 제작·게시 기획안 `.doc`** · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
 
 ## 특징
 
@@ -34,7 +34,11 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 - **JSON 스펙 빌더** (`scripts/build_carousel.py`) — HTML을 손으로 쓰지 않고
   `carousel.json` 하나로 8장을 조립. 렌더 전 `--check`가 장수·필수 필드·텍스트 예산·
   출처 누락을 잡아냅니다 (`schema/carousel.schema.json`)
-- **브라우저 내 실시간 빌더** (페이지 02번 섹션) — 프로젝트 프리셋 **7종**을 불러와
+- **🖼️ 실전 예시 프리셋 갤러리** (페이지 02번 섹션) — 실제 프로젝트 **7종 49장**의 표지를
+  1080×1080 PNG로 렌더해 그대로 줄여 겁니다. 카드마다 세트 이름·한줄 훅·장수·아키타입 수가
+  보이고, **「이 예시로 시작 →」**을 누르면 그 세트가 빌더에 올라오면서 해당 섹션으로 이동합니다.
+  표지·해시태그·출처까지 실제 프리셋 값을 쓰므로 빈 템플릿에서 시작하지 않아도 됩니다
+- **브라우저 내 실시간 빌더** (페이지 03번 섹션) — 프로젝트 프리셋 **7종**을 불러와
   아키타입·제목·리드·강조 수치를 고치면 1080×1080 프리뷰가 즉시 바뀌고, 리드 140자
   예산을 바로 경고합니다. 완성된 `carousel.json` · `caption.txt` · `sources.txt`를
   복사·다운로드하면 그대로 `build_carousel.py`에 넣을 수 있습니다(외부 CDN 0)
@@ -85,6 +89,14 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
   ④ 안전여백(하단 150px·좌우 60px·브랜드 겹침)을 실시간 계산해 통과/주의/위험 배지로
   보여 줍니다. 카드별 칩으로 덱 전체를 한눈에 훑고, '안전영역 겹쳐 보기'로 150px 경계를
   카드 위에 직접 확인합니다
+- **⚡ 실시간 자가진단 배지** — 카드 아래 한 줄에 **대비(AA/AAA)·여백(침범 px)·글자수(밀도 %·자)·
+  제목 줄수·출처 표기** 5개 배지가 붙고, 지금 고치는 글자를 칠 때마다 다시 잽니다.
+  **5/5 통과** 점수도 함께 보여서, 내보내기 전에 무엇이 걸리는지 한눈에 확인합니다
+- **📦 원클릭 풀패키지 `.zip`** — 「풀패키지 .zip」 버튼 하나로 발행 준비를 끝냅니다:
+  `png/`(1080×1080 전 장) · `plan/`(**A4 기획안 `.doc`**) · `copy/`(caption · sources · CSV ·
+  **인스타·링크드인·스레드·블로그 4벌**) · `schedule/`(**발행 `.ics`**) · `carousel.json` ·
+  **`README.txt`**(구성·올리는 순서·자동 검수 요약·재렌더 명령). 폴더로 나뉘어 압축 없이 저장되고,
+  기획안·원고·일정은 빌더의 진단·캡션 엔진과 **같은 값**을 써서 서로 어긋나지 않습니다
 - **규격 검증기** (`scripts/verify_output.py`) — 1080×1080 픽셀·장수·빈 카드·중복 카드·
   캡션/출처 동반 여부를 한 번에 확인
 - **후킹형 캡션 가이드** (`references/copywriting.md`) — 한 줄 한 호흡 리듬, 훅 공식 4종, 표준 출처 표기
@@ -142,13 +154,17 @@ python scripts/verify_output.py out/png --expect 8
 실제 8장 예시는 [`examples/sample_carousel.json`](examples/sample_carousel.json)에 있습니다.
 샘플의 렌더 결과(PNG 8장)는 [`docs/preview/`](docs/preview/)에 커밋되어 있습니다.
 
-## 브라우저에서 PNG·ZIP으로 바로 내보내기
+## 브라우저에서 풀패키지로 바로 내보내기
 
-[스킬 페이지](https://changgi.github.io/insta-carousel-skill/) 02번 섹션의 빌더에서
-프리셋을 골라 문구를 고친 뒤 **전 슬라이드 1080×1080 PNG · ZIP** 버튼을 누릅니다.
+[스킬 페이지](https://changgi.github.io/insta-carousel-skill/) 03번 섹션의 빌더에서
+프리셋을 골라 문구를 고친 뒤 **📦 풀패키지 .zip** 버튼을 누릅니다.
 
-- **ZIP 한 번에 받기** — `insta-carousel_01_cover.png` … `insta-carousel_08_cta.png` +
-  `carousel.json` · `caption.txt` · `sources.txt`를 한 폴더로 묶어 받습니다
+- **📦 풀패키지 .zip** — `png/`(1080×1080 전 장) · `plan/카드뉴스_기획안_….doc` ·
+  `copy/`(caption.txt · sources.txt · copy.csv · instagram.txt · linkedin.txt · threads.txt ·
+  blog.txt) · `schedule/카드뉴스_발행일정_….ics` · `carousel.json` · `README.txt`를
+  한 번에 받습니다. README에는 구성·올리는 순서·이 세트의 자동 검수 요약이 들어 있습니다
+- **ZIP 한 번에 받기** — PNG와 `carousel.json` · `caption.txt` · `sources.txt` · `copy.csv`만
+  간단히 묶습니다
 - **현재 카드 PNG / 개별 PNG 모두** — 한 장만, 또는 파일을 하나씩 따로 내려받습니다
 - 파일명 접두어는 입력칸에서 바꿀 수 있습니다(`my-deck_03_list.png`처럼 저장)
 - 내보낸 카드는 패널 썸네일로 바로 확인하고, 각 썸네일의 **저장**으로 개별 보관할 수 있습니다

@@ -223,6 +223,35 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold-soft);background:rg
 @media(max-width:1000px){.lays{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.lays{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ── 실전 예시 프리셋 갤러리 ── */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gcard{border:1px solid var(--line2);background:var(--line2);display:flex;flex-direction:column;min-width:0;
+  transition:border-color .2s,transform .2s}
+.gcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.gthumb{display:block;position:relative;aspect-ratio:1/1;overflow:hidden;background:#000;border-bottom:1px solid var(--line2)}
+.gthumb img{width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.gcard:hover .gthumb img{transform:scale(1.03)}
+.gthumb .gidx{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  font-weight:800;color:#12141a;background:var(--gold);padding:4px 8px}
+.gbody{display:flex;flex-direction:column;gap:5px;padding:14px 15px 15px;flex:1;background:var(--panel)}
+.gbody h3{font-size:16px;font-weight:900;letter-spacing:-.02em;word-break:keep-all}
+.gbody .gsub{font-size:13px;color:var(--crimson-tx);font-family:var(--mono);letter-spacing:.02em;word-break:keep-all}
+.gbody .ghook{font-size:15px;color:var(--sub);line-height:1.6;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.gmeta span{font-size:11.5px;color:var(--sub2);border:1px solid var(--line2);padding:2px 7px;white-space:nowrap}
+.gload{margin-top:auto;width:100%;background:transparent;border:1px solid var(--line);color:var(--gold);
+  font-family:inherit;font-size:12.5px;font-weight:900;padding:10px 12px;cursor:pointer;text-align:center;
+  transition:background .15s,border-color .15s,color .15s}
+.gload:hover{background:rgba(232,180,90,.12);border-color:var(--gold)}
+.gload[aria-pressed=true]{background:rgba(232,180,90,.16);border-color:var(--gold);color:var(--cream)}
+.gal-note{margin-top:16px;font-size:13px;color:var(--sub2);line-height:1.7;word-break:keep-all}
+.gal-note b{color:var(--gold-soft);font-weight:800}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gbody{padding:11px 12px 12px}.gbody h3{font-size:14.5px}.gbody .gsub{font-size:11.5px}
+  .gbody .ghook{font-size:14px}.gload{font-size:11.5px;padding:10px 8px}}
+
 /* ── spec / diagram ── */
 .spec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,52px);
   align-items:start}
@@ -376,6 +405,26 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 .diag-foot .dw{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--sub2);letter-spacing:.03em}
 @media(max-width:420px){.diag-deck .dc{font-size:9px}.diag-foot .dw{display:none}}
 
+/* ── 실시간 자가진단 배지 ── */
+.liveb{margin-top:10px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(232,180,90,.06),transparent 80%);
+  padding:9px 10px 10px}
+.liveb-head{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.1em;color:var(--sub2);font-weight:800}
+.liveb-head .lbdot{width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(95,208,127,.16)}
+.liveb-head .lbscore{margin-left:auto;font-family:var(--mono);letter-spacing:.04em;color:var(--gold);font-size:10.5px;white-space:nowrap}
+.lbrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#08090d;
+  padding:5px 9px;min-width:0;max-width:100%}
+.lb .lk{font-size:10px;letter-spacing:.06em;color:var(--sub2);white-space:nowrap}
+.lb .lvv{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--cream);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:132px}
+.lb .lbst{width:7px;height:7px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.lb.warn{border-color:rgba(232,180,90,.45)} .lb.warn .lbst{background:var(--gold)}
+.lb.warn .lvv{color:var(--gold-soft)}
+.lb.bad{border-color:rgba(224,53,64,.5)} .lb.bad .lbst{background:#ff6a63}
+.lb.bad .lvv{color:#ff8f7a}
+@media(max-width:420px){.lb .lvv{max-width:96px}}
+
 /* ── 전 슬라이드 1080×1080 PNG · ZIP 내보내기 ── */
 .xp{margin-top:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel))}
 .xp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line2)}
@@ -396,6 +445,12 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 .xp-btns button:disabled{opacity:.45;cursor:not-allowed}
 .xp-btns button.csv{background:rgba(95,208,127,.1);border-color:rgba(95,208,127,.5);color:#a8e8bd}
 .xp-btns button.csv:hover{background:rgba(95,208,127,.18);border-color:var(--green);color:#d6ffe3}
+.xp-btns button.full{background:var(--crimson);border-color:var(--crimson);color:#fff;flex:1 1 100%;font-size:13px;padding:12px 14px}
+.xp-btns button.full:hover{background:#c22630;color:#fff;border-color:#c22630}
+.xp-manifest{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px}
+.xp-manifest span{font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:#a8e8bd;
+  border:1px solid rgba(95,208,127,.35);background:rgba(95,208,127,.07);padding:3px 7px;white-space:nowrap}
+.xp-manifest span.doc{color:var(--gold-soft);border-color:rgba(232,180,90,.35);background:rgba(232,180,90,.07)}
 @media(max-width:560px){.xp-btns button#xpCsv{flex:1 1 100%}}
 .xp-prog{display:flex;align-items:center;gap:10px;margin-top:13px}
 .xp-bar{flex:1;height:6px;background:#08090d;border:1px solid var(--line2);overflow:hidden;min-width:40px}
@@ -745,6 +800,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
     <a class="logo" href="#top"><span class="logo-mark"></span>insta-carousel</a>
     <div class="nav-links">
       <a href="#preview">프리뷰</a>
+      <a href="#gallery">예시</a>
       <a href="#builder">빌더</a>
       <a href="#start">시작하기</a>
       <a href="#layouts">레이아웃</a>
@@ -830,11 +886,24 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
   </div>
 </section>
 
-<!-- ═══ 02 BUILDER ═══ -->
-<section id="builder" lang="ko">
+<!-- ═══ 02 GALLERY ═══ -->
+<section id="gallery">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="sec-no">02</span>
+      <h2>실전 예시 <span class="g">프리셋 갤러리</span></h2>
+      <p class="sec-sub">실제 프로젝트 7종의 표지입니다 — 모두 이 페이지의 빌더가 <b>1080×1080으로 그린 결과</b>를 그대로 줄였습니다. 한 세트를 고르면 카드 전체가 빌더에 올라옵니다.</p>
+    </div>
+    <div class="gal rv" id="galleryRow" role="list" aria-label="실전 예시 프리셋 갤러리"></div>
+    <p class="gal-note" id="galNote">—</p>
+  </div>
+</section>
+
+<!-- ═══ 03 BUILDER ═══ -->
+<section id="builder" lang="ko">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-no">03</span>
       <h2 id="bldH2">브라우저에서 <span class="g">직접 만들어 보세요</span></h2>
       <p class="sec-sub" id="bldSub">창기님 실제 프로젝트 7종 프리셋을 불러와 카드의 아키타입·제목·리드·수치를 고치면, 1080×1080 프리뷰가 곧바로 따라옵니다. 결과 JSON·캡션·출처와 전 슬라이드 PNG까지 한 번에 내려받으세요.</p>
       <div class="langtog" id="langTog" role="group" aria-label="카드 문구 언어 · card copy language">
@@ -873,6 +942,14 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
           <span class="pn" id="bpn" aria-live="polite">1 / 8</span>
           <button class="ar" id="bnext" aria-label="다음 카드">→</button>
           <span class="lay" id="blay">cover</span>
+        </div>
+        <div class="liveb" id="liveb">
+          <div class="liveb-head">
+            <span class="lbdot" aria-hidden="true"></span>
+            <span data-i18n="lbTitle">실시간 자가진단</span>
+            <span class="lbscore" id="lbScore" aria-live="polite">—</span>
+          </div>
+          <div class="lbrow" id="lbRow" aria-live="polite"></div>
         </div>
         <div class="budget">
           <div class="bg-stats" id="bgStats"></div>
@@ -1079,7 +1156,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 
     <div class="xp rv" id="xp">
       <div class="xp-head">
-        <span class="xt" data-i18n="xpTitle">🖼️ 전 슬라이드 1080×1080 PNG · ZIP 내보내기</span>
+        <span class="xt" data-i18n="xpTitle">📦 풀패키지 내보내기 — PNG + 캡션 + 기획안 + 일정</span>
         <span class="xb" data-i18n="xpBadge">LOCAL · 외부 전송 0</span>
         <span class="xn" id="xpCount">8장 · 1080×1080</span>
       </div>
@@ -1090,8 +1167,10 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
             <input id="xpName" type="text" value="insta-carousel" autocomplete="off" spellcheck="false">
             <div class="hint" id="xpNameHint">insta-carousel_01_cover.png</div>
           </div>
-          <label class="xp-chk"><input type="checkbox" id="xpIncTxt" checked><span data-i18n="xpInc">carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기</span></label>
+          <div class="xp-manifest" id="xpManifest"></div>
+          <label class="xp-chk"><input type="checkbox" id="xpIncTxt" checked><span data-i18n="xpInc">carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기 (간단 ZIP)</span></label>
           <div class="xp-btns">
+            <button type="button" id="xpFull" class="full" data-i18n="xpFull">📦 풀패키지 .zip — PNG·기획안·캡션·3채널·일정 전부</button>
             <button type="button" id="xpZip" class="primary" data-i18n="xpZip">ZIP 한 번에 받기</button>
             <button type="button" id="xpCur" data-i18n="xpCur">현재 카드 PNG</button>
             <button type="button" id="xpAll" data-i18n="xpAll">개별 PNG 모두</button>
@@ -1104,17 +1183,17 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
           <div class="xp-grid" id="xpGrid"><div class="xp-empty" id="xpEmpty" style="grid-column:1/-1" data-i18n="xpEmpty">버튼을 누르면 표지부터 마무리 카드까지 1080×1080 PNG로 다시 그려 여기에 썸네일을 보여 줍니다. 이미지·폰트·문구는 이 브라우저 안에서만 처리되고 어디에도 전송되지 않습니다.</div></div>
         </div>
       </div>
-      <p class="xp-note" data-i18n="xpNote">캔버스에 다시 그린 PNG는 미리보기와 같은 좌표·여백·글자 크기를 씁니다(1080×1080 정확). ZIP은 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.</p>
+      <p class="xp-note" data-i18n="xpNote">📦 <b>풀패키지</b>는 한 번의 클릭으로 ① 1080×1080 PNG 전부 ② A4 기획안 <b>.doc</b> ③ 인스타·링크드인·스레드·블로그 원고 ④ 게시 캡션·출처·CSV ⑤ 발행 일정 <b>.ics</b> ⑥ 원본 <b>carousel.json</b> ⑦ README를 폴더로 나눠 담습니다. 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.</p>
       <p class="xp-note xp-csvnote" data-i18n="xpCsvNote">📥 <b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.</p>
     </div>
   </div>
 </section>
 
-<!-- ═══ 03 START ═══ -->
+<!-- ═══ 04 START ═══ -->
 <section id="start">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">03</span>
+      <span class="sec-no">04</span>
       <h2>JSON 한 파일이면 <span class="g">끝</span></h2>
       <p class="sec-sub">카드 HTML을 손으로 쓰지 않아도 됩니다. 스펙을 채우고, 검사하고, 렌더하고, 검증합니다.</p>
     </div>
@@ -1139,11 +1218,11 @@ python scripts/verify_output.py out/png <span class="c-k">--expect</span> 8</pre
   </div>
 </section>
 
-<!-- ═══ 04 INSTALL ═══ -->
+<!-- ═══ 05 INSTALL ═══ -->
 <section id="install">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">04</span>
+      <span class="sec-no">05</span>
       <h2>설치 <span class="g">3가지 방법</span></h2>
       <p class="sec-sub">의존성은 Python 3 + Pillow, 그리고 Chrome 또는 Edge. 그게 전부입니다.</p>
     </div>
@@ -1173,11 +1252,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   </div>
 </section>
 
-<!-- ═══ 05 LAYOUTS ═══ -->
+<!-- ═══ 06 LAYOUTS ═══ -->
 <section id="layouts">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">05</span>
+      <span class="sec-no">06</span>
       <h2>레이아웃 <span class="g">레퍼토리</span></h2>
       <p class="sec-sub">한 캐러셀에 서로 다른 아키타입을 3종 이상 섞으세요. 같은 틀 반복은 스와이프를 죽입니다.</p>
     </div>
@@ -1234,11 +1313,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   </div>
 </section>
 
-<!-- ═══ 06 SPEC ═══ -->
+<!-- ═══ 07 SPEC ═══ -->
 <section id="spec">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">06</span>
+      <span class="sec-no">07</span>
       <h2>세로 예산 <span class="g">650px</span>의 법칙</h2>
       <p class="sec-sub">카드가 넘치는 이유는 대부분 하나입니다 — 하단 안전영역을 계산하지 않은 것.</p>
     </div>
@@ -1294,11 +1373,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   </div>
 </section>
 
-<!-- ═══ 07 PROOF ═══ -->
+<!-- ═══ 08 PROOF ═══ -->
 <section id="proof">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="sec-no">07</span>
+      <span class="sec-no">08</span>
       <h2>실전에서 <span class="g">다듬어진</span> 워크플로</h2>
       <p class="sec-sub">반복 결함(하단 겹침·세로 넘침·부정확한 출처)의 해법이 스킬에 규칙으로 박제되어 있습니다.</p>
     </div>
@@ -1330,7 +1409,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     <div>
       <h6>출처 · 라이선스 · 버전</h6>
       <p>코드는 MIT License. 카드에 쓰인 콘텐츠 이미지의 라이선스는 별개이며, 이미지별 출처는 <code>sources.txt</code>에 남깁니다. 국가기록원 서식·표는 공공저작물로 출처를 밝혀 씁니다.</p>
-      <p class="fmeta">문서 버전 v1.1.0 · 최종 갱신 2026-12-06</p>
+      <p class="fmeta">문서 버전 v1.2.0 · 최종 갱신 2026-12-06</p>
     </div>
   </div>
 </footer>
@@ -2919,7 +2998,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   var stage = $('bstage'), cardEl = $('bcard'), presetRow = $('presetRow'),
       slideList = $('slideList'), editBox = $('editBox'), outText = $('outText'),
       outMeta = $('outMeta'), bgStats = $('bgStats'), bgList = $('bgList'),
-      bpn = $('bpn'), blay = $('blay'), toastEl = $('toast'), brandIn = $('brandIn');
+      bpn = $('bpn'), blay = $('blay'), toastEl = $('toast'), brandIn = $('brandIn'),
+      galleryRow = $('galleryRow'), galNote = $('galNote');
   if (!stage || !cardEl) return;
 
   /* ─────────────── 브랜드 컬러·톤 프리셋 4종 ───────────────
@@ -3139,6 +3219,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       diagGuideOn: '안전영역 숨기기', diagGuideOff: '안전영역 겹쳐 보기',
       diagNote: 'WCAG 2.1 AA · 본문 4.5:1 / 대형 3:1',
       dgTitle: '제목', dgDensity: '본문 밀도', dgContrast: '명도 대비', dgSafe: '안전여백',
+      lbTitle: '실시간 자가진단', lbContrast: '대비', lbSafe: '여백', lbDensity: '글자수', lbHead: '제목', lbCredit: '출처',
+      lbScore: '{ok}/{n} 통과',
       lvOk: '통과', lvWarn: '주의', lvBad: '위험',
       deckAria: '{i}번 카드 진단 {lv}', deckTitle: '{i}번 카드 · {lv}',
       safeLb: '하단 안전영역 150px · 페이지 번호 자리',
@@ -3159,12 +3241,17 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       srcCard: '[카드 {i}]', srcCredit: '  표기: ', srcNone: '출처 표기 없음', srcImg: '  이미지: ', srcDetail: '── 원출처 상세 ──',
       metaJson: '{lines}줄 · {chars}자 · schema/carousel.schema.json',
       metaCap: '{lines}줄 · 인스타 본문 + 릴스 + 해시태그', metaSrc: '{lines}줄 · 카드별 표기 + 원출처',
-      xpTitle: '🖼️ 전 슬라이드 1080×1080 PNG · ZIP 내보내기', xpBadge: 'LOCAL · 외부 전송 0',
-      xpCount: '{n}장 · 1080×1080', xpName: '파일명 접두어',
-      xpInc: 'carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기',
+      xpTitle: '📦 풀패키지 내보내기 — PNG + 캡션 + 기획안 + 일정', xpBadge: 'LOCAL · 외부 전송 0',
+      xpCount: '{n}장 · 1080×1080',
+      xpFull: '📦 풀패키지 .zip — PNG·기획안·캡션·3채널·일정 전부',
+      xpFullDone: '풀패키지 저장 완료 — PNG {n}장 · 파일 {files}개',
+      xpFullLog: '풀패키지: png/ {n} · plan/ .doc · copy/ 4 + caption·sources·csv · schedule/ .ics · carousel.json · README.txt',
+      xpmPng: 'PNG {n}장',
+      xpName: '파일명 접두어',
+      xpInc: 'carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기 (간단 ZIP)',
       xpZip: 'ZIP 한 번에 받기', xpCur: '현재 카드 PNG', xpAll: '개별 PNG 모두',
       xpEmpty: '버튼을 누르면 표지부터 마무리 카드까지 1080×1080 PNG로 다시 그려 여기에 썸네일을 보여 줍니다. 이미지·폰트·문구는 이 브라우저 안에서만 처리되고 어디에도 전송되지 않습니다.',
-      xpNote: '캔버스에 다시 그린 PNG는 미리보기와 같은 좌표·여백·글자 크기를 씁니다(1080×1080 정확). ZIP은 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.',
+      xpNote: '📦 <b>풀패키지</b>는 한 번의 클릭으로 ① 1080×1080 PNG 전부 ② A4 기획안 <b>.doc</b> ③ 인스타·링크드인·스레드·블로그 원고 ④ 게시 캡션·출처·CSV ⑤ 발행 일정 <b>.ics</b> ⑥ 원본 <b>carousel.json</b> ⑦ README를 폴더로 나눠 담습니다. 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.',
       xpIdle: '대기', xpRun: '렌더 {i}/{n}…', xpDone: '{n}장 완료 · {size}', xpWhere: '저장 위치: 다운로드 폴더',
       xpSave: '저장', xpSize: '{w}×{h} · {kb}KB', xpFail: '실패',
       xpBusy: '지금 렌더 중입니다 — 끝나면 다시 눌러 주세요',
@@ -3249,6 +3336,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       diagGuideOn: 'Hide safe area', diagGuideOff: 'Show safe area overlay',
       diagNote: 'WCAG 2.1 AA · body 4.5:1 / large 3:1',
       dgTitle: 'Title', dgDensity: 'Text density', dgContrast: 'Contrast', dgSafe: 'Safe margin',
+      lbTitle: 'Live self-check', lbContrast: 'Contrast', lbSafe: 'Margin', lbDensity: 'Text', lbHead: 'Title', lbCredit: 'Credit',
+      lbScore: '{ok}/{n} pass',
       lvOk: 'PASS', lvWarn: 'WATCH', lvBad: 'FAIL',
       deckAria: 'Card {i} audit: {lv}', deckTitle: 'Card {i} · {lv}',
       safeLb: 'Bottom safe area 150px · page number lane',
@@ -3269,12 +3358,17 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       srcCard: '[Card {i}]', srcCredit: '  Credit: ', srcNone: 'no credit line', srcImg: '  Image: ', srcDetail: '── Source detail ──',
       metaJson: '{lines} lines · {chars} chars · schema/carousel.schema.json',
       metaCap: '{lines} lines · main caption + reels + hashtags', metaSrc: '{lines} lines · per-card credits + sources',
-      xpTitle: '🖼️ Export every slide as 1080×1080 PNG · ZIP', xpBadge: 'LOCAL · nothing uploaded',
-      xpCount: '{n} cards · 1080×1080', xpName: 'File name prefix',
-      xpInc: 'Also include carousel.json · caption.txt · sources.txt · copy.csv',
+      xpTitle: '📦 Full package — PNG + captions + plan + schedule', xpBadge: 'LOCAL · nothing uploaded',
+      xpCount: '{n} cards · 1080×1080',
+      xpFull: '📦 Full-package .zip — PNG, plan, caption, 3 channels, schedule',
+      xpFullDone: 'Full package saved — {n} PNGs · {files} files',
+      xpFullLog: 'Full package: png/ {n} · plan/ .doc · copy/ 4 + caption·sources·csv · schedule/ .ics · carousel.json · README.txt',
+      xpmPng: '{n} PNGs',
+      xpName: 'File name prefix',
+      xpInc: 'Also include carousel.json · caption.txt · sources.txt · copy.csv (simple ZIP)',
       xpZip: 'Download all as ZIP', xpCur: 'Current card PNG', xpAll: 'Every PNG separately',
       xpEmpty: 'Press a button to redraw every card — cover to closing — on a 1080×1080 canvas. Thumbnails appear here. Images, fonts and copy stay in this browser; nothing is uploaded.',
-      xpNote: 'Each PNG is drawn on a real 1080×1080 canvas with the same coordinates, margins and type sizes as the preview. The ZIP is stored uncompressed and opens on macOS, Windows and phones.',
+      xpNote: '📦 The <b>full package</b> builds everything in one click: ① every 1080×1080 PNG ② the A4 plan <b>.doc</b> ③ Instagram · LinkedIn · Threads · blog copy ④ caption, credits and CSV ⑤ the publishing <b>.ics</b> ⑥ the source <b>carousel.json</b> ⑦ a README — sorted into folders. Stored uncompressed; opens on macOS, Windows and phones.',
       xpIdle: 'idle', xpRun: 'rendering {i}/{n}…', xpDone: '{n} slides · {size}', xpWhere: 'Saved to your Downloads folder',
       xpSave: 'Save', xpSize: '{w}×{h} · {kb}KB', xpFail: 'failed',
       xpBusy: 'Already rendering — try again when it finishes',
@@ -3462,8 +3556,10 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     });
     applyI18n();
     renderPresets();
+    renderGallery();
     renderThemes();
     loadPreset(state.key, true);
+    renderManifest();
     if (!quiet) say(t('toastLang', { lang: langName() }));
   }
 
@@ -4193,6 +4289,35 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 
   function lvName(lv) { return t(lv === 'ok' ? 'lvOk' : lv === 'warn' ? 'lvWarn' : 'lvBad'); }
 
+  /* ── 실시간 자가진단 배지 — 지금 편집 중인 카드와 출처 표기를 한눈에 ── */
+  function creditMissing() {
+    return state.slides.filter(function (s) {
+      var hasImg = !!(s.image || (s.images && s.images.length));
+      return hasImg && s.layout !== 'cta' && !stripBold(s.credit || '').trim();
+    }).length;
+  }
+
+  function renderLiveBadges(st) {
+    var row = $('lbRow');
+    if (!row) return;
+    var miss = creditMissing(), ko = LANG !== 'en';
+    var items = [
+      [t('lbContrast'), st.contrast.text + (st.contrast.grade && st.contrast.grade !== '—' ? ' ' + st.contrast.grade : ''), st.contrast.level],
+      [t('lbSafe'), st.safe.v, st.safe.level],
+      [t('lbDensity'), st.density.v, st.density.level],
+      [t('lbHead'), st.title.v, st.title.level],
+      [t('lbCredit'), miss ? (ko ? '빠짐 ' + miss + '장' : miss + ' missing') : (ko ? '전 카드 표기' : 'all set'), miss ? 'warn' : 'ok']
+    ];
+    var ok = 0;
+    row.innerHTML = items.map(function (it) {
+      if (it[2] === 'ok') ok++;
+      return '<span class="lb ' + it[2] + '" title="' + esc(it[0] + ' · ' + lvName(it[2])) + '">' +
+        '<i class="lbst" aria-hidden="true"></i><span class="lk">' + esc(it[0]) + '</span><span class="lvv">' + esc(it[1]) + '</span></span>';
+    }).join('');
+    var sc = $('lbScore');
+    if (sc) sc.textContent = t('lbScore', { ok: ok, n: items.length });
+  }
+
   var diagTimer = null, deckTimer = null, guideOn = false;
 
   function scheduleDiag() {
@@ -4221,6 +4346,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       dgCell(t('dgDensity'), st.density.v, st.density.s, st.density.level) +
       dgCell(t('dgContrast'), st.contrast.text, st.contrast.grade + (st.contrast.label ? ' · ' + st.contrast.label : ''), st.contrast.level) +
       dgCell(t('dgSafe'), st.safe.v, st.safe.s, st.safe.level);
+    renderLiveBadges(st);
     diagOv.className = 'ov ' + m.level;
     diagOv.textContent = m.level === 'ok' ? t('lvOk') : lvName(m.level) + ' ' + m.issues.length;
     diagListEl.innerHTML = m.issues.length
@@ -4470,6 +4596,56 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     }).join('');
   }
 
+  /* ─────────────── 실전 예시 프리셋 갤러리 ─────────────── */
+  function galHook(p) {
+    var s = (p.slides || [])[0] || {};
+    var lead = stripBold(s.lead || '').replace(/\s+/g, ' ').trim();
+    var ttl = titleLines(s.title).map(stripBold).join(' ').replace(/\s+/g, ' ').trim();
+    return lead || ttl;
+  }
+
+  function renderGallery() {
+    if (!galleryRow) return;
+    var total = 0, kindSet = {};
+    galleryRow.innerHTML = ORDER.map(function (k, i) {
+      var p = presetCopy(k), sl = p.slides || [], kinds = {};
+      sl.forEach(function (s) { kinds[s.layout] = 1; kindSet[s.layout] = 1; });
+      total += sl.length;
+      var kn = Object.keys(kinds).length;
+      return '<article class="gcard" role="listitem">' +
+        '<a class="gthumb" href="gallery/preset_' + k + '.webp" target="_blank" rel="noopener" aria-label="' +
+          esc(p.name) + ' 표지 크게 보기"><img src="gallery/preset_' + k + '.webp" alt="' +
+          esc(p.name) + ' 프리셋 표지 — 빌더가 그린 1080×1080 카드" width="760" height="760" loading="lazy" decoding="async">' +
+          '<span class="gidx">' + esc(p.no || ('PRESET 0' + (i + 1))) + '</span></a>' +
+        '<div class="gbody"><h3>' + esc(p.name) + '</h3>' +
+          '<p class="gsub">' + esc(p.sub) + '</p>' +
+          '<p class="ghook">' + esc(galHook(p)) + '</p>' +
+          '<div class="gmeta"><span>' + sl.length + (LANG === 'en' ? ' cards' : '장') + '</span>' +
+            '<span>' + (LANG === 'en' ? 'archetypes ' : '아키타입 ') + kn + (LANG === 'en' ? '' : '종') + '</span>' +
+            '<span>1080×1080</span></div>' +
+          '<button type="button" class="gload" data-p="' + k + '" aria-pressed="' + (k === state.key) + '">' +
+            (LANG === 'en' ? 'Use this set →' : '이 예시로 시작 →') + '</button>' +
+        '</div></article>';
+    }).join('');
+    if (galNote) {
+      galNote.innerHTML = LANG === 'en'
+        ? '<b>7 sets · ' + total + ' cards · ' + Object.keys(kindSet).length + ' archetypes</b> — every cover is a 1080×1080 render from this builder, scaled down. Load one, check the copy and credits, then make it yours.'
+        : '<b>7세트 · ' + total + '장 · 아키타입 ' + Object.keys(kindSet).length + '종</b> — 표지는 모두 이 페이지의 빌더가 그린 1080×1080 카드를 그대로 줄인 것입니다. 불러온 뒤 문구·수치·출처를 확인하고 고쳐 쓰세요.';
+    }
+  }
+
+  if (galleryRow) galleryRow.addEventListener('click', function (e) {
+    var b = e.target.closest('.gload');
+    if (!b) return;
+    var k = b.getAttribute('data-p');
+    if (k === state.key) { document.getElementById('builder').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (state.dirty && !window.confirm(t('confirmSwitch'))) return;
+    loadPreset(k, true);
+    say(t('toastPreset', { name: presetCopy(k).name }));
+    var target = document.getElementById('builder');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   function loadPreset(key, quiet) {
     var src = PRESETS[key];
     if (!src) return;
@@ -4490,6 +4666,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (galleryRow) Array.prototype.forEach.call(galleryRow.querySelectorAll('.gload'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-p') === key ? 'true' : 'false');
+    });
     renderList();
     renderEditor();
     renderCard();
@@ -4508,6 +4687,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     if (xc) xc.textContent = t('xpCount', { n: state.slides.length });
     var hint = $('xpNameHint');
     if (hint) hint.textContent = xpBase() + '_' + pad(state.sel + 1) + '_' + (state.slides[state.sel] ? state.slides[state.sel].layout : 'cover') + '.png';
+    renderManifest();
   }
 
   function goto(n) {
@@ -5862,7 +6042,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 
   function xpBusy(on) {
     XP.busy = on;
-    ['xpZip', 'xpCur', 'xpAll'].forEach(function (id) {
+    ['xpZip', 'xpFull', 'xpCur', 'xpAll'].forEach(function (id) {
       var b = $(id);
       if (b) b.disabled = on;
     });
@@ -5930,7 +6110,128 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     }).then(function () { xpBusy(false); });
   }
 
+  /* ─────────────── 풀패키지 — PNG + 기획안 + 캡션 + 3채널 + 일정 + JSON ─────────────── */
+  function pkgReadme(info) {
+    var ko = LANG !== 'en', L = [];
+    var name = presetCopy(state.key).name || state.title || 'insta-carousel';
+    L.push('insta-carousel ' + (ko ? '풀패키지' : 'full package') + ' — ' + name);
+    L.push((ko ? '만든 날 ' : 'Built ') + today() + ' · ' + xpBase() + ' · ' + info.n +
+      (ko ? '장 · 1080×1080 · 외부 전송 0B' : ' cards · 1080×1080 · 0B uploaded'));
+    L.push('');
+    L.push(ko ? '[들어 있는 것]' : '[What is inside]');
+    L.push(ko ? 'png/                         1080×1080 카드 ' + info.n + '장 (파일 번호 = 업로드 순서)'
+              : 'png/                         ' + info.n + ' cards at 1080×1080 (file number = upload order)');
+    L.push(ko ? 'plan/' + info.doc + '    A4 기획안 — 개요·문구표·검수·결재란'
+              : 'plan/' + info.doc + '    A4 plan — overview, copy table, audit, sign-off');
+    L.push(ko ? 'copy/caption.txt            인스타 본문 + 릴스용 짧은 버전 + 해시태그'
+              : 'copy/caption.txt            Instagram caption + short version + hashtags');
+    L.push(ko ? 'copy/instagram.txt          인스타 카드 문구 + 첫 댓글 태그'
+              : 'copy/instagram.txt          Instagram card copy + first-comment tags');
+    L.push(ko ? 'copy/linkedin.txt · threads.txt  링크드인 3,000자 · 스레드 500자'
+              : 'copy/linkedin.txt · threads.txt  LinkedIn 3,000 · Threads 500');
+    L.push(ko ? 'copy/blog.txt               네이버 블로그·뉴스레터 요약글'
+              : 'copy/blog.txt               Blog · newsletter summary');
+    L.push(ko ? 'copy/copy.csv               카드별 문구·캡션 (UTF-8 BOM — 엑셀에서 바로)'
+              : 'copy/copy.csv               Per-card copy (UTF-8 BOM — opens in Excel)');
+    L.push(ko ? 'copy/sources.txt            카드별 이미지 출처 기록'
+              : 'copy/sources.txt            Per-card image credits');
+    L.push(ko ? 'schedule/' + info.ics + '    발행 달력 — 애플·구글·아웃룩, 알림 포함'
+              : 'schedule/' + info.ics + '    Publishing calendar — Apple, Google, Outlook');
+    L.push(ko ? 'carousel.json               원본 스펙 — 다시 렌더할 때'
+              : 'carousel.json               Source spec — to re-render');
+    L.push('README.txt                  ' + (ko ? '이 파일' : 'this file'));
+    L.push('');
+    L.push(ko ? '[올리는 순서]' : '[Publish order]');
+    L.push(ko ? '1. png/를 01부터 차례로 업로드 — 인스타는 선택 순서가 카드 순서입니다.'
+              : '1. Upload png/ in order — Instagram keeps the order you select.');
+    L.push(ko ? '2. copy/caption.txt 본문을 복사해 캡션에 붙이고, 첫 댓글에 태그를 넣으세요.'
+              : '2. Paste the caption, put the extra tags in the first comment.');
+    L.push(ko ? '3. 발행 전: 이미지 출처 표기 · 하단 150px 안전영역 · WCAG AA 대비.'
+              : '3. Before posting: credits, 150px bottom safe area, WCAG AA contrast.');
+    L.push(ko ? '4. .ics를 캘린더에 넣으면 시각 30분 전·하루 전 알림이 울립니다.'
+              : '4. Import the .ics for 30-min and D-1 reminders.');
+    L.push('');
+    L.push(ko ? '[이 세트의 자동 검수]' : '[Automated audit for this set]');
+    L.push((ko ? '최저 명도 대비 ' : 'Lowest contrast ') + info.minR + (ko ? ' · 본문 밀도 최대 ' : ' · peak text density ') +
+      info.maxD + '%' + (ko ? ' · 안전여백 주의 ' + info.warnN + '장' : ' · ' + info.warnN + ' card(s) watch'));
+    L.push('');
+    L.push(ko ? '[다시 렌더]' : '[Re-render]');
+    L.push('python scripts/build_carousel.py carousel.json --outdir out');
+    L.push(ko ? '(이미지 경로는 실행 폴더 기준으로 고치세요)' : '(fix image paths relative to your folder)');
+    L.push('');
+    L.push(ko ? '이 패키지는 사무실 브라우저 안에서만 만들어졌습니다 — 문구·이미지는 어디에도 전송되지 않았습니다.'
+              : 'Built entirely in your browser — no copy or image left this machine.');
+    return L.join('\n');
+  }
+
+  function pkgName() {
+    return (LANG === 'en' ? 'carousel_schedule_' : '카드뉴스_발행일정_') +
+      state.key + '_' + today().replace(/-/g, '') + '.ics';
+  }
+
+  function renderManifest() {
+    var el = $('xpManifest');
+    if (!el) return;
+    var ko = LANG !== 'en', n = state.slides.length;
+    var items = ko
+      ? [['PNG ' + n + '장', ''], ['기획안 .doc', 'doc'], ['caption.txt', ''], ['3채널 원고', ''],
+         ['copy.csv', ''], ['sources.txt', ''], ['carousel.json', ''], ['발행 .ics', 'doc'], ['README.txt', '']]
+      : [[n + ' PNGs', ''], ['plan .doc', 'doc'], ['caption.txt', ''], ['3 channels', ''],
+         ['copy.csv', ''], ['sources.txt', ''], ['carousel.json', ''], ['schedule .ics', 'doc'], ['README.txt', '']];
+    el.innerHTML = items.map(function (it) {
+      return '<span' + (it[1] ? ' class="' + it[1] + '"' : '') + '>' + esc(it[0]) + '</span>';
+    }).join('');
+  }
+
+  function exportFull() {
+    if (XP.busy) { say(t('xpBusy')); return; }
+    if (!state.slides.length) { say(t('xpNoSlide')); return; }
+    xpBusy(true);
+    logLine('');
+    var stamp = today();
+    renderChannels();
+    var minR = 0, maxD = 0, warnN = 0;
+    state.slides.forEach(function (s) {
+      var m;
+      try { m = measureSlide(s, true); } catch (e) { return; }
+      var r = parseFloat(String(m.stats.contrast.text));
+      if (!isNaN(r) && (!minR || r < minR)) minR = r;
+      maxD = Math.max(maxD, m.stats.density.pct || 0);
+      if (m.stats.safe.level !== 'ok') warnN++;
+    });
+    renderAllSlides().then(function (items) {
+      XP.items = items;
+      paintGrid(items);
+      var failed = [];
+      items.forEach(function (it) { it.failed.forEach(function (f) { if (failed.indexOf(f) < 0) failed.push(f); }); });
+      if (failed.length) logLine(t('xpImgFail', { src: failed[0] }), 'bad');
+      var utf = function (txt, mime) { return new Blob([txt], { type: (mime || 'text/plain') + ';charset=utf-8' }); };
+      var files = items.map(function (it) { return { name: 'png/' + it.name, blob: it.blob }; });
+      var doc = docName(), ics = pkgName();
+      files.push({ name: 'carousel.json', blob: utf(specText(), 'application/json') });
+      files.push({ name: 'copy/caption.txt', blob: utf(buildCaption()) });
+      files.push({ name: 'copy/sources.txt', blob: utf(buildSources()) });
+      files.push({ name: 'copy/copy.csv', blob: utf(csvText(), 'text/csv') });
+      files.push({ name: 'copy/instagram.txt', blob: utf(CHAN_OUT.ig || '') });
+      files.push({ name: 'copy/linkedin.txt', blob: utf(CHAN_OUT.li || '') });
+      files.push({ name: 'copy/threads.txt', blob: utf(CHAN_OUT.th || '') });
+      files.push({ name: 'copy/blog.txt', blob: utf(CHAN_OUT.bl || '') });
+      files.push({ name: 'plan/' + doc, blob: utf('\ufeff' + docHtml(), 'application/msword') });
+      files.push({ name: 'schedule/' + ics, blob: utf(icsText(icsEvents()), 'text/calendar') });
+      files.push({ name: 'README.txt', blob: utf(pkgReadme({ n: items.length, doc: doc, ics: ics,
+        minR: minR ? minR.toFixed(1) + ':1' : '—', maxD: maxD, warnN: warnN })) });
+      return zipStore(files).then(function (z) {
+        saveBlob(xpBase() + '_full_' + stamp + '.zip', z);
+        logLine(t('xpFullLog', { n: items.length }), 'ok');
+        logLine(t('xpFullDone', { n: items.length, files: files.length }), 'ok');
+      }, function () { logLine(t('xpZipFail'), 'bad'); });
+    }).catch(function (e) {
+      logLine(t('xpCanvasFail') + ' (' + (e && e.message || e) + ')', 'bad');
+    }).then(function () { xpBusy(false); });
+  }
+
   if ($('xpZip')) $('xpZip').addEventListener('click', exportZip);
+  if ($('xpFull')) $('xpFull').addEventListener('click', exportFull);
   if ($('xpAll')) $('xpAll').addEventListener('click', exportAllPng);
   if ($('xpCur')) $('xpCur').addEventListener('click', exportCurrent);
   if ($('xpCsv')) $('xpCsv').addEventListener('click', exportCsv);
@@ -6454,7 +6755,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   applyI18n();
   applyTheme('archive');
   renderPresets();
+  renderGallery();
   loadPreset('archive', true);
+  renderManifest();
   fit();
   setTimeout(fit, 60);
 })();
