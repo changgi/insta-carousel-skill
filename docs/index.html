@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080b">
 <title>insta-carousel — 발굴조사에서 인스타 카드뉴스까지</title>
 <meta name="description" content="한 문장이면 1080×1080 인스타 캐러셀 카드뉴스 8장이 나옵니다. 발굴조사·실물 이미지 소싱·카드 디자인·PNG 렌더·육안 검수·후킹 캡션에 더해 인스타·링크드인·블로그 3채널 원고 변환과 발행 일정 .ics까지 브라우저에서 끝내는 Claude Agent Skill.">
 <meta property="og:title" content="insta-carousel — 발굴조사에서 인스타 카드뉴스까지">
@@ -11,6 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0c10'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23e8b45a' stroke-width='4'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");</script>
 <style>
+html,body{touch-action:manipulation}
+
 :root{
   --bg:#07080b; --bg2:#0b0d12; --panel:#0f1218; --panel2:#141821;
   --line:rgba(232,180,90,.16); --line2:rgba(255,255,255,.08);
@@ -833,9 +836,9 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
       </div>
     </div>
     <div class="stack" aria-hidden="true">
-      <div class="sh s1"><img src="showcase_01_cover.png" alt="" loading="lazy"></div>
-      <div class="sh s2"><img src="showcase_02_pano.png" alt="" loading="lazy"></div>
-      <div class="sh s3"><img src="preview/png/card_01.png" alt="" loading="lazy"></div>
+      <div class="sh s1"><img src="showcase_01_cover.png" alt="" loading="lazy" width="1080" height="1080"></div>
+      <div class="sh s2"><img src="showcase_02_pano.png" alt="" loading="lazy" width="1080" height="1080"></div>
+      <div class="sh s3"><img src="preview/png/card_01.png" alt="" loading="lazy" width="1080" height="1080"></div>
       <div class="tag">실제 렌더 결과 · 1 / 8</div>
     </div>
   </div>
@@ -855,7 +858,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
         <div class="stage" id="stage" aria-roledescription="carousel" aria-label="카드뉴스 미리보기">
           <span class="arche" id="arche">커버</span>
           <span class="count" id="count">1 / 8</span>
-          <img id="stageImg" src="preview/png/card_01.png" alt="카드 1 — 커버" draggable="false">
+          <img id="stageImg" src="preview/png/card_01.png" alt="카드 1 — 커버" draggable="false" width="1080" height="1080">
         </div>
         <div class="arrows">
           <button class="arrow" id="prev" aria-label="이전 카드">←</button>
@@ -1262,39 +1265,39 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     </div>
     <div class="lays">
       <a class="lay rv" href="preview/png/card_01.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_01.png" alt="커버 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_01.png" alt="커버 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>cover</em>풀블리드 커버</h5><p>실물 이미지 전면 + 2줄 훅 + 도장</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_02.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_02.png" alt="사진 단독 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_02.png" alt="사진 단독 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>photo</em>증거 단독</h5><p>큰 사진 1장 + 캡션 + 리드</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_03.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_03.png" alt="파노라마 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_03.png" alt="파노라마 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>panorama</em>필름스트립</h5><p>스프로킷 테두리 안 연속 3컷</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_05.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_05.png" alt="타임라인 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_05.png" alt="타임라인 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>timeline</em>타임라인</h5><p>연도 마커 3~5개로 흐름 정리</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_04.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_04.png" alt="빅넘버 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_04.png" alt="빅넘버 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>bignum</em>빅넘버</h5><p>190px 숫자 하나가 주인공</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_06.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_06.png" alt="3단계 분류 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_06.png" alt="3단계 분류 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>tiers</em>3단계 분류</h5><p>🟢🟡🔴 신호등 3열</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_07.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_07.png" alt="인용 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_07.png" alt="인용 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>quote</em>인용·조문 박스</h5><p>원문 + 현대어 병기</p></div>
       </a>
       <a class="lay rv" href="showcase_04_stack.png" target="_blank" rel="noopener">
-        <div class="th"><img src="showcase_04_stack.png" alt="부채꼴 스택 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="showcase_04_stack.png" alt="부채꼴 스택 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>fan</em>부채꼴 스택</h5><p>종이 카드 3~4장 겹침</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_08.png" target="_blank" rel="noopener">
-        <div class="th"><img src="preview/png/card_08.png" alt="CTA 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="preview/png/card_08.png" alt="CTA 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>cta</em>CTA</h5><p>어둡게 깐 이미지 + 행동 1개</p></div>
       </a>
       <div class="lay rv">
@@ -1306,7 +1309,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         <div class="txt"><h5><em>list</em>기록 목록</h5><p>식별번호 + 제목 + 상태 배지</p></div>
       </div>
       <a class="lay rv" href="showcase_03_map.png" target="_blank" rel="noopener">
-        <div class="th"><img src="showcase_03_map.png" alt="지도 여정 레이아웃" loading="lazy"></div>
+        <div class="th"><img src="showcase_03_map.png" alt="지도 여정 레이아웃" loading="lazy" width="1080" height="1080"></div>
         <div class="txt"><h5><em>map</em>지도 여정</h5><p>인라인 SVG + 마커 + 점선 경로</p></div>
       </a>
     </div>
