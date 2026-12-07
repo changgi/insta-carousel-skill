@@ -880,7 +880,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
             <button class="tab on" data-cap="body">본문 캡션</button>
             <button class="tab" data-cap="short">릴스·스토리</button>
             <button class="tab" data-cap="tags">해시태그</button>
-            <button class="copy" id="capCopy">복사</button>
+            <button class="copy" id="capCopyQuick">복사</button>
           </div>
           <div class="capbody"><pre id="capText"></pre></div>
         </div>
@@ -1655,7 +1655,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       navigator.clipboard.writeText(text).then(function () { say('복사했습니다'); }, fallback);
     } else { fallback(); }
   }
-  document.getElementById('capCopy').addEventListener('click', function () { copy(CAPTION[capMode]); });
+  document.getElementById('capCopyQuick').addEventListener('click', function () { copy(CAPTION[capMode]); });
   Array.prototype.forEach.call(document.querySelectorAll('.cpp'), function (btn) {
     btn.addEventListener('click', function () {
       var el = document.getElementById(btn.dataset.copy);
