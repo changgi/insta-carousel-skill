@@ -4811,8 +4811,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       var kn = Object.keys(kinds).length;
       return '<article class="gcard" role="listitem">' +
         '<a class="gthumb" href="gallery/preset_' + k + '.webp" target="_blank" rel="noopener" aria-label="' +
-          esc(p.name) + ' 표지 크게 보기"><img src="gallery/preset_' + k + '.webp" alt="' +
-          esc(p.name) + ' 프리셋 표지 — 빌더가 그린 1080×1080 카드" width="760" height="760" loading="lazy" decoding="async">' +
+          esc(p.name) + (LANG === 'en' ? ' cover, open larger' : ' 표지 크게 보기') + '"><img src="gallery/preset_' + k + '.webp" alt="' +
+          esc(p.name) + (LANG === 'en' ? ' preset cover — a 1080×1080 card drawn by the builder' : ' 프리셋 표지 — 빌더가 그린 1080×1080 카드') + '" width="760" height="760" loading="lazy" decoding="async">' +
           '<span class="gidx">' + esc(p.no || ('PRESET 0' + (i + 1))) + '</span></a>' +
         '<div class="gbody"><h3>' + esc(p.name) + '</h3>' +
           '<p class="gsub">' + esc(p.sub) + '</p>' +
