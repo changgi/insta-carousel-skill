@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>window.PAGE_EN=(function(){try{return String(new URLSearchParams(location.search).get('lang')||'').toLowerCase()==='en';}catch(e){return false;}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07080b">
 <title>insta-carousel — 발굴조사에서 인스타 카드뉴스까지</title>
@@ -824,6 +825,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
   background-size:180px 180px}
 :where(.card, .panel, .preset, .tile){box-shadow:0 1px 0 rgba(246,239,224,.05) inset, 0 1px 2px rgba(0,0,0,.45), 0 18px 44px -30px rgba(0,0,0,.9)}
 </style>
+<script src="i18n.js"  defer></script>
 </head>
 
 <body>
@@ -1537,9 +1539,138 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 }
 </script>
 
+<script type="application/json" id="spec-data-en">
+{
+  "title": "81st Liberation Day · side story — sample card news",
+  "brand": "Discovery project",
+  "size": "1080x1080",
+  "theme": {},
+  "slides": [
+    {
+      "layout": "cover",
+      "kicker": "81st Liberation Day · side story",
+      "stamp": "Real frame",
+      "title": [
+        "Almost no Korean has",
+        "ever seen this film"
+      ],
+      "accent": "last",
+      "lead": "Kaesong, 1945. A truck flying a Taegeukgi and a US flag painted by hand — a scene just pulled from **US Army film 111-ADC-5280**.",
+      "image": "images/frame_000087.jpg",
+      "image_position": "center 35%",
+      "credit": "Source: US NARA RG 111, 111-ADC-5280 (public domain) · archive.org copy"
+    },
+    {
+      "layout": "photo",
+      "kicker": "Scene ② — window",
+      "title": "People leaned\nout of the windows",
+      "image": "images/frame_000477.jpg",
+      "image_height": 420,
+      "caption": "Downtown Kaesong — as the truck passed, a face appeared at every window",
+      "lead": "The film caught this scene **without sound**. That is also why it still feels strange to us 80 years on.",
+      "credit": "Source: US NARA RG 111, 111-ADC-5280 (public domain)"
+    },
+    {
+      "layout": "panorama",
+      "kicker": "Scene ③ — the same day",
+      "title": "Three frames from one can",
+      "lead": "Truck — window — square.\n**One continuous gaze** from the same day, opened across a single card.",
+      "images": [
+        "images/frame_000087.jpg",
+        "images/frame_000477.jpg",
+        "images/frame_000597.jpg"
+      ],
+      "credit": "Source: US NARA RG 111, 111-ADC-5280 (public domain) · archive.org"
+    },
+    {
+      "layout": "bignum",
+      "kicker": "Spec",
+      "number": "1080",
+      "unit": "px",
+      "title": "The size of one card",
+      "lead": "An Instagram carousel is a 1080×1080 square.\nThe bottom **150px** stays empty as the page-number safe area — eight out of ten vertical overflows start there."
+    },
+    {
+      "layout": "timeline",
+      "kicker": "The story of eight cards",
+      "title": "Not a list but a flow",
+      "events": [
+        {
+          "year": "01",
+          "text": "Cover — the hook that decides the swipe within eight seconds"
+        },
+        {
+          "year": "02",
+          "text": "Detail — zoom in on the single smallest piece of evidence"
+        },
+        {
+          "year": "03",
+          "text": "Evidence — two to four real images, a source line on every card"
+        },
+        {
+          "year": "04",
+          "text": "Wrap → CTA — one action, and only one"
+        }
+      ]
+    },
+    {
+      "layout": "tiers",
+      "kicker": "Three steps of discovery",
+      "title": "Zero hits is information too",
+      "tiers": [
+        {
+          "icon": "🟢",
+          "title": "Fully open",
+          "desc": "Original and high resolution are both available. Ready to put on a card."
+        },
+        {
+          "icon": "🟡",
+          "title": "Catalogue only",
+          "desc": "Metadata only. Title and date can be cited; the image cannot."
+        },
+        {
+          "icon": "🔴",
+          "title": "Not released",
+          "desc": "Zero search hits ≠ absence. Record it as a question for the holding institution."
+        }
+      ],
+      "lead": "Judging the **access status** of a result first saves a great deal of wasted work."
+    },
+    {
+      "layout": "quote",
+      "kicker": "Doubt the title",
+      "title": "Metadata comes first",
+      "quote": "WELCOMING AMERICANS, KAESONG, KOREA ; ALLIED MEETING US AND RUSSIA NEAR SONG-DONG, KOREA",
+      "source": "— NARA reel 111-ADC-5280, item title (archive.org metadata)",
+      "lead": "Put it on a card only when title, production date and reel number agree.\n**Trust the title alone and you will be wrong.**"
+    },
+    {
+      "layout": "cta",
+      "kicker": "Your turn",
+      "title": [
+        "One sentence in,",
+        "card news out"
+      ],
+      "lead": "Discovery · sourcing · design · render · review in one pass.\nOne dependency, **Python + Pillow**; three minutes to install.",
+      "action": "Install the skill and start",
+      "image": "images/frame_000597.jpg",
+      "image_position": "center 45%",
+      "credit": "Sample image: US NARA RG 111, 111-ADC-5280 (public domain)"
+    }
+  ]
+}
+</script>
+
 <script>
 (function () {
   'use strict';
+
+  /* The page language comes from ?lang=en — one flag drives the preview gallery,
+     the captions, the sample spec and the builder's own KO/EN copy. */
+  var PAGE_EN = (function () {
+    try { return String(new URLSearchParams(location.search).get('lang') || '').toLowerCase() === 'en'; }
+    catch (e) { return false; }
+  })();
 
   // ── 슬라이드 메타 ──────────────────────────────────────────────
   var SLIDES = [
@@ -1561,10 +1692,42 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       tip: '이미지를 어둡게 깔고 행동 1개만. 출처·권리 고지는 이 카드나 캡션에 반드시.' }
   ];
 
+  var SLIDES_EN = [
+    { name: 'Cover — full bleed',
+      tip: 'A full-bleed real image, a bottom gradient and a two-line hook. One card that decides the swipe within eight seconds. Emphasis on the second line only.' },
+    { name: 'Evidence alone — window',
+      tip: 'One large photo, a caption that says what you are looking at, and a lead. Fixed height and object-fit:cover on the image are mandatory.' },
+    { name: 'Panorama filmstrip',
+      tip: 'Three consecutive frames inside a sprocket border. Strongest when one card has to carry movement and the flow of time.' },
+    { name: 'Big number — 1080',
+      tip: 'One 190px number is the star. Put the arithmetic in the lead and it becomes a fact rather than a feeling.' },
+    { name: 'Timeline — the story of eight cards',
+      tip: 'A plain list is boring. Three to five year or stage markers give the swipe a reason.' },
+    { name: 'Three-tier grouping',
+      tip: '🟢🟡🔴 three traffic-light columns. A structured card that settles status or grade in one screen.' },
+    { name: 'Quote — metadata',
+      tip: 'Show the original and set a modern reading beside it. The card that proves a title alone can fool you.' },
+    { name: 'CTA — one action',
+      tip: 'Darken an image and keep a single action. Source and rights notice belong on this card or in the caption.' }
+  ];
+
+  /* One view of a slide in the current page language. */
+  function SL(i) {
+    var s = SLIDES[i], e = (PAGE_EN && SLIDES_EN[i]) || {};
+    return { f: s.f, a: s.a, name: e.name || s.name, tip: e.tip || s.tip };
+  }
+  var SLN = SLIDES.length;
+
   var CAPTION = {
     body: '이 필름, 본 적 있으세요?\n\n없을 겁니다.\n한국에 소개된 적이 거의 없으니까요.\n\n1945년 개성.\n트럭 위에서 사람들이 손수 그린 태극기를 흔듭니다.\n\n지금 우리가 보는 이 장면은\n미 육군 통신대가 찍은 필름 한 캔에서 나왔습니다.\n\n🎞 원판번호 111-ADC-5280\n📷 창가에 몸을 걸친 사람들\n🏙 광장을 메운 인파\n\n한 캔 안에 하루가 통째로 들어 있습니다.\n\n―――\n\n출처: 미국 국립문서기록관리청(NARA) RG 111,\n원판 111-ADC-5280 — archive.org/details/111-adc-5280\n(퍼블릭 도메인, 2026. 12 확인)',
     short: '이 필름, 본 적 있으세요?\n1945년 개성, 손수 그린 태극기를 단 트럭.\n미 육군 필름 한 캔에서 방금 꺼냈습니다. 🎞',
     tags: '#기록발굴 #아카이브 #광복81주년 #1945 #개성 #역사사진 #근현대사 #기록물 #영상기록 #문화유산 #디지털아카이브 #사료 #역덕 #역사스타그램 #필름 #카드뉴스 #인스타카드뉴스 #기록관리 #NARA #퍼블릭도메인\n\n첫 댓글 확장:\n#역사공부 #한국사 #광복절 #해방 #개성시 #미군정 #다큐멘터리 #필름아카이브 #기록발굴프로젝트 #사진자료 #옛사진 #역사이야기 #아카이브연구 #공공누리'
+  };
+
+  var CAPTION_EN = {
+    body: 'Have you ever seen this film?\n\nAlmost certainly not.\nIt has barely ever been shown in Korea.\n\nKaesong, 1945.\nOn a truck, people wave a Taegeukgi they painted by hand.\n\nWhat we are looking at came out of\na single can of film shot by the US Army Signal Corps.\n\n🎞 Reel no. 111-ADC-5280\n📷 People leaning against the windows\n🏙 A crowd filling the square\n\nA whole day sits inside one can.\n\n―――\n\nSource: US National Archives (NARA) RG 111,\nreel 111-ADC-5280 — archive.org/details/111-adc-5280\n(public domain, verified Dec 2026)',
+    short: 'Have you ever seen this film?\nKaesong, 1945 — a truck flying a hand-painted Taegeukgi.\nJust pulled from one can of US Army film. 🎞',
+    tags: '#archivediscovery #archives #liberationday81 #1945 #kaesong #historyphoto #modernhistory #records #filmarchive #heritage #digitalarchive #primarysources #historygeek #instahistory #film #cardnews #instacardnews #recordsmanagement #NARA #publicdomain\n\nFirst-comment expansion:\n#historystudy #koreanhistory #liberationday #independence #kaesongcity #usmilitary #documentary #filmarchiveproject #photographs #oldphotos #historystories #archiveresearch #opendata'
   };
 
   var idx = 0;
@@ -1582,10 +1745,11 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 
   // dots + toc
   SLIDES.forEach(function (s, i) {
+    var v = SL(i);
     var d = document.createElement('button');
     d.className = 'dot';
     d.type = 'button';
-    d.setAttribute('aria-label', '카드 ' + (i + 1) + ' — ' + s.name);
+    d.setAttribute('aria-label', (PAGE_EN ? 'Card ' : '카드 ') + (i + 1) + ' — ' + v.name);
     d.addEventListener('click', function () { go(i); });
     dots.appendChild(d);
 
@@ -1593,27 +1757,27 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     b.type = 'button';
     b.className = 'toc-item';
     b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
-                  '<span class="t">' + s.name + '</span><span class="l">' + s.a + '</span>';
+                  '<span class="t">' + v.name + '</span><span class="l">' + v.a + '</span>';
     b.addEventListener('click', function () { go(i); });
     toc.appendChild(b);
   });
 
   function paintCaption() {
-    capText.textContent = CAPTION[capMode];
+    capText.textContent = (PAGE_EN && CAPTION_EN[capMode]) ? CAPTION_EN[capMode] : CAPTION[capMode];
   }
 
   function go(n) {
-    idx = (n + SLIDES.length) % SLIDES.length;
-    var s = SLIDES[idx];
+    idx = (n + SLN) % SLN;
+    var s = SL(idx);
     img.classList.add('fade');
     var next = new Image();
     next.onload = function () {
       img.src = 'preview/png/' + s.f;
-      img.alt = '카드 ' + (idx + 1) + ' — ' + s.name;
+      img.alt = (PAGE_EN ? 'Card ' : '카드 ') + (idx + 1) + ' — ' + s.name;
       img.classList.remove('fade');
     };
     next.src = 'preview/png/' + s.f;
-    count.textContent = (idx + 1) + ' / ' + SLIDES.length;
+    count.textContent = (idx + 1) + ' / ' + SLN;
     arche.textContent = s.a;
     curName.textContent = s.name;
     curTip.textContent = s.tip;
@@ -1679,10 +1843,10 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
       document.body.removeChild(ta);
-      say(ok ? '복사했습니다' : '복사 실패 — 직접 선택해 주세요');
+      say(ok ? (PAGE_EN ? 'Copied' : '복사했습니다') : (PAGE_EN ? 'Copy failed — select the text and copy it yourself' : '복사 실패 — 직접 선택해 주세요'));
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { say('복사했습니다'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { say(PAGE_EN ? 'Copied' : '복사했습니다'); }, fallback);
     } else { fallback(); }
   }
   document.getElementById('capCopyQuick').addEventListener('click', function () { copy(CAPTION[capMode]); });
@@ -1697,7 +1861,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   var specEl = document.getElementById('specOut');
   var specRaw = '';
   try {
-    var data = JSON.parse(document.getElementById('spec-data').textContent);
+    var data = JSON.parse(document.getElementById(PAGE_EN && document.getElementById('spec-data-en') ? 'spec-data-en' : 'spec-data').textContent);
     specRaw = JSON.stringify(data, null, 2);
   } catch (e) { specRaw = ''; }
   if (specEl) {
@@ -3212,7 +3376,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   }
 
   /* ─────────────── KO / EN 문구 전환 ─────────────── */
-  var LANG = 'ko';
+  var LANG = window.PAGE_EN ? 'en' : 'ko';
 
   var UI = {
     ko: {
