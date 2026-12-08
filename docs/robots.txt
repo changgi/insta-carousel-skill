@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://insta-carousel-skill.archives.ai.kr/sitemap.xml
