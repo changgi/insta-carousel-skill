@@ -58,8 +58,8 @@ img{display:block;max-width:100%}
 .narrow{max-width:880px}
 
 /* ── nav ── */
-.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
-  background:rgba(7,8,11,.82);border-bottom:1px solid var(--line2)}
+.nav{position:sticky;top:0;z-index:50;
+  background:#07080b;border-bottom:1px solid var(--line2)}
 .nav-in{display:flex;align-items:center;gap:20px;height:62px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.01em;font-size:16px;white-space:nowrap}
 .logo-mark{width:22px;height:22px;border:2px solid var(--gold);position:relative;flex:0 0 auto}
@@ -75,8 +75,7 @@ img{display:block;max-width:100%}
 /* ── hero ── */
 .hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,92px) 0 clamp(40px,6vw,72px);
   border-bottom:1px solid var(--line2)}
-.hero::before{content:'';position:absolute;inset:-40% 40% 40% -20%;pointer-events:none;
-  background:radial-gradient(circle at 40% 40%, rgba(232,180,90,.10), transparent 62%)}
+.hero::before{content:none}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center;position:relative}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;letter-spacing:.26em;
   color:var(--gold);text-transform:uppercase}
@@ -251,10 +250,10 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold-soft);background:rg
 .gthumb img{width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
 .gcard:hover .gthumb img{transform:scale(1.03)}
 .gthumb .gidx{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
-  font-weight:800;color:#12141a;background:var(--gold);padding:4px 8px}
+  font-weight:700;color:var(--gold);background:rgba(7,8,11,.78);border:1px solid var(--line);padding:3px 7px}
 .gbody{display:flex;flex-direction:column;gap:5px;padding:14px 15px 15px;flex:1;background:var(--panel)}
 .gbody h3{font-size:16px;font-weight:900;letter-spacing:-.02em;word-break:keep-all}
-.gbody .gsub{font-size:13px;color:var(--crimson-tx);font-family:var(--mono);letter-spacing:.02em;word-break:keep-all}
+.gbody .gsub{font-size:12px;color:var(--sub2);font-family:var(--mono);letter-spacing:.02em;word-break:keep-all}
 .gbody .ghook{font-size:15px;color:var(--sub);line-height:1.6;word-break:keep-all;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
@@ -266,6 +265,13 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold-soft);background:rg
 .gload[aria-pressed=true]{background:rgba(232,180,90,.16);border-color:var(--gold);color:var(--cream)}
 .gal-note{margin-top:16px;font-size:13px;color:var(--sub2);line-height:1.7;word-break:keep-all}
 .gal-note b{color:var(--gold-soft);font-weight:800}
+.gal-hand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px;padding-top:14px;
+  border-top:1px solid var(--line2)}
+.gal-hand .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.gal-hand b{font-weight:800;color:var(--cream);font-family:var(--mono);font-size:12px}
+.gal-hand a{font-size:12.5px;color:var(--sub);border-bottom:1px solid var(--line2);padding-bottom:1px}
+.gal-hand a:hover{color:var(--gold);border-color:var(--gold)}
+@media(max-width:760px){.gal-hand a{min-height:44px;display:inline-flex;align-items:center;border-bottom:0}}
 @media(max-width:1000px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .gbody{padding:11px 12px 12px}.gbody h3{font-size:14.5px}.gbody .gsub{font-size:11.5px}
@@ -292,8 +298,13 @@ code{font-family:var(--mono);font-size:.9em;color:var(--gold-soft);background:rg
 @media(max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ── footer ── */
-footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid var(--line2);background:linear-gradient(180deg,rgba(232,180,90,.04),transparent 60%)}
+footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid var(--line2);background:var(--bg)}
 .foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:26px 40px;align-items:start}
+.foot-suite{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;
+  padding:0 0 20px;margin:0 0 2px;border-bottom:1px solid var(--line2)}
+.foot-suite .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.foot-suite a{font-size:12.5px;color:var(--sub2);border-bottom:1px solid transparent}
+.foot-suite a:hover{color:var(--gold);border-color:var(--gold)}
 .foot h6{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:800;margin-bottom:8px;text-transform:uppercase}
 .foot .fbrand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--cream);font-size:15px;letter-spacing:-.01em}
 .foot .fbrand .logo-mark{width:18px;height:18px;border-width:2px}
@@ -311,9 +322,12 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ══ builder ══ */
-.bld-note{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.bld-note span{font-size:11.5px;color:var(--sub);border:1px solid var(--line2);padding:5px 10px;letter-spacing:.04em}
-.bld-note b{color:var(--green);font-weight:800}
+.bld-note{display:flex;flex-wrap:wrap;gap:0;margin:0 0 20px;padding:10px 0;
+  border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.bld-note span{font-size:11.5px;color:var(--sub);padding:3px 16px;letter-spacing:.04em;
+  border-left:1px solid var(--line2)}
+.bld-note span:first-child{padding-left:0;border-left:0}
+.bld-note b{color:var(--gold-soft);font-weight:800}
 .langtog{display:inline-flex;border:1px solid var(--line);flex:0 0 auto;align-self:flex-end}
 .langtog button{background:transparent;border:none;color:var(--sub);font-family:inherit;font-size:11.5px;font-weight:800;
   letter-spacing:.06em;padding:8px 13px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
@@ -326,7 +340,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
   padding:13px 14px 14px;cursor:pointer;font-family:inherit;transition:border-color .18s,background .18s,transform .18s}
 .preset:hover{border-color:var(--line);transform:translateY(-2px)}
 .preset.on{border-color:var(--gold);background:rgba(232,180,90,.08);box-shadow:inset 0 0 0 1px rgba(232,180,90,.25)}
-.preset .pn{display:block;font-family:var(--mono);font-size:10px;color:var(--crimson-tx);letter-spacing:.16em;font-weight:700}
+.preset .pn{display:block;font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.16em;font-weight:700}
 .preset .pt{display:block;font-size:13.5px;font-weight:900;margin-top:1px;letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
 .preset .ps{display:block;font-size:10.5px;color:var(--sub2);margin-top:1px;line-height:1.45;word-break:keep-all}
 @media(max-width:860px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -382,7 +396,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 .bg-list{padding:9px 11px;font-size:11.5px;line-height:1.6;max-height:118px;overflow:auto;color:var(--sub)}
 .bg-list .ok{color:var(--green)}
 .bg-list .w{display:block;color:#f0b9a6}
-.bg-list .w::before{content:'⚠ ';color:var(--crimson-tx)}
+.bg-list .w::before{content:'! ';color:var(--crimson-tx)}
 
 /* ── 가독성·여백·대비 진단 ── */
 .diag{margin-top:12px;border:1px solid var(--line);background:var(--panel)}
@@ -405,11 +419,11 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 .diag-list .msg{display:block}
 .diag-list .msg::before{content:'· ';color:var(--sub2)}
 .diag-list .msg.ok{color:var(--green)}
-.diag-list .msg.ok::before{content:'✓ ';color:var(--green)}
+.diag-list .msg.ok::before{content:'';color:var(--green)}
 .diag-list .msg.warn{color:#f0b9a6}
-.diag-list .msg.warn::before{content:'⚠ ';color:var(--gold)}
+.diag-list .msg.warn::before{content:'! ';color:var(--gold)}
 .diag-list .msg.bad{color:#ff8f7a}
-.diag-list .msg.bad::before{content:'✕ ';color:#ff8f7a}
+.diag-list .msg.bad::before{content:'';color:#ff8f7a}
 .diag-deck{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 9px}
 .diag-deck .dc{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;padding:3px 6px;border:1px solid var(--line2);background:#08090d;color:var(--sub2);cursor:pointer;font-family:inherit;line-height:1.2}
 .diag-deck .dc:hover{border-color:var(--line);color:var(--cream)}
@@ -584,7 +598,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 .pnote b{color:var(--gold-soft);font-weight:800}
 .doc-list{margin:11px 12px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .doc-list li{font-size:15px;line-height:1.6;color:var(--sub);padding-left:16px;position:relative;word-break:keep-all}
-.doc-list li::before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-weight:900}
+.doc-list li::before{content:'';position:absolute;left:0;top:0;color:var(--green);font-weight:900}
 .doc-list li b{color:var(--cream);font-weight:800}
 .doc-info{margin:11px 12px 0;border:1px solid var(--line2);background:#08090d;padding:9px 11px;font-family:var(--mono);font-size:10.5px;line-height:1.65;color:var(--sub2);word-break:keep-all;overflow-wrap:anywhere}
 .doc-info b{color:var(--gold)}
@@ -599,7 +613,8 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 .chan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;align-items:stretch}
 .ccard{border:1px solid var(--line2);background:#0b0d12;min-width:0;display:flex;flex-direction:column}
 .cc-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
-.cc-head .ci{font-size:15px;line-height:1}
+.cc-head .ci{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold);
+  border:1px solid var(--line);padding:3px 6px;line-height:1}
 .cc-head .ct{font-size:12.5px;font-weight:900;color:var(--cream);letter-spacing:.01em;word-break:keep-all}
 .cc-head .cn{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--sub2);white-space:nowrap}
 .cc-head .cn.over{color:#ff8f7a;font-weight:700}
@@ -817,10 +832,7 @@ footer{padding:48px 0 60px;color:var(--sub2);font-size:13px;border-top:1px solid
 <meta name="twitter:image" content="https://insta-carousel-skill.archives.ai.kr/og.png">
 <style id="cat12-depth">
 /* P2 · 배경 깊이 3레이어 + 카드 표면 그림자 (카탈로그 12종 공통 마감) */
-body{background-image:
-  radial-gradient(70vw 52vh at 50% -12%, color-mix(in srgb, #e8b45a 13%, transparent), transparent 64%),
-  radial-gradient(48vw 40vh at 100% 4%, color-mix(in srgb, #d92b37 7%, transparent), transparent 62%),
-  linear-gradient(180deg, #07080b 0%, #0b0d12 58%, #07080b 100%);
+body{background-image:linear-gradient(180deg, #07080b 0%, #0a0c11 58%, #07080b 100%);
   background-repeat:no-repeat;
   background-size:auto}
 html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
@@ -934,6 +946,12 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
     </div>
     <div class="gal rv" id="galleryRow" role="list" aria-label="실전 예시 프리셋 갤러리"></div>
     <p class="gal-note" id="galNote">—</p>
+    <div class="gal-hand" id="galHand">
+      <span class="k" id="galHandK">이 주제로 이어서</span> <b id="galHandQ">—</b>
+      <a id="galHandLaw" href="https://archives-law-chatbot.onrender.com/">법령·조문 챗봇 ↗</a>
+      <a id="galHandNara" href="https://nara-ai-project.archives.ai.kr/">NARA 사례 검색 ↗</a>
+      <a id="galHandBm" href="https://archive-bm-tools-web.archives.ai.kr/promo/">보존기간 판정 ↗</a>
+    </div>
   </div>
 </section>
 
@@ -963,7 +981,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
 
     <div class="themebar rv" id="themeBar">
       <div class="tb-head">
-        <span class="tb-t" data-i18n="themeTitle">🎨 1클릭 브랜드 컬러·톤 프리셋</span>
+        <span class="tb-t" data-i18n="themeTitle">1클릭 브랜드 컬러·톤 프리셋</span>
         <span class="tb-s" data-i18n="themeSub">팔레트를 바꾸면 이 페이지의 모든 슬라이드·PNG·WCAG 명도 대비 진단이 즉시 따라갑니다.</span>
       </div>
       <div class="tb-list" id="themeRow" role="group" aria-label="브랜드 컬러·톤 프리셋"></div>
@@ -995,7 +1013,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
         </div>
         <div class="diag" id="diag">
           <div class="diag-head">
-            <span class="dt">🔍 가독성 · 여백 · 대비 자동 진단</span>
+            <span class="dt">가독성 · 여백 · 대비 자동 진단</span>
             <span class="ov ok" id="diagOv" aria-live="polite">통과</span>
           </div>
           <div class="diag-grid" id="diagGrid"></div>
@@ -1032,14 +1050,14 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
 
     <div class="post rv" id="post">
       <div class="post-head">
-        <span class="pt" data-i18n="postTitle">📣 게시 세트 — SNS 캡션 · 해시태그 · 기획안</span>
+        <span class="pt" data-i18n="postTitle">게시 세트 — SNS 캡션 · 해시태그 · 기획안</span>
         <span class="pb" data-i18n="postBadge">LOCAL · 외부 전송 0</span>
         <span class="pm" id="postMeta">—</span>
       </div>
       <div class="post-grid">
         <div class="pcard" id="capCard">
           <div class="pcard-head">
-            <span class="h" data-i18n="capTitle">📣 SNS 캡션 · 해시태그</span>
+            <span class="h" data-i18n="capTitle">SNS 캡션 · 해시태그</span>
             <span class="n" id="capStat">0 / 2,200</span>
           </div>
           <div class="ptabs" role="tablist" aria-label="캡션 보기">
@@ -1057,7 +1075,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
         </div>
         <div class="pcard" id="docCard">
           <div class="pcard-head">
-            <span class="h" data-i18n="docTitle">📑 카드뉴스 제작·게시 기획안 (.doc)</span>
+            <span class="h" data-i18n="docTitle">카드뉴스 제작·게시 기획안 (.doc)</span>
             <span class="n" data-i18n="docBadge">A4 · 공문서형</span>
           </div>
           <ul class="doc-list">
@@ -1079,14 +1097,14 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
 
     <div class="chan rv" id="chan">
       <div class="post-head">
-        <span class="pt" data-i18n="chTitle">📮 3채널 원고 자동 변환 — 인스타 · 링크드인 · 블로그</span>
+        <span class="pt" data-i18n="chTitle">3채널 원고 자동 변환 — 인스타 · 링크드인 · 블로그</span>
         <span class="pb" data-i18n="chBadge">LOCAL · 외부 전송 0B</span>
         <span class="pm" id="chanMeta">—</span>
       </div>
       <div class="chan-grid">
         <article class="ccard">
           <div class="cc-head">
-            <span class="ci" aria-hidden="true">📷</span>
+            <span class="ci" aria-hidden="true">IG</span>
             <span class="ct" data-i18n="chIgName">인스타그램 캐러셀</span>
             <span class="cn" id="igStat">—</span>
           </div>
@@ -1099,7 +1117,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
         </article>
         <article class="ccard">
           <div class="cc-head">
-            <span class="ci" aria-hidden="true">💼</span>
+            <span class="ci" aria-hidden="true">LI</span>
             <span class="ct" data-i18n="chLiName">링크드인 · 스레드</span>
             <span class="cn" id="liStat">—</span>
           </div>
@@ -1116,7 +1134,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
         </article>
         <article class="ccard">
           <div class="cc-head">
-            <span class="ci" aria-hidden="true">📝</span>
+            <span class="ci" aria-hidden="true">BL</span>
             <span class="ct" data-i18n="chBlName">네이버 블로그 · 뉴스레터</span>
             <span class="cn" id="blStat">—</span>
           </div>
@@ -1138,7 +1156,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
 
     <div class="ics rv" id="ics">
       <div class="post-head">
-        <span class="pt" data-i18n="icsTitle">🗓 발행 일정 캘린더 (.ics)</span>
+        <span class="pt" data-i18n="icsTitle">발행 일정 캘린더 (.ics)</span>
         <span class="pb" data-i18n="icsBadge">RFC 5545 · CRLF · VALARM</span>
         <span class="pm" id="icsMeta">—</span>
       </div>
@@ -1194,7 +1212,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
 
     <div class="xp rv" id="xp">
       <div class="xp-head">
-        <span class="xt" data-i18n="xpTitle">📦 풀패키지 내보내기 — PNG + 캡션 + 기획안 + 일정</span>
+        <span class="xt" data-i18n="xpTitle">풀패키지 내보내기 — PNG + 캡션 + 기획안 + 일정</span>
         <span class="xb" data-i18n="xpBadge">LOCAL · 외부 전송 0</span>
         <span class="xn" id="xpCount">8장 · 1080×1080</span>
       </div>
@@ -1208,11 +1226,11 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
           <div class="xp-manifest" id="xpManifest"></div>
           <label class="xp-chk"><input type="checkbox" id="xpIncTxt" checked><span data-i18n="xpInc">carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기 (간단 ZIP)</span></label>
           <div class="xp-btns">
-            <button type="button" id="xpFull" class="full" data-i18n="xpFull">📦 풀패키지 .zip — PNG·기획안·캡션·3채널·일정 전부</button>
+            <button type="button" id="xpFull" class="full" data-i18n="xpFull">풀패키지 .zip — PNG·기획안·캡션·3채널·일정 전부</button>
             <button type="button" id="xpZip" class="primary" data-i18n="xpZip">ZIP 한 번에 받기</button>
             <button type="button" id="xpCur" data-i18n="xpCur">현재 카드 PNG</button>
             <button type="button" id="xpAll" data-i18n="xpAll">개별 PNG 모두</button>
-            <button type="button" id="xpCsv" class="csv" data-i18n="xpCsv">📥 전체 슬라이드 문구·캡션 CSV (UTF-8 BOM)</button>
+            <button type="button" id="xpCsv" class="csv" data-i18n="xpCsv">전체 슬라이드 문구·캡션 CSV (UTF-8 BOM)</button>
           </div>
           <div class="xp-prog"><div class="xp-bar"><i id="xpBar"></i></div><span class="xp-stat" id="xpStat">대기</span></div>
           <div class="xp-log" id="xpLog"></div>
@@ -1221,8 +1239,8 @@ html::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
           <div class="xp-grid" id="xpGrid"><div class="xp-empty" id="xpEmpty" style="grid-column:1/-1" data-i18n="xpEmpty">버튼을 누르면 표지부터 마무리 카드까지 1080×1080 PNG로 다시 그려 여기에 썸네일을 보여 줍니다. 이미지·폰트·문구는 이 브라우저 안에서만 처리되고 어디에도 전송되지 않습니다.</div></div>
         </div>
       </div>
-      <p class="xp-note" data-i18n="xpNote">📦 <b>풀패키지</b>는 한 번의 클릭으로 ① 1080×1080 PNG 전부 ② A4 기획안 <b>.doc</b> ③ 인스타·링크드인·스레드·블로그 원고 ④ 게시 캡션·출처·CSV ⑤ 발행 일정 <b>.ics</b> ⑥ 원본 <b>carousel.json</b> ⑦ README를 폴더로 나눠 담습니다. 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.</p>
-      <p class="xp-note xp-csvnote" data-i18n="xpCsvNote">📥 <b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.</p>
+      <p class="xp-note" data-i18n="xpNote"><b>풀패키지</b>는 한 번의 클릭으로 ① 1080×1080 PNG 전부 ② A4 기획안 <b>.doc</b> ③ 인스타·링크드인·스레드·블로그 원고 ④ 게시 캡션·출처·CSV ⑤ 발행 일정 <b>.ics</b> ⑥ 원본 <b>carousel.json</b> ⑦ README를 폴더로 나눠 담습니다. 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.</p>
+      <p class="xp-note xp-csvnote" data-i18n="xpCsvNote"><b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.</p>
     </div>
   </div>
 </section>
@@ -1321,7 +1339,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       </a>
       <a class="lay rv" href="preview/png/card_06.png" target="_blank" rel="noopener">
         <div class="th"><img src="preview/png/card_06.png" alt="3단계 분류 레이아웃" loading="lazy" width="1080" height="1080"></div>
-        <div class="txt"><h5><em>tiers</em>3단계 분류</h5><p>🟢🟡🔴 신호등 3열</p></div>
+        <div class="txt"><h5><em>tiers</em>3단계 분류</h5><p>신호등 3열</p></div>
       </a>
       <a class="lay rv" href="preview/png/card_07.png" target="_blank" rel="noopener">
         <div class="th"><img src="preview/png/card_07.png" alt="인용 레이아웃" loading="lazy" width="1080" height="1080"></div>
@@ -1430,6 +1448,15 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
 
 <footer>
   <div class="wrap foot">
+    <div class="foot-suite" aria-label="기록관리 MCP 3종 · 구조 도판" data-en-aria="Records management MCP suite · architecture">
+      <span class="k">기록관리 제품군</span>
+      <a href="https://changgi.archives.ai.kr/architecture.html">구조 도판 3장</a>
+      <a href="https://changgi.archives.ai.kr/hub/">제품군 허브 · 218점</a>
+      <a href="https://archive-tools-web.archives.ai.kr/">archive-tools</a>
+      <a href="https://korea-archive-mcp.vercel.app/channels">korea-archive-mcp</a>
+      <a href="https://archive-bm-tools-web.archives.ai.kr/">archive-bm-tools</a>
+      <a href="https://korea-archive-marketplace.archives.ai.kr/">플러그인 마켓</a>
+    </div>
     <div>
       <div class="fbrand"><span class="logo-mark"></span>insta-carousel</div>
       <p>한 문장이면 1080×1080 카드뉴스 8장. 발굴조사·이미지 소싱·카드 디자인·PNG 렌더·검수·캡션을 한 흐름으로 끝냅니다.</p>
@@ -1447,7 +1474,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     <div>
       <h6>출처 · 라이선스 · 버전</h6>
       <p>코드는 MIT License. 카드에 쓰인 콘텐츠 이미지의 라이선스는 별개이며, 이미지별 출처는 <code>sources.txt</code>에 남깁니다. 국가기록원 서식·표는 공공저작물로 출처를 밝혀 씁니다.</p>
-      <p class="fmeta">문서 버전 v1.2.0 · 최종 갱신 2026-12-06</p>
+      <p class="fmeta">문서 버전 v1.3.0 · 최종 갱신 2026-12-11</p>
     </div>
   </div>
 </footer>
@@ -1514,9 +1541,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       "kicker": "발굴의 3단계",
       "title": "0건도 정보입니다",
       "tiers": [
-        { "icon": "🟢", "title": "완전 공개", "desc": "원문·고해상도까지 열람 가능. 카드에 바로 쓸 수 있다." },
-        { "icon": "🟡", "title": "카탈로그만", "desc": "메타데이터만 공개. 제목·생산일자는 인용 가능, 이미지는 불가." },
-        { "icon": "🔴", "title": "미공개", "desc": "검색 0건 ≠ 부재. 소장처 문의 대상으로 기록해 둔다." }
+        { "icon": "01", "title": "완전 공개", "desc": "원문·고해상도까지 열람 가능. 카드에 바로 쓸 수 있다." },
+        { "icon": "02", "title": "카탈로그만", "desc": "메타데이터만 공개. 제목·생산일자는 인용 가능, 이미지는 불가." },
+        { "icon": "03", "title": "미공개", "desc": "검색 0건 ≠ 부재. 소장처 문의 대상으로 기록해 둔다." }
       ],
       "lead": "검색 결과의 **공개 상태**를 먼저 판정하면 헛수고가 줄어든다."
     },
@@ -1622,17 +1649,17 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       "title": "Zero hits is information too",
       "tiers": [
         {
-          "icon": "🟢",
+          "icon": "01",
           "title": "Fully open",
           "desc": "Original and high resolution are both available. Ready to put on a card."
         },
         {
-          "icon": "🟡",
+          "icon": "02",
           "title": "Catalogue only",
           "desc": "Metadata only. Title and date can be cited; the image cannot."
         },
         {
-          "icon": "🔴",
+          "icon": "03",
           "title": "Not released",
           "desc": "Zero search hits ≠ absence. Record it as a question for the holding institution."
         }
@@ -1688,7 +1715,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     { f: 'card_05.png', a: 'timeline', name: '타임라인 — 8장의 서사',
       tip: '나열은 지루합니다. 연도·단계 마커 3~5개로 흐름을 만들면 스와이프에 이유가 생깁니다.' },
     { f: 'card_06.png', a: 'tiers',    name: '3단계 분류',
-      tip: '🟢🟡🔴 신호등 3열. 상태·등급 개념을 한 장에서 끝내는 구조화 카드.' },
+      tip: '신호등 3열. 상태·등급 개념을 한 장에서 끝내는 구조화 카드.' },
     { f: 'card_07.png', a: 'quote',    name: '인용 — 메타데이터',
       tip: '원문을 그대로 보여주고 현대어 해설을 병기. “제목만 믿으면 틀린다”를 증명하는 카드입니다.' },
     { f: 'card_08.png', a: 'cta',      name: 'CTA — 행동 하나',
@@ -1707,7 +1734,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     { name: 'Timeline — the story of eight cards',
       tip: 'A plain list is boring. Three to five year or stage markers give the swipe a reason.' },
     { name: 'Three-tier grouping',
-      tip: '🟢🟡🔴 three traffic-light columns. A structured card that settles status or grade in one screen.' },
+      tip: 'three traffic-light columns. A structured card that settles status or grade in one screen.' },
     { name: 'Quote — metadata',
       tip: 'Show the original and set a modern reading beside it. The card that proves a title alone can fool you.' },
     { name: 'CTA — one action',
@@ -1722,14 +1749,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   var SLN = SLIDES.length;
 
   var CAPTION = {
-    body: '이 필름, 본 적 있으세요?\n\n없을 겁니다.\n한국에 소개된 적이 거의 없으니까요.\n\n1945년 개성.\n트럭 위에서 사람들이 손수 그린 태극기를 흔듭니다.\n\n지금 우리가 보는 이 장면은\n미 육군 통신대가 찍은 필름 한 캔에서 나왔습니다.\n\n🎞 원판번호 111-ADC-5280\n📷 창가에 몸을 걸친 사람들\n🏙 광장을 메운 인파\n\n한 캔 안에 하루가 통째로 들어 있습니다.\n\n―――\n\n출처: 미국 국립문서기록관리청(NARA) RG 111,\n원판 111-ADC-5280 — archive.org/details/111-adc-5280\n(퍼블릭 도메인, 2026. 12 확인)',
-    short: '이 필름, 본 적 있으세요?\n1945년 개성, 손수 그린 태극기를 단 트럭.\n미 육군 필름 한 캔에서 방금 꺼냈습니다. 🎞',
+    body: '이 필름, 본 적 있으세요?\n\n없을 겁니다.\n한국에 소개된 적이 거의 없으니까요.\n\n1945년 개성.\n트럭 위에서 사람들이 손수 그린 태극기를 흔듭니다.\n\n지금 우리가 보는 이 장면은\n미 육군 통신대가 찍은 필름 한 캔에서 나왔습니다.\n\n원판번호 111-ADC-5280\n창가에 몸을 걸친 사람들\n광장을 메운 인파\n\n한 캔 안에 하루가 통째로 들어 있습니다.\n\n―――\n\n출처: 미국 국립문서기록관리청(NARA) RG 111,\n원판 111-ADC-5280 — archive.org/details/111-adc-5280\n(퍼블릭 도메인, 2026. 12 확인)',
+    short: '이 필름, 본 적 있으세요?\n1945년 개성, 손수 그린 태극기를 단 트럭.\n미 육군 필름 한 캔에서 방금 꺼냈습니다. ',
     tags: '#기록발굴 #아카이브 #광복81주년 #1945 #개성 #역사사진 #근현대사 #기록물 #영상기록 #문화유산 #디지털아카이브 #사료 #역덕 #역사스타그램 #필름 #카드뉴스 #인스타카드뉴스 #기록관리 #NARA #퍼블릭도메인\n\n첫 댓글 확장:\n#역사공부 #한국사 #광복절 #해방 #개성시 #미군정 #다큐멘터리 #필름아카이브 #기록발굴프로젝트 #사진자료 #옛사진 #역사이야기 #아카이브연구 #공공누리'
   };
 
   var CAPTION_EN = {
-    body: 'Have you ever seen this film?\n\nAlmost certainly not.\nIt has barely ever been shown in Korea.\n\nKaesong, 1945.\nOn a truck, people wave a Taegeukgi they painted by hand.\n\nWhat we are looking at came out of\na single can of film shot by the US Army Signal Corps.\n\n🎞 Reel no. 111-ADC-5280\n📷 People leaning against the windows\n🏙 A crowd filling the square\n\nA whole day sits inside one can.\n\n―――\n\nSource: US National Archives (NARA) RG 111,\nreel 111-ADC-5280 — archive.org/details/111-adc-5280\n(public domain, verified Dec 2026)',
-    short: 'Have you ever seen this film?\nKaesong, 1945 — a truck flying a hand-painted Taegeukgi.\nJust pulled from one can of US Army film. 🎞',
+    body: 'Have you ever seen this film?\n\nAlmost certainly not.\nIt has barely ever been shown in Korea.\n\nKaesong, 1945.\nOn a truck, people wave a Taegeukgi they painted by hand.\n\nWhat we are looking at came out of\na single can of film shot by the US Army Signal Corps.\n\nReel no. 111-ADC-5280\nPeople leaning against the windows\nA crowd filling the square\n\nA whole day sits inside one can.\n\n―――\n\nSource: US National Archives (NARA) RG 111,\nreel 111-ADC-5280 — archive.org/details/111-adc-5280\n(public domain, verified Dec 2026)',
+    short: 'Have you ever seen this film?\nKaesong, 1945 — a truck flying a hand-painted Taegeukgi.\nJust pulled from one can of US Army film. ',
     tags: '#archivediscovery #archives #liberationday81 #1945 #kaesong #historyphoto #modernhistory #records #filmarchive #heritage #digitalarchive #primarysources #historygeek #instahistory #film #cardnews #instacardnews #recordsmanagement #NARA #publicdomain\n\nFirst-comment expansion:\n#historystudy #koreanhistory #liberationday #independence #kaesongcity #usmilitary #documentary #filmarchiveproject #photographs #oldphotos #historystories #archiveresearch #opendata'
   };
 
@@ -2031,9 +2058,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: '3단 민감도', title: '같은 데이터, 다른 렌즈',
           tiers: [
-            { icon: '🟢', title: '표준', desc: '경보 23건 — 기본 임계값, 일상 점검용' },
-            { icon: '🟡', title: '정밀', desc: '경보 12건 — 오탐을 줄이고 확실한 건만' },
-            { icon: '🔴', title: '광역', desc: '경보 24건 — 놓침을 줄이는 넓은 그물' }
+            { icon: '01', title: '표준', desc: '경보 23건 — 기본 임계값, 일상 점검용' },
+            { icon: '02', title: '정밀', desc: '경보 12건 — 오탐을 줄이고 확실한 건만' },
+            { icon: '03', title: '광역', desc: '경보 24건 — 놓침을 줄이는 넓은 그물' }
           ],
           lead: '6개 기관 52건 병합 분석에서 **23건**이 잡혔습니다.'
         },
@@ -2138,9 +2165,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: '어떻게 되살렸나', title: '처리 유형은 세 갈래',
           tiers: [
-            { icon: '🗂', title: '복원', desc: '탈산·보강으로 원형 회복 — 22건' },
-            { icon: '🖨', title: '복제', desc: '원본 대신 남길 사본 제작' },
-            { icon: '🎞', title: '디지털화', desc: '필름·LP 스캔과 오디오 복원' }
+            { icon: '01', title: '복원', desc: '탈산·보강으로 원형 회복 — 22건' },
+            { icon: '02', title: '복제', desc: '원본 대신 남길 사본 제작' },
+            { icon: '03', title: '디지털화', desc: '필름·LP 스캔과 오디오 복원' }
           ],
           lead: '복원·복제가 **15건**, 나머지는 보존처리·디지털화·응급복구입니다.'
         },
@@ -2193,9 +2220,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         '지금 우리가 보는 이 장면은',
         '미 육군 통신대가 찍은 필름 한 캔에서 나왔습니다.',
         '',
-        '🎞 원판번호 111-ADC-5280',
-        '📷 창가에 몸을 걸친 사람들',
-        '🏙 광장을 메운 인파',
+        '원판번호 111-ADC-5280',
+        '창가에 몸을 걸친 사람들',
+        '광장을 메운 인파',
         '',
         '한 캔 안에 하루가 통째로 들어 있습니다.',
         '',
@@ -2214,7 +2241,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         '',
         '이 필름, 본 적 있으세요?',
         '1945년 개성, 손수 그린 태극기를 단 트럭.',
-        '미 육군 필름 한 캔에서 방금 꺼냈습니다. 🎞',
+        '미 육군 필름 한 캔에서 방금 꺼냈습니다. ',
         '',
         '─── 첫 댓글 확장 해시태그 ───',
         '',
@@ -2286,9 +2313,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: '발굴의 3단계', title: '0건도 정보입니다',
           tiers: [
-            { icon: '🟢', title: '완전 공개', desc: '원문·고해상도까지 열람 가능. 카드에 바로 쓸 수 있다.' },
-            { icon: '🟡', title: '카탈로그만', desc: '메타데이터만 공개. 제목·생산일자는 인용 가능, 이미지는 불가.' },
-            { icon: '🔴', title: '미공개', desc: '검색 0건 ≠ 부재. 소장처 문의 대상으로 기록해 둔다.' }
+            { icon: '01', title: '완전 공개', desc: '원문·고해상도까지 열람 가능. 카드에 바로 쓸 수 있다.' },
+            { icon: '02', title: '카탈로그만', desc: '메타데이터만 공개. 제목·생산일자는 인용 가능, 이미지는 불가.' },
+            { icon: '03', title: '미공개', desc: '검색 0건 ≠ 부재. 소장처 문의 대상으로 기록해 둔다.' }
           ],
           lead: '검색 결과의 **공개 상태**를 먼저 판정하면 헛수고가 줄어든다.'
         },
@@ -2378,9 +2405,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: '세 갈래 실습', title: '손으로 해 보는 세 가지',
           tiers: [
-            { icon: '🧭', title: '찾기', desc: '질문 한 줄로 기록 검색' },
-            { icon: '📊', title: '세기', desc: '엑셀 그대로 R1~R13' },
-            { icon: '🔒', title: '가리기', desc: '0바이트 마스킹·복원' }
+            { icon: '01', title: '찾기', desc: '질문 한 줄로 기록 검색' },
+            { icon: '02', title: '세기', desc: '엑셀 그대로 R1~R13' },
+            { icon: '03', title: '가리기', desc: '0바이트 마스킹·복원' }
           ],
           lead: '모두 브라우저에서, 설치 없이 1분 안에.'
         },
@@ -2449,9 +2476,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: '비워 둔 이유', title: '억지로 채우지 않습니다',
           tiers: [
-            { icon: '🕳', title: '근거 부족', desc: '118자리 — 코퍼스 교차 0건' },
-            { icon: '👤', title: '인명·지명', desc: '84자리 — 동명이인 위험' },
-            { icon: '✍️', title: '초서·한글', desc: '63자리 — 판독 자체가 난제' }
+            { icon: '01', title: '근거 부족', desc: '118자리 — 코퍼스 교차 0건' },
+            { icon: '02', title: '인명·지명', desc: '84자리 — 동명이인 위험' },
+            { icon: '03', title: '초서·한글', desc: '63자리 — 판독 자체가 난제' }
           ],
           lead: '미해결 **45건 393자리**는 이유까지 공개합니다.'
         },
@@ -2548,9 +2575,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: '쓰는 순서', title: '세 도구를 잇는 법',
           tiers: [
-            { icon: '🔎', title: '찾기', desc: 'KAM — 43채널 동시 검색' },
-            { icon: '📖', title: '읽기', desc: 'AT — 원문·전시 해설' },
-            { icon: '⚖️', title: '판단', desc: 'BM — 보존기간·기준표' }
+            { icon: '01', title: '찾기', desc: 'KAM — 43채널 동시 검색' },
+            { icon: '02', title: '읽기', desc: 'AT — 원문·전시 해설' },
+            { icon: '03', title: '판단', desc: 'BM — 보존기간·기준표' }
           ],
           lead: '한 대화 안에서 **세 번** 도구를 부르면 끝납니다.'
         },
@@ -2690,9 +2717,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: 'Three sensitivity levels', title: 'Same data, a different lens',
           tiers: [
-            { icon: '🟢', title: 'Standard', desc: '23 alerts — default thresholds, for the daily check' },
-            { icon: '🟡', title: 'Precise', desc: '12 alerts — fewer false positives, only solid hits' },
-            { icon: '🔴', title: 'Wide', desc: '24 alerts — a broader net that misses less' }
+            { icon: '01', title: 'Standard', desc: '23 alerts — default thresholds, for the daily check' },
+            { icon: '02', title: 'Precise', desc: '12 alerts — fewer false positives, only solid hits' },
+            { icon: '03', title: 'Wide', desc: '24 alerts — a broader net that misses less' }
           ],
           lead: 'Merging 52 files from 6 agencies surfaced **23** alerts.'
         },
@@ -2788,9 +2815,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: 'How they were saved', title: 'Three kinds of treatment',
           tiers: [
-            { icon: '🗂', title: 'Restore', desc: 'deacidify and reinforce — 22 cases' },
-            { icon: '🖨', title: 'Replicate', desc: 'make a copy to keep in place of the original' },
-            { icon: '🎞', title: 'Digitise', desc: 'scan film and LPs, restore audio' }
+            { icon: '01', title: 'Restore', desc: 'deacidify and reinforce — 22 cases' },
+            { icon: '02', title: 'Replicate', desc: 'make a copy to keep in place of the original' },
+            { icon: '03', title: 'Digitise', desc: 'scan film and LPs, restore audio' }
           ],
           lead: 'Restore and replicate cover **15 cases**; the rest is conservation, digitisation and emergency rescue.'
         },
@@ -2832,9 +2859,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         'What we are looking at came out of a single can',
         'of film shot by a US Army Signal Corps crew.',
         '',
-        '🎞 Reel 111-ADC-5280',
-        '📷 People leaning out of windows',
-        '🏙 A crowd filling the square',
+        'Reel 111-ADC-5280',
+        'People leaning out of windows',
+        'A crowd filling the square',
         '',
         'A whole day is inside one can.',
         '',
@@ -2853,7 +2880,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         '',
         'Have you ever seen this film?',
         'Kaesong, 1945 — a truck with a hand-painted flag.',
-        'Just pulled from one can of US Army film. 🎞',
+        'Just pulled from one can of US Army film. ',
         '',
         '─── FIRST-COMMENT HASHTAGS ───',
         '',
@@ -2921,9 +2948,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: 'Three tiers of discovery', title: 'Zero hits is information too',
           tiers: [
-            { icon: '🟢', title: 'Fully open', desc: 'Original and high resolution available; usable on a card right away.' },
-            { icon: '🟡', title: 'Catalogue only', desc: 'Metadata only: title and date citable, images not.' },
-            { icon: '🔴', title: 'Closed', desc: 'Zero hits ≠ absent. Log it for an inquiry to the holding institution.' }
+            { icon: '01', title: 'Fully open', desc: 'Original and high resolution available; usable on a card right away.' },
+            { icon: '02', title: 'Catalogue only', desc: 'Metadata only: title and date citable, images not.' },
+            { icon: '03', title: 'Closed', desc: 'Zero hits ≠ absent. Log it for an inquiry to the holding institution.' }
           ],
           lead: 'Judging the **access status** first removes most of the wasted work.'
         },
@@ -3004,9 +3031,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: 'Three hands-on tracks', title: 'Three things you do yourself',
           tiers: [
-            { icon: '🧭', title: 'Find', desc: 'search records with one question' },
-            { icon: '📊', title: 'Count', desc: 'R1–R13 straight on the Excel' },
-            { icon: '🔒', title: 'Mask', desc: 'zero-byte masking and restore' }
+            { icon: '01', title: 'Find', desc: 'search records with one question' },
+            { icon: '02', title: 'Count', desc: 'R1–R13 straight on the Excel' },
+            { icon: '03', title: 'Mask', desc: 'zero-byte masking and restore' }
           ],
           lead: 'All in the browser, no install, under a minute.'
         },
@@ -3066,9 +3093,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: 'Why we leave them open', title: 'We do not force a fill',
           tiers: [
-            { icon: '🕳', title: 'Thin evidence', desc: '118 slots — no cross-match in the corpus' },
-            { icon: '👤', title: 'Names and places', desc: '84 slots — namesake risk' },
-            { icon: '✍️', title: 'Cursive and Hangul', desc: '63 slots — the reading itself is hard' }
+            { icon: '01', title: 'Thin evidence', desc: '118 slots — no cross-match in the corpus' },
+            { icon: '02', title: 'Names and places', desc: '84 slots — namesake risk' },
+            { icon: '03', title: 'Cursive and Hangul', desc: '63 slots — the reading itself is hard' }
           ],
           lead: 'The **45 unresolved cases, 393 slots** come with their reasons.'
         },
@@ -3156,9 +3183,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         {
           layout: 'tiers', kicker: 'In what order', title: 'How the three connect',
           tiers: [
-            { icon: '🔎', title: 'Find', desc: 'KAM — 43 channels at once' },
-            { icon: '📖', title: 'Read', desc: 'AT — originals and exhibition notes' },
-            { icon: '⚖️', title: 'Judge', desc: 'BM — retention and schedules' }
+            { icon: '01', title: 'Find', desc: 'KAM — 43 channels at once' },
+            { icon: '02', title: 'Read', desc: 'AT — originals and exhibition notes' },
+            { icon: '03', title: 'Judge', desc: 'BM — retention and schedules' }
           ],
           lead: 'Three tool calls inside **one conversation**.'
         },
@@ -3393,12 +3420,12 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       note6: 'SNS 캡션 · 해시태그 · 기획안 .doc',
       note7: '3채널 원고 — 인스타 · 링크드인 · 블로그', note8: '발행 일정 .ics — RFC 5545 · 알림 포함',
       presetAria: '프로젝트 프리셋',
-      themeTitle: '🎨 1클릭 브랜드 컬러·톤 프리셋',
+      themeTitle: '1클릭 브랜드 컬러·톤 프리셋',
       themeSub: '팔레트를 바꾸면 이 페이지의 모든 슬라이드·PNG·WCAG 명도 대비 진단이 즉시 따라갑니다.',
       themeAria: '브랜드 컬러·톤 프리셋',
       toastTheme: '테마 적용 — {name} · 전체 슬라이드 팔레트 전환',
-      xpCsv: '📥 전체 슬라이드 문구·캡션 CSV (UTF-8 BOM)',
-      xpCsvNote: '📥 <b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.',
+      xpCsv: '전체 슬라이드 문구·캡션 CSV (UTF-8 BOM)',
+      xpCsvNote: '<b>CSV</b>는 표지부터 마무리까지 <b>카드 번호·레이아웃·제목·본문·출처</b>에 게시용 카드 캡션·해시태그·전체 게시 캡션을 더해 <b>UTF-8 BOM</b>(엑셀 한글 안 깨짐)으로 이 브라우저에서 만듭니다 — 외부 전송 0건.',
       toastCsv: 'CSV 내려받기 — {name} · {n}행',
       xpCsvDone: '문구·캡션 CSV 저장 완료 — {name} · {n}행',
       langAria: '카드 문구 언어',
@@ -3414,8 +3441,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       warnTitle: '{i}번 카드 제목 {n}줄 — 2줄 초과',
       warnCredit: '{i}번 카드 이미지에 출처(credit)가 없습니다',
       warnKinds: '아키타입 {n}종 — 3종 이상 섞어야 스와이프가 살아납니다',
-      okBudget: '✓ 스펙 규칙 통과 — 실제 줄바꿈·대비는 아래 진단에서 확인하세요',
-      diagTitle: '🔍 가독성 · 여백 · 대비 자동 진단',
+      okBudget: '스펙 규칙 통과 — 실제 줄바꿈·대비는 아래 진단에서 확인하세요',
+      diagTitle: '가독성 · 여백 · 대비 자동 진단',
       diagGuideOn: '안전영역 숨기기', diagGuideOff: '안전영역 겹쳐 보기',
       diagNote: 'WCAG 2.1 AA · 본문 4.5:1 / 대형 3:1',
       dgTitle: '제목', dgDensity: '본문 밀도', dgContrast: '명도 대비', dgSafe: '안전여백',
@@ -3441,9 +3468,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       srcCard: '[카드 {i}]', srcCredit: '  표기: ', srcNone: '출처 표기 없음', srcImg: '  이미지: ', srcDetail: '── 원출처 상세 ──',
       metaJson: '{lines}줄 · {chars}자 · schema/carousel.schema.json',
       metaCap: '{lines}줄 · 인스타 본문 + 릴스 + 해시태그', metaSrc: '{lines}줄 · 카드별 표기 + 원출처',
-      xpTitle: '📦 풀패키지 내보내기 — PNG + 캡션 + 기획안 + 일정', xpBadge: 'LOCAL · 외부 전송 0',
+      xpTitle: '풀패키지 내보내기 — PNG + 캡션 + 기획안 + 일정', xpBadge: 'LOCAL · 외부 전송 0',
       xpCount: '{n}장 · 1080×1080',
-      xpFull: '📦 풀패키지 .zip — PNG·기획안·캡션·3채널·일정 전부',
+      xpFull: '풀패키지 .zip — PNG·기획안·캡션·3채널·일정 전부',
       xpFullDone: '풀패키지 저장 완료 — PNG {n}장 · 파일 {files}개',
       xpFullLog: '풀패키지: png/ {n} · plan/ .doc · copy/ 4 + caption·sources·csv · schedule/ .ics · carousel.json · README.txt',
       xpmPng: 'PNG {n}장',
@@ -3451,7 +3478,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       xpInc: 'carousel.json · caption.txt · sources.txt · copy.csv도 함께 담기 (간단 ZIP)',
       xpZip: 'ZIP 한 번에 받기', xpCur: '현재 카드 PNG', xpAll: '개별 PNG 모두',
       xpEmpty: '버튼을 누르면 표지부터 마무리 카드까지 1080×1080 PNG로 다시 그려 여기에 썸네일을 보여 줍니다. 이미지·폰트·문구는 이 브라우저 안에서만 처리되고 어디에도 전송되지 않습니다.',
-      xpNote: '📦 <b>풀패키지</b>는 한 번의 클릭으로 ① 1080×1080 PNG 전부 ② A4 기획안 <b>.doc</b> ③ 인스타·링크드인·스레드·블로그 원고 ④ 게시 캡션·출처·CSV ⑤ 발행 일정 <b>.ics</b> ⑥ 원본 <b>carousel.json</b> ⑦ README를 폴더로 나눠 담습니다. 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.',
+      xpNote: '<b>풀패키지</b>는 한 번의 클릭으로 ① 1080×1080 PNG 전부 ② A4 기획안 <b>.doc</b> ③ 인스타·링크드인·스레드·블로그 원고 ④ 게시 캡션·출처·CSV ⑤ 발행 일정 <b>.ics</b> ⑥ 원본 <b>carousel.json</b> ⑦ README를 폴더로 나눠 담습니다. 압축 없이 묶어 macOS·Windows·휴대폰에서 바로 열립니다.',
       xpIdle: '대기', xpRun: '렌더 {i}/{n}…', xpDone: '{n}장 완료 · {size}', xpWhere: '저장 위치: 다운로드 폴더',
       xpSave: '저장', xpSize: '{w}×{h} · {kb}KB', xpFail: '실패',
       xpBusy: '지금 렌더 중입니다 — 끝나면 다시 눌러 주세요',
@@ -3460,14 +3487,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       xpZipFail: 'ZIP을 만들지 못했습니다 — 개별 PNG로 받아 주세요',
       xpCanvasFail: '이 브라우저에서 캔버스 렌더가 막혔습니다 — Chrome·Edge 최신 버전에서 시도해 주세요',
       xpCurDone: '현재 카드 PNG 저장 — {name}',
-      postTitle: '📣 게시 세트 — SNS 캡션 · 해시태그 · 기획안', postBadge: 'LOCAL · 외부 전송 0',
-      capTitle: '📣 SNS 캡션 · 해시태그',
+      postTitle: '게시 세트 — SNS 캡션 · 해시태그 · 기획안', postBadge: 'LOCAL · 외부 전송 0',
+      capTitle: 'SNS 캡션 · 해시태그',
       capTabFull: '본문 + 태그', capTabBody: '본문', capTabTags: '해시태그',
       capCopy: '현재 보기 복사', capCopyBody: '본문만', capCopyTags: '태그만',
       capStat: '{n} / {max}자 · 태그 {tags}', capEmpty: '카드 문구를 채우면 캡션이 여기에 생성됩니다.',
       capNote: '인스타그램 본문 한도 <b>2,200자</b> 안에서, 지금 편집 중인 카드 문구로 훅·핵심 3~4개·출처를 다시 조립합니다. 해시태그는 프리셋 태그에서 <b>15개</b>를 골라 중복을 지웁니다.',
       postMeta: '{name} · {n}장 · {lang}',
-      chTitle: '📮 3채널 원고 자동 변환 — 인스타 · 링크드인 · 블로그', chBadge: 'LOCAL · 외부 전송 0B',
+      chTitle: '3채널 원고 자동 변환 — 인스타 · 링크드인 · 블로그', chBadge: 'LOCAL · 외부 전송 0B',
       chIgName: '인스타그램 캐러셀', chIgSub: '캡션 — 훅 · 핵심 4개 · 출처 · 태그 15 + 첫 댓글 태그 15',
       chLiName: '링크드인 · 스레드', chLiSub: '전문가 포스트 — 첫 두 줄 후킹 · 번호 목록 · 출처 · 태그 5',
       chLiTab: '링크드인 3,000자', chThTab: '스레드 500자',
@@ -3479,7 +3506,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       chIgStat: '{n} / 2,200자 · 태그 {tags}+{extra}', chLiStat: '{n} / 3,000자',
       chThStat: '{n} / 500자', chBlStat: '{n}자 · 소제목 {s}',
       chEmpty: '카드 문구를 채우면 세 채널 원고가 여기에 생성됩니다.',
-      icsTitle: '🗓 발행 일정 캘린더 (.ics)', icsBadge: 'RFC 5545 · CRLF · VALARM',
+      icsTitle: '발행 일정 캘린더 (.ics)', icsBadge: 'RFC 5545 · CRLF · VALARM',
       icsMeta: '{n}개 일정 · KST', icsDate: '발행 시작일', icsTime: '발행 시간 (KST)',
       icsCad: '발행 주기', icsCount: '시리즈 편수', icsAlarm: '알림',
       icsDl: '.ics 내려받기', icsCopy: '복사', icsPreview: '미리보기 — 캘린더에 그대로 들어가는 텍스트',
@@ -3487,7 +3514,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       icsNote: 'RFC 5545 표준 <b>.ics</b>를 UTF-8 · CRLF · 75옥텟 폴딩으로 만듭니다. 애플 캘린더·구글 캘린더·아웃룩에서 열면 편마다 일정과 알림이 등록되고, 다시 받아도 UID가 같아 중복되지 않고 갱신됩니다. 일정은 <b>KST(UTC+9)</b> 기준입니다.',
       cdW1: '주 1회', cdW2: '주 2회', cdW3: '주 3회', cdBw: '격주 1회', cdD1: '매일',
       alBoth: '게시 30분 전 + 하루 전 검수', alPub: '게시 30분 전', alNone: '알림 없음',
-      docTitle: '📑 카드뉴스 제작·게시 기획안 (.doc)', docBadge: 'A4 · 공문서형',
+      docTitle: '카드뉴스 제작·게시 기획안 (.doc)', docBadge: 'A4 · 공문서형',
       docL1: '<b>개요</b> — 콘텐츠명·채널·타깃·게시 예정·카드 수',
       docL2: '<b>슬라이드 문구 표</b> — 표지부터 마무리까지 연번·구성·제목·본문·출처',
       docL3: '<b>게시 캡션 · 해시태그</b> — 그대로 붙여 넣을 본문',
@@ -3510,12 +3537,12 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       note6: 'Caption · hashtags · plan .doc',
       note7: '3-channel copy — Instagram · LinkedIn · blog', note8: 'Publishing .ics — RFC 5545 with reminders',
       presetAria: 'Project presets',
-      themeTitle: '🎨 One-click brand colour & tone presets',
+      themeTitle: 'One-click brand colour & tone presets',
       themeSub: 'Switch the palette and every slide, PNG and the WCAG contrast audit follow instantly.',
       themeAria: 'Brand colour and tone presets',
       toastTheme: 'Theme applied — {name} · every slide re-paletted',
-      xpCsv: '📥 Slide copy & caption CSV (UTF-8 BOM)',
-      xpCsvNote: '📥 The <b>CSV</b> lists <b>card no. · layout · title · body · credit</b> plus the post caption line, hashtags and the full caption, built in this browser as <b>UTF-8 with BOM</b> (opens in Excel without broken Hangul) — nothing uploaded.',
+      xpCsv: 'Slide copy & caption CSV (UTF-8 BOM)',
+      xpCsvNote: 'The <b>CSV</b> lists <b>card no. · layout · title · body · credit</b> plus the post caption line, hashtags and the full caption, built in this browser as <b>UTF-8 with BOM</b> (opens in Excel without broken Hangul) — nothing uploaded.',
       toastCsv: 'CSV downloaded — {name} · {n} rows',
       xpCsvDone: 'Copy & caption CSV saved — {name} · {n} rows',
       langAria: 'Card copy language',
@@ -3531,8 +3558,8 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       warnTitle: 'Card {i}: title is {n} lines — over 2',
       warnCredit: 'Card {i}: image has no credit line',
       warnKinds: '{n} archetypes — mix at least 3 to keep the swipes alive',
-      okBudget: "✓ Passes the spec checks — see the audit below for wrap and contrast",
-      diagTitle: '🔍 Legibility · margins · contrast audit',
+      okBudget: "Passes the spec checks — see the audit below for wrap and contrast",
+      diagTitle: 'Legibility · margins · contrast audit',
       diagGuideOn: 'Hide safe area', diagGuideOff: 'Show safe area overlay',
       diagNote: 'WCAG 2.1 AA · body 4.5:1 / large 3:1',
       dgTitle: 'Title', dgDensity: 'Text density', dgContrast: 'Contrast', dgSafe: 'Safe margin',
@@ -3558,9 +3585,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       srcCard: '[Card {i}]', srcCredit: '  Credit: ', srcNone: 'no credit line', srcImg: '  Image: ', srcDetail: '── Source detail ──',
       metaJson: '{lines} lines · {chars} chars · schema/carousel.schema.json',
       metaCap: '{lines} lines · main caption + reels + hashtags', metaSrc: '{lines} lines · per-card credits + sources',
-      xpTitle: '📦 Full package — PNG + captions + plan + schedule', xpBadge: 'LOCAL · nothing uploaded',
+      xpTitle: 'Full package — PNG + captions + plan + schedule', xpBadge: 'LOCAL · nothing uploaded',
       xpCount: '{n} cards · 1080×1080',
-      xpFull: '📦 Full-package .zip — PNG, plan, caption, 3 channels, schedule',
+      xpFull: 'Full-package .zip — PNG, plan, caption, 3 channels, schedule',
       xpFullDone: 'Full package saved — {n} PNGs · {files} files',
       xpFullLog: 'Full package: png/ {n} · plan/ .doc · copy/ 4 + caption·sources·csv · schedule/ .ics · carousel.json · README.txt',
       xpmPng: '{n} PNGs',
@@ -3568,7 +3595,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       xpInc: 'Also include carousel.json · caption.txt · sources.txt · copy.csv (simple ZIP)',
       xpZip: 'Download all as ZIP', xpCur: 'Current card PNG', xpAll: 'Every PNG separately',
       xpEmpty: 'Press a button to redraw every card — cover to closing — on a 1080×1080 canvas. Thumbnails appear here. Images, fonts and copy stay in this browser; nothing is uploaded.',
-      xpNote: '📦 The <b>full package</b> builds everything in one click: ① every 1080×1080 PNG ② the A4 plan <b>.doc</b> ③ Instagram · LinkedIn · Threads · blog copy ④ caption, credits and CSV ⑤ the publishing <b>.ics</b> ⑥ the source <b>carousel.json</b> ⑦ a README — sorted into folders. Stored uncompressed; opens on macOS, Windows and phones.',
+      xpNote: 'The <b>full package</b> builds everything in one click: ① every 1080×1080 PNG ② the A4 plan <b>.doc</b> ③ Instagram · LinkedIn · Threads · blog copy ④ caption, credits and CSV ⑤ the publishing <b>.ics</b> ⑥ the source <b>carousel.json</b> ⑦ a README — sorted into folders. Stored uncompressed; opens on macOS, Windows and phones.',
       xpIdle: 'idle', xpRun: 'rendering {i}/{n}…', xpDone: '{n} slides · {size}', xpWhere: 'Saved to your Downloads folder',
       xpSave: 'Save', xpSize: '{w}×{h} · {kb}KB', xpFail: 'failed',
       xpBusy: 'Already rendering — try again when it finishes',
@@ -3577,14 +3604,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       xpZipFail: 'Could not build the ZIP — download the PNGs individually',
       xpCanvasFail: 'Canvas rendering is blocked in this browser — try the latest Chrome or Edge',
       xpCurDone: 'Current card PNG saved — {name}',
-      postTitle: '📣 Publishing set — caption · hashtags · plan', postBadge: 'LOCAL · nothing uploaded',
-      capTitle: '📣 Instagram caption · hashtags',
+      postTitle: 'Publishing set — caption · hashtags · plan', postBadge: 'LOCAL · nothing uploaded',
+      capTitle: 'Instagram caption · hashtags',
       capTabFull: 'Caption + tags', capTabBody: 'Caption', capTabTags: 'Hashtags',
       capCopy: 'Copy this view', capCopyBody: 'Caption only', capCopyTags: 'Tags only',
       capStat: '{n} / {max} chars · {tags} tags', capEmpty: 'Fill in the card copy and the caption appears here.',
       capNote: 'Rebuilt from the cards you are editing, kept inside Instagram’s <b>2,200-character</b> limit: hook, 3–4 key points, credit. Hashtags come from the preset tags — <b>15</b>, de-duplicated.',
       postMeta: '{name} · {n} cards · {lang}',
-      chTitle: '📮 Three-channel copy — Instagram · LinkedIn · blog', chBadge: 'LOCAL · 0B uploaded',
+      chTitle: 'Three-channel copy — Instagram · LinkedIn · blog', chBadge: 'LOCAL · 0B uploaded',
       chIgName: 'Instagram carousel', chIgSub: 'Caption — hook, 4 key points, credit, 15 tags + 15 first-comment tags',
       chLiName: 'LinkedIn · Threads', chLiSub: 'Expert post — two-line hook, numbered points, credit, 5 tags',
       chLiTab: 'LinkedIn 3,000', chThTab: 'Threads 500',
@@ -3596,7 +3623,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       chIgStat: '{n} / 2,200 chars · {tags}+{extra} tags', chLiStat: '{n} / 3,000 chars',
       chThStat: '{n} / 500 chars', chBlStat: '{n} chars · {s} sections',
       chEmpty: 'Fill in the card copy and all three versions appear here.',
-      icsTitle: '🗓 Publishing calendar (.ics)', icsBadge: 'RFC 5545 · CRLF · VALARM',
+      icsTitle: 'Publishing calendar (.ics)', icsBadge: 'RFC 5545 · CRLF · VALARM',
       icsMeta: '{n} events · KST', icsDate: 'First publish date', icsTime: 'Publish time (KST)',
       icsCad: 'Cadence', icsCount: 'Episodes', icsAlarm: 'Reminders',
       icsDl: 'Download the .ics', icsCopy: 'Copy', icsPreview: 'Preview — the text that goes into the calendar',
@@ -3604,7 +3631,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       icsNote: 'Built as a standard RFC 5545 <b>.ics</b> in UTF-8 with CRLF line endings and 75-octet folding. Apple Calendar, Google Calendar and Outlook register an event and its reminders per episode, and a re-download updates the same UID instead of duplicating it. Times are <b>KST (UTC+9)</b>.',
       cdW1: 'Weekly', cdW2: 'Twice a week', cdW3: 'Three a week', cdBw: 'Every other week', cdD1: 'Daily',
       alBoth: '30 min before + D-1 review', alPub: '30 min before', alNone: 'No reminders',
-      docTitle: '📑 Production & publishing plan (.doc)', docBadge: 'A4 · official form',
+      docTitle: 'Production & publishing plan (.doc)', docBadge: 'A4 · official form',
       docL1: '<b>Overview</b> — title, channel, audience, publish date, card count',
       docL2: '<b>Slide copy table</b> — number, layout, title, body and credit, cover to close',
       docL3: '<b>Caption & hashtags</b> — ready to paste',
@@ -4016,14 +4043,14 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   var ROWS = {
     events: { max: 5, cols: [{ c: 'year', ph: '연도/단계', cls: 'w' }, { c: 'text', ph: '무슨 일이 있었나' }] },
     items: { max: 4, cols: [{ c: 'no', ph: '식별번호', cls: 'w' }, { c: 'title', ph: '제목' }, { c: 'sub', ph: '부제' }, { c: 'badge', type: 'select', opts: [['', '—'], ['open', '공개'], ['half', '부분'], ['lock', '비공개']] }] },
-    tiers: { max: 3, cols: [{ c: 'icon', ph: '🟢', cls: 'xs' }, { c: 'title', ph: '제목' }, { c: 'desc', ph: '설명' }] },
+    tiers: { max: 3, cols: [{ c: 'icon', ph: '', cls: 'xs' }, { c: 'title', ph: '제목' }, { c: 'desc', ph: '설명' }] },
     cards: { max: 4, cols: [{ c: 'no', ph: 'ID-001', cls: 'w' }, { c: 'title', ph: '제목' }, { c: 'desc', ph: '부가 정보' }] }
   };
 
   var BLANK = {
     events: function () { return { year: '', text: '' }; },
     items: function () { return { no: '', title: '', sub: '' }; },
-    tiers: function () { return { icon: '', title: '', desc: '' }; },
+    tiers: function () { return { icon: '01', title: '', desc: '' }; },
     cards: function () { return { no: '', title: '', desc: '' }; }
   };
 
@@ -4099,7 +4126,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
             '" data-c="' + c.c + '" value="' + esc(it[c.c] == null ? '' : it[c.c]) + '" placeholder="' + esc(c.ph || '') + '">';
         }
       });
-      h += '<button class="x" data-act="delrow" data-k="' + k + '" data-i="' + i + '" aria-label="' + t('delRow') + '">✕</button></div>';
+      h += '<button class="x" data-act="delrow" data-k="' + k + '" data-i="' + i + '" aria-label="' + t('delRow') + '"></button></div>';
     });
     if (arr.length < cfg.max) h += '<button class="radd" data-act="addrow" data-k="' + k + '">' + t('addRow') + '</button>';
     return h + '</div>';
@@ -4129,7 +4156,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         '<span class="t">' + esc(t2) + '</span>' +
         '<button class="mv" data-act="up" data-i="' + i + '" aria-label="' + t('up') + '">↑</button>' +
         '<button class="mv" data-act="down" data-i="' + i + '" aria-label="' + t('down') + '">↓</button>' +
-        '<button class="mv" data-act="del" data-i="' + i + '" aria-label="' + t('delCard') + '">✕</button>' +
+        '<button class="mv" data-act="del" data-i="' + i + '" aria-label="' + t('delCard') + '"></button>' +
         '</div>';
     }).join('');
   }
@@ -4532,7 +4559,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       return '<button class="dc ' + lv + (i === state.sel ? ' on' : '') + '" data-i="' + i + '" ' +
         'aria-label="' + esc(t('deckAria', { i: i + 1, lv: lvName(lv) })) + '" title="' +
         esc(t('deckTitle', { i: i + 1, lv: lvName(lv) })) + '">' + pad(i + 1) +
-        '<span class="mk">' + (lv === 'ok' ? '✓' : lv === 'warn' ? '!' : '✕') + '</span></button>';
+        '<span class="mk">' + (lv === 'ok' ? '' : lv === 'warn' ? '!' : '') + '</span></button>';
     }).join('');
   }
 
@@ -4804,6 +4831,36 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     return lead || ttl;
   }
 
+  function syncGalHandoff() {
+    var hand = document.getElementById('galHand');
+    if (!hand) return;
+    var p = presetCopy(state.key) || {};
+    var s = (p.slides || [])[0] || {};
+    var q = String(s.kicker || p.name || '').replace(/\s+/g, ' ').trim();
+    var qEl = document.getElementById('galHandQ');
+    if (qEl) qEl.textContent = q ? '“' + q + '”' : '—';
+    var sfx = (LANG === 'en' ? '&lang=en' : '');
+    var K = document.getElementById('galHandK');
+    if (K) K.textContent = LANG === 'en' ? 'Continue with this topic' : '이 주제로 이어서';
+    var LB = { galHandLaw: LANG === 'en' ? 'Law & statute chatbot ↗' : '법령·조문 챗봇 ↗',
+               galHandNara: LANG === 'en' ? 'NARA case search ↗' : 'NARA 사례 검색 ↗',
+               galHandBm: LANG === 'en' ? 'Retention check ↗' : '보존기간 판정 ↗' };
+    Object.keys(LB).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = LB[id];
+    });
+    var base = {
+      galHandLaw: 'https://archives-law-chatbot.onrender.com/',
+      galHandNara: 'https://nara-ai-project.archives.ai.kr/',
+      galHandBm: 'https://archive-bm-tools-web.archives.ai.kr/promo/'
+    };
+    Object.keys(base).forEach(function (id) {
+      var a = document.getElementById(id);
+      if (!a) return;
+      a.setAttribute('href', q ? base[id] + '?q=' + encodeURIComponent(q) + sfx : base[id]);
+    });
+  }
+
   function renderGallery() {
     if (!galleryRow) return;
     var total = 0, kindSet = {};
@@ -4832,6 +4889,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
         ? '<b>7 sets · ' + total + ' cards · ' + Object.keys(kindSet).length + ' archetypes</b> — every cover is a 1080×1080 render from this builder, scaled down. Load one, check the copy and credits, then make it yours.'
         : '<b>7세트 · ' + total + '장 · 아키타입 ' + Object.keys(kindSet).length + '종</b> — 표지는 모두 이 페이지의 빌더가 그린 1080×1080 카드를 그대로 줄인 것입니다. 불러온 뒤 문구·수치·출처를 확인하고 고쳐 쓰세요.';
     }
+    syncGalHandoff();
   }
 
   if (galleryRow) galleryRow.addEventListener('click', function (e) {
@@ -4851,6 +4909,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     if (!src) return;
     var p = presetCopy(key);
     state.key = key;
+    try { syncGalHandoff(); } catch (e) {}
     state.slides = JSON.parse(JSON.stringify(p.slides));
     state.brand = p.brand;
     state.title = p.title;
@@ -4964,9 +5023,9 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
       if (k === 'items') { if (!s.items || !s.items.length) s.items = [{ no: 'ID-001', title: '제목', sub: '부제' }]; return; }
       if (k === 'tiers') {
         if (!s.tiers || s.tiers.length !== 3) s.tiers = [
-          { icon: '🟢', title: '1단계', desc: '설명' },
-          { icon: '🟡', title: '2단계', desc: '설명' },
-          { icon: '🔴', title: '3단계', desc: '설명' }
+          { icon: '01', title: '1단계', desc: '설명' },
+          { icon: '02', title: '2단계', desc: '설명' },
+          { icon: '03', title: '3단계', desc: '설명' }
         ];
         return;
       }
@@ -5109,7 +5168,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     say(t('toastDownload', { name: name }));
   });
 
-  /* ═══════════════ 📣 SNS 캡션 · 해시태그 자동 생성 ═══════════════ */
+  /* ═══════════════ SNS 캡션 · 해시태그 자동 생성 ═══════════════ */
   var capOut = $('capOut'), capStat = $('capStat'), postMeta = $('postMeta'), docInfoBox = $('docInfo');
   var CAPV = 'full';
   var TAG_FALLBACK = {
@@ -5236,7 +5295,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     if ($('capCopyTags')) $('capCopyTags').addEventListener('click', function () { copyText(postText().tags); });
   }
 
-  /* ═══════════════ 📑 카드뉴스 제작·게시 기획안 (.doc) ═══════════════ */
+  /* ═══════════════ 카드뉴스 제작·게시 기획안 (.doc) ═══════════════ */
   var DOC = {
     ko: {
       kind: '[별첨]', title: '카드뉴스 제작·게시 기획안', sub: '인스타그램 캐러셀 · 내부 검토·결재용',
@@ -6466,7 +6525,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
     say(t('toastTheme', { name: themeCopy(k).name }));
   });
 
-  /* ═══════════════ 📮 3채널 원고 변환 — 인스타 · 링크드인/스레드 · 블로그 ═══════════════ */
+  /* ═══════════════ 3채널 원고 변환 — 인스타 · 링크드인/스레드 · 블로그 ═══════════════ */
   var CHAN_VIEW = 'li';
   var CHAN_OUT = { ig: '', li: '', th: '', bl: '' };
 
@@ -6730,7 +6789,7 @@ curl -LO https://github.com/changgi/insta-carousel-skill/raw/main/insta-carousel
   if ($('blDl')) $('blDl').addEventListener('click', function () { chanDownload('blog'); });
   if ($('chanDlAll')) $('chanDlAll').addEventListener('click', function () { chanDownload('all'); });
 
-  /* ═══════════════ 🗓 발행 일정 .ics — RFC 5545 ═══════════════ */
+  /* ═══════════════ 발행 일정 .ics — RFC 5545 ═══════════════ */
   var ICS_CAD = {
     w1: { gaps: [7] }, w2: { gaps: [3, 4] }, w3: { gaps: [2, 2, 3] }, bw: { gaps: [14] }, d1: { gaps: [1] }
   };
