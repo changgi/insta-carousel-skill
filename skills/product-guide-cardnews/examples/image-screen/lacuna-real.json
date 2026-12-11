@@ -1,0 +1,32 @@
+{
+  "url": "https://archive-tools-web.archives.ai.kr/presentation/studio.html?id=EP.145%231",
+  "viewport": [
+    390,
+    844
+  ],
+  "image_px": [
+    652,
+    1553
+  ],
+  "crop": true,
+  "anchors": {
+    "lac": [
+      0.0,
+      0.1262,
+      1.0,
+      0.6705
+    ],
+    "warn": [
+      0.0,
+      0.8211,
+      1.0,
+      0.0777
+    ],
+    "cand": [
+      0.0429,
+      0.2294,
+      0.9141,
+      0.0438
+    ]
+  }
+}

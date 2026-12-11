@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "product-guide-cardnews deck",
+  "type": "object",
+  "required": ["slides"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "lang": { "type": "string", "enum": ["ko", "en"] },
+        "source": { "type": "string" },
+        "link": { "type": "string" },
+        "credit": { "type": "string" }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "brand_deep": { "type": "string" },
+        "cover_bg": { "type": "string" },
+        "body_bg": { "type": "string" },
+        "on_brand": { "type": "string" },
+        "callout": { "type": "string" },
+        "icon": { "type": "string", "maxLength": 4 },
+        "series": { "type": "string" },
+        "font_ko": { "type": "string" },
+        "margin_x": { "type": "integer", "minimum": 24, "maximum": 200 },
+        "margin_top": { "type": "integer", "minimum": 24, "maximum": 200 },
+        "margin_bottom": { "type": "integer", "minimum": 24, "maximum": 200 }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "properties": {
+        "hook": { "type": "string", "maxLength": 60 },
+        "paragraphs": { "type": "array", "items": { "type": "string" }, "maxItems": 4 },
+        "bullets": { "type": "array", "items": { "type": "string" }, "maxItems": 5 },
+        "question": { "type": "string" },
+        "hashtags": { "type": "array", "items": { "type": "string", "pattern": "^#" }, "maxItems": 15 }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 10,
+      "items": { "$ref": "#/definitions/slide" }
+    }
+  },
+  "definitions": {
+    "callout": {
+      "type": "object",
+      "properties": {
+        "anchor": { "type": "string", "description": "UI 요소 이름 또는 이미지용 x,y,w,h(0~1)" },
+        "target": { "type": "string" },
+        "device": { "type": "string", "enum": ["a", "b"] },
+        "pad": { "type": "number", "minimum": 0, "maximum": 40 },
+        "radius": { "type": "number", "minimum": 0, "maximum": 80 }
+      },
+      "anyOf": [{ "required": ["anchor"] }, { "required": ["target"] }]
+    },
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["doc", "candidates", "chips", "note", "list", "button", "text", "hero", "spacer"]
+        },
+        "anchor": { "type": "string" }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["ui", "image"] },
+        "src": { "type": "string" },
+        "fit": { "type": "string", "enum": ["cover", "contain"] },
+        "label": { "type": "string" },
+        "statusbar": { "type": "boolean" },
+        "nav": {
+          "type": "object",
+          "properties": { "title": { "type": "string" }, "back": { "type": "boolean" } }
+        },
+        "blocks": { "type": "array", "items": { "$ref": "#/definitions/block" } },
+        "tabbar": { "type": "array", "items": { "type": "string" }, "maxItems": 5 },
+        "footnote": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "image" } } }, "then": { "required": ["src"] } },
+        { "if": { "properties": { "kind": { "const": "ui" } } }, "then": { "required": ["blocks"] } }
+      ]
+    },
+    "slide": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["cover", "split", "dual", "checklist", "text"] },
+        "outline": { "type": "string", "description": "'|' 로 줄을 나눈 아웃라인 시리즈" },
+        "title": { "type": "string" },
+        "eyebrow": { "type": "string" },
+        "foot": { "type": "string" },
+        "body": { "type": "array", "items": { "type": "string" }, "maxItems": 4 },
+        "top": { "type": "array", "items": { "type": "string" }, "maxItems": 2 },
+        "headline": { "type": "string" },
+        "intro": { "type": "array", "items": { "type": "string" }, "maxItems": 2 },
+        "items": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["title", "body"],
+            "properties": { "title": { "type": "string" }, "body": { "type": "string" } }
+          }
+        },
+        "screen": { "$ref": "#/definitions/screen" },
+        "screens": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/screen" } },
+        "callouts": { "type": "array", "maxItems": 2, "items": { "$ref": "#/definitions/callout" } },
+        "cta": {
+          "type": "object",
+          "properties": { "kicker": { "type": "string" }, "value": { "type": "string" } }
+        },
+        "footer": { "type": "boolean" },
+        "footer_series": { "type": "string" },
+        "footer_icon": { "type": "string" },
+        "arrow": { "type": "boolean" }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "cover" } } }, "then": { "required": ["outline", "title"] } },
+        { "if": { "properties": { "type": { "const": "split" } } }, "then": { "required": ["body", "screen"] } },
+        { "if": { "properties": { "type": { "const": "dual" } } }, "then": { "required": ["top", "screens"] } },
+        { "if": { "properties": { "type": { "const": "checklist" } } }, "then": { "required": ["items", "screen"] } },
+        { "if": { "properties": { "type": { "const": "text" } } }, "then": { "required": ["body"] } }
+      ]
+    }
+  }
+}

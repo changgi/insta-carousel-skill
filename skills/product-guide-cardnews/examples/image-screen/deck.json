@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "image-screen 예제 — 실제 화면 캡처 + 정규화 앵커",
+    "lang": "ko",
+    "source": "archive-tools studio.html 캡처 (390×844 @2x, #lacunaPane 크롭)",
+    "link": "https://archive-tools-web.archives.ai.kr/presentation/studio.html"
+  },
+  "theme": {
+    "brand": "#1D3FA8",
+    "cover_bg": "#FFFFFF",
+    "body_bg": "#1D3FA8",
+    "on_brand": "#FFFFFF",
+    "callout": "#8FBBFF",
+    "icon": "古",
+    "series": "New! On archive-tools"
+  },
+  "caption": {
+    "hook": "실제 화면을 그대로 담는 예제입니다.",
+    "paragraphs": ["capture_ui.py 로 화면과 앵커 좌표를 함께 뽑고, 그 좌표로 콜아웃을 그립니다."],
+    "hashtags": ["#archive_tools"]
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "outline": "New! On|archive-tools",
+      "title": "실제 화면\n그대로",
+      "foot": "capture_ui.py → deck.json → render → check"
+    },
+    {
+      "type": "split",
+      "body": [
+        "실제 서비스 화면은 **캡처와 앵커를 한 번에** 뽑습니다. 좌표를 손으로 적지 않습니다.",
+        "이 슬라이드의 콜아웃은 캡처 JSON의 정규화 좌표(0~1)로 그려졌고, 게이트가 다시 재어 확인했습니다."
+      ],
+      "screen": {
+        "kind": "image",
+        "src": "lacuna-real.png",
+        "fit": "cover",
+        "label": "실제 응답 · EP.145#1"
+      },
+      "callouts": [
+        { "anchor": "0.0,0.821,1.0,0.078", "pad": 9, "radius": 18 }
+      ]
+    },
+    {
+      "type": "text",
+      "headline": "좌표는 재고,\n그림은 맞춘다.",
+      "body": [
+        "capture_ui.py 가 돌려주는 `anchors` 값을 그대로 `callouts.anchor` 에 넣으면 됩니다.",
+        "콜아웃이 대상을 99% 이상 덮지 못하면 게이트가 FAIL을 냅니다."
+      ]
+    }
+  ]
+}

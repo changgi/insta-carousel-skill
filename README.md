@@ -187,6 +187,23 @@ python scripts/make_carousel.py template.html --outdir out --expect 8
 8·15 광복 81주년 시리즈 등 **캐러셀 12종·250+장** 제작으로 다듬어진 워크플로입니다.
 반복 결함(하단 텍스트 겹침·세로 넘침·부정확한 출처)의 해법이 스킬에 규칙으로 박제되어 있습니다.
 
+## 함께 쓰는 스킬 — product-guide-cardnews
+
+정사각 8~10장 캐러셀이 이 저장소의 `insta-carousel`이라면, **제품·기능·정책 안내**는
+`skills/product-guide-cardnews`가 맡습니다(4:5, 1080×1350).
+
+| | insta-carousel | product-guide-cardnews |
+|---|---|---|
+| 비율 | 1080×1080 | 1080×1350 (4:5) |
+| 주제 | 발굴·서사·홍보 | 제품 업데이트·사용법·정책 |
+| 화면 | 실물 이미지 중심 | **iPhone UI 목업 + 하이라이트 콜아웃** |
+| 검증 | `verify_output.py` (규격) | `check_guide_carousel.py` (R1~R8: 대비·안전영역·콜아웃 정합·푸터) |
+
+```bash
+cd skills/product-guide-cardnews
+bash harness/run.sh deck.json out      # 렌더 → 게이트 → 컨택트시트 → 캡션
+```
+
 ## License
 
 MIT — 단, 이 스킬로 만든 콘텐츠에 쓰는 **이미지의 라이선스는 별개**입니다.
