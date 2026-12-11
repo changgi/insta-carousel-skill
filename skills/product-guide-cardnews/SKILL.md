@@ -8,6 +8,10 @@ description: >
   "가이드 카드뉴스", "기능 소개 카드", "업데이트 안내 카드", "UI 목업 카드뉴스", "정책 안내 카드",
   "제품 사용법 카드", "앱 화면 설명 카드" 같은 요청이면 — 이름을 말하지 않아도 — 이 스킬을 쓴다.
   (TOP-N 순위 카운트다운은 `ranking-cardnews`, 정사각 인스타 캐러셀은 `insta-carousel`.)
+version: 1.0.0
+metadata:
+  author: ai-dev-toolkit
+  tags: [cardnews, instagram, product-guide, ui-mockup, "4:5", harness]
 ---
 
 # product-guide-cardnews — 가이드형 UI 목업 카드뉴스
@@ -20,6 +24,25 @@ description: >
 레이아웃별 규칙은 `references/layout-archetypes.md`, 캡션 구조는 `references/caption-playbook.md`에 있다.
 
 ---
+
+## Purpose
+
+제품의 **한 가지 변화**를 8장 카드로 설명하는 가이드형 덱을, 레퍼런스(Meta/Facebook 「New! On Facebook」
+13장)와 같은 조판 규칙으로 **다시 뽑기 위한 하네스**다. 표지(아웃라인 시리즈명) + 5종 본문 레이아웃
+(2분할 목업 · 좌우 2목업 · 체크리스트 · 에디토리얼 텍스트)을 `deck.json` 하나로 정의하고,
+실제 화면을 폰 목업에 넣어 PNG 1080×1350으로 렌더한 뒤 R1~R8 게이트로 검증한다.
+
+## Available Scripts
+
+| 스크립트 | 하는 일 | 주요 인자 |
+|---|---|---|
+| `scripts/render_guide_carousel.py` | deck.json → `deck.html` · `slides/*.png`(1080×1350) · 캡션 | `deck.json --outdir out --caption out/captions.md` |
+| `scripts/capture_ui.py` | 실제 화면을 폰 크기로 캡처 + 정규화 앵커 JSON | `--url --out --wait-for --anchor` |
+| `scripts/check_guide_carousel.py` | R1~R8 품질 게이트 → `gate_report.md/.json` · `contact_sheet.jpg` | `deck.json --outdir out --contact-sheet` |
+| `harness/run.sh` | 렌더→게이트→시트→캡션 한 줄 (자체 시험 `--self-test` 6케이스) | `<deck.json> <outdir>` |
+
+스크립트는 셸에서 직접 실행한다. `run_script()` 처럼 에이전트마다 이름이 다른 도구 호출 규약에
+기대지 않으므로 어느 환경에서도 같은 명령이 통한다.
 
 ## 0. 30초 사용법
 
@@ -214,3 +237,29 @@ python scripts/check_guide_carousel.py deck.json --outdir out --contact-sheet --
   Linux CI용이며, `/workspace/.libs/chromerun`이 없으면 자동으로 건너뛴다).
 - 한글 폰트가 없으면 렌더는 되지만 R5가 FAIL한다. `Noto Sans KR` 설치가 정답이다.
 - 파일 경로는 `pathlib`로만 다루고, 산출물 인코딩은 UTF-8(BOM 없음)이다.
+
+## 요구 사항 (Requirements)
+
+- Python 3.10 이상 + Pillow
+- `capture_ui.py`로 실제 화면을 찍을 때만 Chromium 계열 브라우저(Playwright)와 그 화면의 접속 권한이 필요하다
+- 한글 제목용 폰트(시스템 폰트 또는 동봉 폰트) — 없으면 두부(□)가 생긴다
+- 렌더(HTML→PNG)는 브라우저 엔진을 쓰므로 로컬에서 돈다. 외부 API 키는 쓰지 않는다
+
+## 한계 (Limitations)
+
+- **실제 화면**이 주인공이다. 캡처 권한이 없는 화면은 목업을 흉내 내야 하고, 그 순간 설득력이 떨어진다
+  (`references/layout-archetypes.md`의 목업 규칙을 따른다).
+- 브랜드 로고·제품 사진은 권리 문제가 있다. 레퍼런스의 로고는 형태만 참고하고 실제 게시에는 권리 확인.
+- R1~R8 게이트는 조판(넘침·겹침·안전영역·대비·앵커)을 본다. **문구의 사실 확인은 하지 않는다** —
+  수치·날짜·정책 문구는 사람이 원문과 대조한다.
+- 8장 구성이 기준이다. 5장 미만이면 서사 아크(무엇이 바뀌었나→어떻게 동작하나→나에게 무슨 일이→무엇을 하나)가 끊긴다.
+
+## 문제 해결 (Troubleshooting)
+
+| 오류 (Error) | 원인 (Cause) | 해결 (Solution) |
+|---|---|---|
+| `R3 콜아웃 FAIL` — 하이라이트가 화면 밖 | `--anchor`가 잡은 요소가 캡처 영역 밖이거나 좌표가 갱신되지 않음 | `x.json`의 정규화 앵커를 확인하고 deck.json의 콜아웃 좌표를 고친다 |
+| 캡처가 흰 화면·스피너 | `--wait-for` 문구가 실제로 나타나기 전에 찍음 | 실제로 늦게 뜨는 요소(예: 카드 목록)를 대기 조건으로 준다 |
+| 한글이 □로 보임 | 폰트 없음 | 동봉 폰트를 지정하거나 시스템 한글 폰트 설치 |
+| `gate_report.md`가 FAIL인데 이유가 한 줄 | 게이트가 결함을 잡았다는 뜻 — 정상 동작 (error handling) | 어느 R인지 확인하고 deck.json을 고친 뒤 `check_guide_carousel.py` 재실행 |
+| 렌더가 중간에 멈춤 | deck.json 스키마 위반(필수 키 누락·타입 불일치) | `schema/deck.schema.json`으로 검증한 뒤 재실행 |

@@ -8,6 +8,10 @@ description: >
   표지(콜라주+제목 하이라이트) → N위→1위 카운트다운 → 인스타 캡션(집계 기간·기준·출처·📷·✍️)
   까지 한 번에 렌더하고, 품질 게이트 9종(해상도·장수·대비·누끼·그림자·겹침·글리프·캡션·시트)을
   자동 검증한다.
+version: 1.0.0
+metadata:
+  author: ai-dev-toolkit
+  tags: [cardnews, instagram, ranking, "4:5", harness, korean, pillow]
 ---
 
 # TOP-N 랭킹 카드뉴스
@@ -18,6 +22,26 @@ description: >
 ```
 ranking.json  →  render  →  check(게이트 9종)  →  contact_sheet + caption
 ```
+
+## Purpose
+
+숫자 순위(TOP N)를 인스타·스레드용 4:5 카드 N+1장으로 **같은 품질로 다시 뽑기 위한 하네스**다.
+사람이 정하는 것은 **주제·순위·근거 수치·출처**뿐이고, 표지 콜라주·타이포·배경·그림자·캡션 서식·
+검증은 엔진이 결정론적으로 처리한다. 결과물은 카드 PNG 묶음과 판정 근거(`gate_report.json`),
+인스타 캡션(`caption.txt`)까지 한 번에 나온다.
+
+## Available Scripts
+
+| 스크립트 | 하는 일 | 주요 인자 |
+|---|---|---|
+| `scripts/run_harness.py` | 렌더 → 게이트 → 컨택트시트 → 캡션 → `HARNESS.md` 원샷 (실패하면 종료코드 1) | `--spec <ranking.json>` · `--out <폴더>` |
+| `scripts/render_ranking_carousel.py` | spec → 표지·순위 카드 PNG · `caption.txt` · `layout.json` | `--spec` · `--out` |
+| `scripts/check_ranking_carousel.py` | 품질 게이트 9종 판정 → `gate_report.json` · `GATE_REPORT.md` | `--dir <출력 폴더>` |
+| `scripts/make_contact_sheet.py` | 전 장을 한 장으로 붙인 `contact_sheet.jpg` | `--dir` |
+| `scripts/rc_core.py` | 폰트·배경·아트·그림자 코어 모듈 (직접 실행하지 않는다) | — |
+
+스크립트는 셸에서 `python3 scripts/...`로 직접 실행한다. `run_script()` 처럼 에이전트마다 이름이 다른
+도구 호출 규약에 기대지 않으므로, 어느 환경에서도 같은 명령이 통한다.
 
 ## 0. 입력을 먼저 고정한다 (여기서 틀리면 뒤가 전부 틀린다)
 
@@ -128,3 +152,28 @@ skills/ranking-cardnews/
 - `changgi/insta-carousel-skill` — 1080×1080 정사각 캐러셀(HTML·크롬 렌더) 스킬. 이 스킬은 그 변형이 아니라
   **4:5 랭킹 전용 엔진**이다. 사각 캐러셀과 섞지 말고, 순위/카운트다운이면 이쪽을 쓴다.
 - `changgi/ai-dev-toolkit` — `skills/ranking-cardnews/` 로 동일 사본이 들어간다(도구 모음 배포용).
+
+## 요구 사항 (Requirements)
+
+- Python 3.10 이상 + Pillow(9 이상) — 이미지 생성에 GPU·API 키·네트워크가 필요 없다
+- 한글 굵은 제목용 Pretendard Black/ExtraBold/Bold OTF — `assets/fonts/`에 동봉(OFL 1.1, 설치 불필요)
+- 실행 위치: `skills/ranking-cardnews` (스크립트·예제 경로가 이 폴더 기준 상대 경로다)
+- 순위 근거 수치·출처는 **사람이 확인해 `ranking.json`에 적는다** — 엔진은 수집하지 않는다
+
+## 한계 (Limitations)
+
+- 아이템 아트는 **절차 생성 그래픽(아이콘·카드)** 만 만든다. 실사 제품 사진이 필요하면 별도 소스와
+  권리 확인이 필요하다(`references/art-and-rights.md`).
+- N은 3~10 (인스타 캐러셀 최대 10장). 11장 이상은 두 덱으로 나눈다.
+- 글리프는 Pretendard 범위다. 희귀 한자·이모지는 두부(□)가 될 수 있어 게이트 G7이 잡는다.
+- 순위·집계 수치의 사실 확인과 인스타 업로드는 자동화하지 않는다.
+
+## 문제 해결 (Troubleshooting)
+
+| 오류 (Error) | 원인 (Cause) | 해결 (Solution) |
+|---|---|---|
+| `G3 대비 FAIL` | 배경이 밝거나 포인트 컬러가 밝아 흰 글자가 묻힘 | `theme.center_glow`·`vignette` 낮추기, 그림자 강화 후 재렌더 |
+| `G7 글리프 FAIL` | 폰트에 없는 문자(희귀 한자·이모지) | 문자를 바꾸거나 폰트를 추가 |
+| `G8 캡션 FAIL` | caption에 '미지정'이 남음, 해시태그 5개 미만 | period·basis·source·photo·author 채우기 |
+| `FileNotFoundError: Pretendard-Black.otf` | 실행 위치가 `skills/ranking-cardnews`가 아님 | 그 폴더에서 다시 실행 |
+| 원샷이 종료코드 1로 멈춤 (error handling) | 게이트가 결함을 잡았다는 뜻 — 정상 동작 | `gate_report.json`의 `gates[].detail`을 읽고 spec을 고친 뒤 재실행 |
