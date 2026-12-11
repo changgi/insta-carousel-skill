@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ranking-cardnews spec",
+  "type": "object",
+  "required": ["topic", "items"],
+  "properties": {
+    "title": {"type": "string", "description": "리포트용 전체 제목"},
+    "topic": {"type": "string", "description": "주제 한 줄(캡션 기본값에 사용)"},
+    "rank_suffix": {"type": "string", "default": "위"},
+    "width": {"type": "integer", "default": 1080},
+    "height": {"type": "integer", "default": 1350},
+    "accent": {"type": "string", "default": "#E5251A", "description": "포인트 컬러(하이라이트 바·순위 바)"},
+    "theme": {
+      "type": "object",
+      "properties": {
+        "background_image": {"type": "string", "description": "선택: 실사 배경 사진 경로(있으면 절차 배경 대신 블러·암전해 사용)"},
+        "background_blur": {"type": "number", "default": 18},
+        "background_darken": {"type": "number", "default": 0.45},
+        "bg_base": {"type": "string", "default": "#1B2346"},
+        "bg_deep": {"type": "string", "default": "#05060C"},
+        "vignette": {"type": "string", "default": "#04050A"},
+        "bokeh": {"type": "array", "items": {"type": "string"}},
+        "bokeh_count": {"type": "integer", "default": 72},
+        "center_glow": {"type": "number", "default": 0.3},
+        "glow_color": {"type": "string"},
+        "grain": {"type": "number", "default": 5},
+        "seed": {"type": "integer", "default": 7}
+      }
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string", "description": "우상단 워드마크"},
+        "sub": {"type": "string", "description": "보조 라인(영문 등)"},
+        "name_size": {"type": "integer", "default": 30},
+        "sub_size": {"type": "integer", "default": 15}
+      }
+    },
+    "cover": {
+      "type": "object",
+      "properties": {
+        "tag": {"type": "string", "description": "예: 'AI 브리프 | PICK'"},
+        "title_lines": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 3},
+        "highlight_line": {"type": "integer", "description": "포인트 컬러 바를 깔 줄 인덱스(0부터)"},
+        "collage_item_size": {"type": "number", "default": 0.285},
+        "collage_rotation": {"type": "number", "default": 4},
+        "collage_positions": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}, "description": "[x,y] 0~1 비율"}
+      }
+    },
+    "layout": {
+      "type": "object",
+      "description": "기본 LAYOUT 값 덮어쓰기(여백·글자 크기·y 좌표)",
+      "additionalProperties": {"type": ["number", "string"]}
+    },
+    "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["rank", "name"],
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1, "maximum": 10},
+          "name": {"type": "string"},
+          "value": {"type": "string", "description": "핵심 수치(예: '2,551만 명')"},
+          "value_text": {"type": "string", "description": "하단 한 줄 전체(미지정 시 '이름 + value')"},
+          "sub": {"type": "string", "description": "선택: 보조 1줄(출시연도·특징)"},
+          "sub_color": {"type": "string", "default": "#F2F3F7"},
+          "art": {
+            "type": "object",
+            "properties": {
+              "kind": {"enum": ["icon", "card"], "default": "icon"},
+              "glyph": {"enum": ["bubble", "star4", "burst", "plus4", "grid4", "slash", "dot", "letter"], "default": "bubble"},
+              "label": {"type": "string", "description": "glyph=letter 일 때 글자, card 제목"},
+              "color1": {"type": "string"},
+              "color2": {"type": "string"},
+              "radius": {"type": "number", "default": 0.235},
+              "depth": {"type": "number", "default": 0.022},
+              "glyph_scale": {"type": "number", "default": 0.58},
+              "rotate": {"type": "number", "default": -3.5, "description": "순위 슬라이드에서 아이템 회전각(도)"},
+              "lines": {"type": "integer", "default": 7, "description": "card 종류의 본문 줄 수"}
+            }
+          },
+          "source": {"type": "string", "description": "항목별 근거(캡션·검수 기록용)"}
+        }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "properties": {
+        "hook": {"type": "string"},
+        "summary": {"type": "string"},
+        "surprise": {"type": "string"},
+        "question": {"type": "string"},
+        "period": {"type": "string"},
+        "basis": {"type": "string"},
+        "source": {"type": "string"},
+        "photo": {"type": "string"},
+        "author": {"type": "string"},
+        "hashtags": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

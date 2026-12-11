@@ -236,3 +236,19 @@ ZIP은 압축 없이 묶여 `carousel.json` · `caption.txt` · `sources.txt` ·
 - 사용자가 장수를 지정했으면 납품 PNG 개수가 일치하는지 최종 확인
 - 파일 전송 도구가 있으면 PNG를 render로 표시
 - 라이선스 미확정 이미지가 있으면 "게시 전 [권리자] 확인" 안내 필수
+
+## 9. 4:5 TOP-N 랭킹 카드뉴스는 형제 스킬로
+
+이 스킬은 **1080×1080 정사각 캐러셀**(기획·서사·HTML 렌더)이다. `"○○ TOP 7 카드뉴스"`처럼
+**숫자 순위를 N위→1위로 세로 카드에 담는 4:5(1080×1350)** 요청은
+[`skills/ranking-cardnews/`](skills/ranking-cardnews/SKILL.md) 를 쓴다.
+
+| | insta-carousel(이 스킬) | ranking-cardnews |
+|---|---|---|
+| 비율·장수 | 1080×1080, 6~10장 | 1080×1350, 표지 1 + 순위 N |
+| 렌더 | HTML + 헤드리스 크롬 | Pillow 엔진(의존성 없음) |
+| 강점 | 발굴조사·라이선스 이미지·서사 | 순위 데이터·카운트다운·품질 게이트 9종 |
+| 산출 | PNG + caption + sources | PNG + contact_sheet + caption + gate_report |
+
+순위 카드에 실물 사진이 꼭 필요하면 이 스킬의 `references/image-sourcing.md`로 출처·라이선스를
+확인한 뒤 ranking-cardnews의 `theme.background_image` 또는 `sources.txt` 관행을 그대로 따른다.

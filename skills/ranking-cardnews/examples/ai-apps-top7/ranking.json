@@ -1,0 +1,101 @@
+{
+  "title": "한국인이 가장 많이 쓰는 AI 앱 MAU TOP 7",
+  "topic": "한국인이 가장 많이 쓰는 AI 앱",
+  "rank_suffix": "위",
+  "width": 1080,
+  "height": 1350,
+  "accent": "#E5251A",
+  "theme": {
+    "bg_base": "#1B2346",
+    "bg_deep": "#05060C",
+    "vignette": "#04050A",
+    "bokeh": ["#33439C", "#4155BE", "#1D2757", "#152254", "#4A3A8C"],
+    "bokeh_count": 95,
+    "seed": 11,
+    "center_glow": 0.30,
+    "glow_color": "#3C4FA8"
+  },
+  "brand": {
+    "name": "AI 브리프",
+    "sub": "TREND REPORT",
+    "name_size": 30,
+    "sub_size": 15
+  },
+  "cover": {
+    "tag": "AI 브리프 | PICK",
+    "title_lines": ["한국인이 가장 많이 쓰는", "AI 앱 MAU TOP 7"],
+    "highlight_line": 1,
+    "collage_item_size": 0.285,
+    "collage_rotation": 4.0
+  },
+  "items": [
+    {
+      "rank": 1,
+      "name": "챗GPT",
+      "value": "2,551만 명",
+      "value_text": "챗GPT 2,551만 명",
+      "sub": "국내 1위 · 2위의 2.8배",
+      "art": {"kind": "icon", "glyph": "bubble", "color1": "#12B48C", "color2": "#06705A"}
+    },
+    {
+      "rank": 2,
+      "name": "제미나이",
+      "value": "914만 명",
+      "value_text": "제미나이 914만 명",
+      "sub": "안드로이드 기본 탑재 효과",
+      "art": {"kind": "icon", "glyph": "star4", "color1": "#4C8DFF", "color2": "#8E6CF0"}
+    },
+    {
+      "rank": 3,
+      "name": "클로드",
+      "value": "500만 명",
+      "value_text": "클로드 500만 명",
+      "sub": "1년 새 10배 이상 급증",
+      "art": {"kind": "icon", "glyph": "burst", "color1": "#E58D6B", "color2": "#A94E2C"}
+    },
+    {
+      "rank": 4,
+      "name": "코파일럿",
+      "value": "195만 명",
+      "value_text": "코파일럿 195만 명",
+      "sub": "윈도·M365 업무 연동",
+      "art": {"kind": "icon", "glyph": "plus4", "color1": "#2E9BFF", "color2": "#1B4FAF"}
+    },
+    {
+      "rank": 5,
+      "name": "퍼플렉시티",
+      "value": "134만 명",
+      "value_text": "퍼플렉시티 134만 명",
+      "sub": "출처 함께 보여주는 검색",
+      "art": {"kind": "icon", "glyph": "grid4", "color1": "#22C7D8", "color2": "#0B6B88"}
+    },
+    {
+      "rank": 6,
+      "name": "그록",
+      "value": "129만 명",
+      "value_text": "그록 129만 명",
+      "sub": "X 실시간 정보 결합",
+      "art": {"kind": "icon", "glyph": "slash", "color1": "#3A3F4B", "color2": "#0B0C0F"}
+    },
+    {
+      "rank": 7,
+      "name": "에이닷",
+      "value": "89만 명",
+      "value_text": "에이닷 89만 명",
+      "sub": "국내 통신사 AI 비서",
+      "art": {"kind": "icon", "glyph": "dot", "color1": "#FF5A4E", "color2": "#B31C15"}
+    }
+  ],
+  "caption": {
+    "hook": "요즘 한국인 스마트폰에서 가장 자주 열리는 AI 앱, 1위가 2위의 2.8배라고?",
+    "summary": "1위는 챗GPT — 2026년 10월 국내 월간 이용자 2,551만 명. 2위 제미나이(914만 명)와 1,600만 명 넘게 벌어졌습니다.",
+    "surprise": "3위 클로드가 500만 명으로 1년 만에 10배 넘게 뛰었고, 검색형 퍼플렉시티(134만)가 그록(129만)을 5만 명 차이로 앞질렀습니다.",
+    "question": "여러분이 하루에 가장 많이 여는 AI 앱은 몇 위인가요? 댓글로 알려주세요.",
+    "period": "2026년 10월 1개월",
+    "basis": "국내 안드로이드·iOS 스마트폰 표본조사 월간 활성 이용자(MAU) — 전용 모바일 앱이 있는 생성형 AI 서비스 한정, PC 웹 이용 제외",
+    "source": "와이즈앱·리테일 2026년 10월 조사 (파이낸셜뉴스 2026.11.10 보도)",
+    "photo": "이미지: 자체 제작 그래픽 — 브랜드 로고·제품 사진 미사용",
+    "author": "정리 · AI 브리프",
+    "hashtags": ["AI앱", "챗GPT", "제미나이", "클로드", "생성형AI", "AI트렌드", "카드뉴스", "데이터로보는AI"]
+  }
+}

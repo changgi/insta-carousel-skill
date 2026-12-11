@@ -18,6 +18,14 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 ▶ **[웹에서 실제 출력 8장을 넘겨 보기 → changgi.github.io/insta-carousel-skill](https://changgi.github.io/insta-carousel-skill/)**
 슬라이드 넘기기 · **실전 예시 프리셋 갤러리(실제 렌더 표지 7종)** · **브라우저 내 실시간 빌더(프리셋 7종 · KO/EN)** · **1클릭 브랜드 컬러·톤 프리셋 4종** · **📦 원클릭 풀패키지 `.zip`(PNG + 기획안 `.doc` + 캡션·3채널 + 발행 `.ics` + README)** · **전 슬라이드 1080×1080 PNG/ZIP 내보내기** · **실시간 자가진단 배지(대비·여백·글자수)** · **전체 슬라이드 문구·캡션 CSV(UTF-8 BOM)** · **SNS 캡션·해시태그 자동 생성(1클릭 복사)** · **3채널 원고 변환(인스타·링크드인·블로그)** · **발행 일정 `.ics`** · **카드뉴스 제작·게시 기획안 `.doc`** · JSON 스펙 확인 · 설치 가이드가 한 페이지에 있습니다.
 
+## 형제 스킬 — ranking-cardnews (4:5 TOP-N 랭킹)
+
+`"○○ TOP 7 카드뉴스"`처럼 **순위를 N위→1위로 카운트다운**하는 4:5(1080×1350) 카드뉴스는
+[`skills/ranking-cardnews/`](skills/ranking-cardnews/SKILL.md) 가 담당합니다.
+표지 콜라주 + 포인트 컬러 하이라이트 + 순위 슬라이드 + 인스타 캡션을 렌더하고,
+**품질 게이트 9종**(해상도·장수·WCAG 대비·누끼 알파·드롭섀도·텍스트 겹침·글리프·캡션 5요소·contact sheet)을
+자동 검증합니다. 실전 샘플: `skills/ranking-cardnews/examples/ai-apps-top7/` (2026-10 와이즈앱·리테일 MAU TOP 7, 9/9 PASS).
+
 ## 특징
 
 - **발굴조사 내장** (`references/discovery.md`) — 표기 변형 병렬 투입 · 교차검색 ·
