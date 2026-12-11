@@ -36,6 +36,9 @@ design, headless-Chrome PNG rendering, visual QA, and a hooking caption.*
 - **검증된 디자인 시스템** (`assets/card_styles.html` + `references/layouts.md`) —
   고대비 팔레트, 파노라마 필름스트립·부채꼴 스택·지도 여정·인물 카드·빅넘버,
   하단 안전영역으로 텍스트 겹침 구조적 방지
+- **캠페인 톤은 형제 스킬** (`skills/brand-campaign-cardnews/`) — 흰 바탕·누끼·키네틱
+  타이포의 브랜드 캠페인 카드(4:5·1:1)는 그쪽 엔진이 만듭니다. 고르는 기준과 한 피드에
+  섞는 규칙은 `references/brand-campaign.md`
 - **원커맨드 렌더러** (`scripts/make_carousel.py`) — `{{img:...}}` 토큰 base64 임베드
   → 카드 분리 → Chrome/Edge 헤드리스 캡처 → 크기 검증. `--only`(부분 재렌더) ·
   `--expect N`(장수 보증) · `--size 1080x1350` · `--no-sandbox`(컨테이너·CI)
@@ -211,6 +214,26 @@ python scripts/make_carousel.py template.html --outdir out --expect 8
 cd skills/product-guide-cardnews
 bash harness/run.sh deck.json out      # 렌더 → 게이트 → 컨택트시트 → 캡션
 ```
+
+## 함께 쓰는 스킬 — brand-campaign-cardnews (브랜드 캠페인 카드)
+
+발굴·서사가 아니라 **브랜드 캠페인 톤**(순백 위 누끼 + 굵고 좁은 검정 타이포 + 브랜드 컬러
+한 점)이 필요하면 `skills/brand-campaign-cardnews`가 맡습니다(4:5 1080×1350 · 1:1 1080×1080).
+
+| | insta-carousel | brand-campaign-cardnews |
+|---|---|---|
+| 비율·장수 | 1080×1080, 6~10장 | 1080×1350·1080×1080, 4~6장 |
+| 인상 | 매거진 — 실물 이미지·서사 | 캠페인 — 누끼·키네틱 타이포·브랜드 1색 |
+| 레이아웃 | 파노라마·스택·지도 등 11종 | `cover_cutout`·`showcase_pill`·`split_photo`·`grid_collage` 4종 |
+| 검증 | `verify_output.py` (규격) | `check_brand_campaign.py` (게이트 11종) + `selftest_gates.py` |
+
+```bash
+cd skills/brand-campaign-cardnews
+python3 scripts/run_harness.py --spec examples/archive-tools-6/campaign.json --out ../../deliverables/<name>
+```
+
+실전 샘플: `skills/brand-campaign-cardnews/examples/archive-tools-6/` (우리 3D 전시관 화면 6장,
+게이트 11/11 PASS).
 
 ## License
 

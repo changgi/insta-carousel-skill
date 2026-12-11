@@ -252,3 +252,25 @@ ZIP은 압축 없이 묶여 `carousel.json` · `caption.txt` · `sources.txt` ·
 
 순위 카드에 실물 사진이 꼭 필요하면 이 스킬의 `references/image-sourcing.md`로 출처·라이선스를
 확인한 뒤 ranking-cardnews의 `theme.background_image` 또는 `sources.txt` 관행을 그대로 따른다.
+
+## 10. 브랜드 캠페인 카드(누끼·키네틱 타이포)는 형제 스킬로
+
+흰 바탕 + 제품/화면 **누끼** + 굵고 좁은 검정 타이포 + 브랜드 컬러 한 점으로 만드는
+**캠페인 카드(4:5 1080×1350 · 1:1 1080×1080)** 는
+[`skills/brand-campaign-cardnews/`](skills/brand-campaign-cardnews/SKILL.md) 가 맡는다
+(Pillow 엔진 · JSON 스펙 · 품질 게이트 11종). 정본은 `changgi/ai-dev-toolkit`의 같은 경로이고,
+이 저장소에는 배포용 동일 사본이 들어 있다.
+
+| | insta-carousel(이 스킬) | brand-campaign-cardnews |
+|---|---|---|
+| 비율·장수 | 1080×1080, 6~10장 | 1080×1350 또는 1080×1080, 4~6장 |
+| 인상 | 발굴·서사·실물 이미지 매거진 | 흰 바탕·누끼·키네틱 타이포·브랜드 1색 |
+| 렌더 | HTML + 헤드리스 크롬 | Pillow(의존성 없음) |
+| 검증 | 규격·장수·중복 | 게이트 11종(안전영역·잉크량·대비·누끼·그림자·겹침·글리프·팔레트·지오메트리·캡션) |
+
+```bash
+cd skills/brand-campaign-cardnews
+python3 scripts/run_harness.py --spec examples/archive-tools-6/campaign.json --out ../../deliverables/<name>
+```
+
+어느 요청이 어디로 가야 하는지, 두 포맷을 한 피드에 섞는 규칙은 `references/brand-campaign.md`.

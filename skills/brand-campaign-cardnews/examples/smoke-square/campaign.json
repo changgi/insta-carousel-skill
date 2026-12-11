@@ -1,0 +1,59 @@
+{
+  "campaign": {"name": "smoke · 1:1 · 밝은 브랜드", "note": "크기 전환(1080×1080)과 밝은 브랜드 컬러 대비 보정을 확인하는 자체 시험용 덱"},
+  "size": "1080x1080",
+  "palette": {"brand": "#FFC400", "bg": "#FFFFFF", "ink": "#0B0B0C", "sub": "#55565C"},
+  "brand": {"name": "yellow-note", "tag": "초정밀", "sub": "밝은 색 대비 시험", "glyph": "spark", "color": "#FFC400"},
+  "cards": [
+    {
+      "type": "cover_cutout",
+      "headline": ["어디쯤", "왔나?"],
+      "speed_lines": true,
+      "brand_row": true,
+      "object": {"kind": "phone", "rotate": -4, "scale": 0.92, "zone": {"x": 46, "x1": 98, "y": 4}}
+    },
+    {
+      "type": "showcase_pill",
+      "badge": "EVENT",
+      "baseline": 0.70,
+      "headline": ["노란 배지도", "글자는 읽힌다"],
+      "highlight": {"line": 2, "word": "읽힌다"},
+      "cluster_scale": 1.1,
+      "cluster_gap": -0.18,
+      "cluster": [
+        {"kind": "book", "height": 0.34, "label": "기록", "rotate": -4},
+        {"kind": "document", "height": 0.38, "label": "1분"},
+        {"kind": "tile", "height": 0.16, "glyph": "spark"}
+      ]
+    },
+    {
+      "type": "cover_cutout",
+      "headline": ["1분이면", "충분하다"],
+      "brand_row": true,
+      "object": {"kind": "document", "label": "빈칸", "rotate": 5, "scale": 0.8, "zone": {"x": 52, "x1": 96, "y": 8}}
+    },
+    {
+      "type": "showcase_pill",
+      "badge": "1 MINUTE",
+      "baseline": 0.71,
+      "headline": ["회원가입 없이", "바로 시작"],
+      "cluster_scale": 1.0,
+      "cluster_gap": -0.14,
+      "cluster": [
+        {"kind": "tile", "height": 0.15, "glyph": "grid"},
+        {"kind": "card", "height": 0.22, "label": "1분", "rotate": 3},
+        {"kind": "book", "height": 0.36, "label": "고문서", "rotate": -3}
+      ]
+    }
+  ],
+  "caption": {
+    "hook": "크기와 브랜드 컬러만 바꿔도 같은 규격이 나오는지 확인하는 시험 덱입니다.",
+    "body": ["1080×1080(1:1)에서 표지·클러스터 레이아웃이 유지되는지, 밝은 노랑 배지 위 흰 글자가 대비 4.5:1을 넘는지 본다."],
+    "cta": "실제 게시용이 아닙니다 — 엔진 회귀 시험용.",
+    "period": "해당 없음",
+    "link": "https://example.com/smoke",
+    "source": "자체 시험(외부 자료 없음)",
+    "photo": "절차 생성 오브젝트만 사용",
+    "author": "ai-dev-toolkit selftest",
+    "hashtags": ["smoke", "cardnews", "1대1", "대비시험", "harness"]
+  }
+}

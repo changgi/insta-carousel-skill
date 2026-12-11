@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://changgi.github.io/ai-dev-toolkit/skills/brand-campaign-cardnews/schema/campaign.schema.json",
+  "title": "brand-campaign-cardnews spec",
+  "description": "브랜드 캠페인 카드뉴스 스펙 — scripts/render_brand_campaign.py 입력 (JSON 또는 같은 구조의 YAML)",
+  "type": "object",
+  "required": ["cards"],
+  "additionalProperties": false,
+  "properties": {
+    "campaign": {
+      "type": "object",
+      "description": "작업 제목·메모(렌더에는 영향 없음)",
+      "additionalProperties": true
+    },
+    "size": {
+      "type": "string",
+      "pattern": "^[0-9]+x[0-9]+$",
+      "default": "1080x1350",
+      "description": "1080x1350(4:5, 기본) 또는 1080x1080(1:1)"
+    },
+    "palette": {
+      "type": "object",
+      "description": "브랜드 1색 + 순백 + 딥블랙 + 보조 회색. 두 번째 컬러는 만들지 않는다",
+      "additionalProperties": false,
+      "properties": {
+        "brand": { "type": "string", "default": "#1F4ED8" },
+        "bg": { "type": "string", "default": "#FFFFFF" },
+        "ink": { "type": "string", "default": "#0B0B0C" },
+        "sub": { "type": "string", "default": "#55565C" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "description": "브랜드 로우(아이콘·워드마크·필 배지·서브카피)와 우하단 마크에 쓰인다",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "워드마크" },
+        "tag": { "type": "string", "description": "필 배지 문구(예: 초정밀·빈칸복원)" },
+        "sub": { "type": "string", "description": "워드마크 아래 한 줄" },
+        "glyph": { "type": "string", "enum": ["doc", "pin", "spark", "grid", "dot"], "default": "doc" },
+        "color": { "type": "string", "description": "아이콘 타일 색(기본: palette.brand)" }
+      }
+    },
+    "condense": { "type": "number", "minimum": 0.6, "maximum": 1.0, "default": 0.76,
+      "description": "제목 가로 좁힘 상수" },
+    "leading": { "type": "number", "minimum": 0.7, "maximum": 1.4, "default": 0.98,
+      "description": "em 대비 줄 간격 — 잉크 높이보다 좁아지면 자동 보정" },
+    "tracking": { "type": "number", "minimum": -0.12, "maximum": 0.12, "default": -0.02,
+      "description": "자간(em)" },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "카드 배열 — 순서가 파일 번호가 된다(4~6장 권장, 인스타 최대 10장)",
+      "items": { "$ref": "#/$defs/card" }
+    },
+    "caption": { "$ref": "#/$defs/caption" }
+  },
+  "$defs": {
+    "assetPath": { "type": "string", "description": "스펙 파일 기준 상대경로 또는 절대경로" },
+    "highlight": {
+      "type": "object",
+      "description": "한 카드에 한 단어만 — 그 단어를 브랜드 컬러로(대비 자동 보정)",
+      "required": ["word"],
+      "additionalProperties": false,
+      "properties": {
+        "line": { "type": "integer", "minimum": 1, "default": 1 },
+        "word": { "type": "string" },
+        "color": { "type": "string", "description": "기본: palette.brand" }
+      }
+    },
+    "shadow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dx": { "type": "integer", "default": 0 },
+        "dy": { "type": "integer", "description": "기본 H×0.008" },
+        "blur": { "type": "integer", "description": "기본 H×0.020" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.14 },
+        "grow": { "type": "integer", "default": 0 },
+        "floor": { "type": "number", "minimum": 0, "maximum": 1, "default": 1,
+          "description": "바닥 타원 그림자 사용(0이면 끔)" },
+        "floor_rx": { "type": "number", "default": 0.46, "description": "오브젝트 폭 대비 타원 반지름" },
+        "floor_ry": { "type": "number", "default": 0.02 },
+        "floor_opacity": { "type": "number", "default": 0.16 },
+        "floor_dx": { "type": "number", "default": 0 },
+        "floor_cx": { "type": "number", "default": 0.5 }
+      }
+    },
+    "object": {
+      "type": "object",
+      "description": "절차 생성 오브젝트(phone·scroll·document·card·book·tile) 또는 투명 PNG 누끼",
+      "additionalProperties": true,
+      "properties": {
+        "kind": { "type": "string", "enum": ["phone", "scroll", "document", "card", "book", "tile", "cutout"] },
+        "cutout": { "$ref": "#/$defs/size", "description": "투명 PNG 누끼 경로(kind 대신)" },
+        "src": { "$ref": "#/$defs/size" },
+        "screen": { "$ref": "#/$defs/size", "description": "phone 목업 안에 넣을 화면 캡처" },
+        "cutout_mode": { "type": "string", "enum": ["auto", "alpha", "white_key"], "default": "auto" },
+        "tolerance": { "type": "integer", "default": 18 },
+        "feather": { "type": "integer", "default": 3 },
+        "rotate": { "type": "number", "description": "회전 각도(도)" },
+        "scale": { "type": "number", "default": 0.90, "description": "cover_cutout에서 존 대비 배율" },
+        "label": { "type": "string", "description": "document·card·book 안에 새길 짧은 글자" },
+        "glyph": { "type": "string", "enum": ["doc", "pin", "spark", "grid", "dot"] },
+        "height": { "type": "number", "description": "showcase_pill 클러스터에서 H 대비 높이(0.10~0.55)" },
+        "lift": { "type": "number", "description": "클러스터에서 바닥에서 띄우는 정도(H 대비)" },
+        "zone": {
+          "type": "object",
+          "description": "cover_cutout 누끼 자리(캔버스 %%)",
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number", "default": 44 },
+            "x1": { "type": "number", "default": 97 },
+            "y": { "type": "number", "default": 4 },
+            "y1": { "type": "number", "default": 1 }
+          }
+        },
+        "shadow": { "$ref": "#/$defs/shadow" }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": ["type", "headline"],
+      "additionalProperties": true,
+      "properties": {
+        "type": { "type": "string", "enum": ["cover_cutout", "showcase_pill", "split_photo", "grid_collage"] },
+        "name": { "type": "string" },
+        "headline": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "type": "string" },
+          "description": "1~2줄. 줄바꿈은 의미 단위로"
+        },
+        "highlight": { "$ref": "#/$defs/highlight" },
+        "display_size": { "type": "number", "description": "표지 em(H 대비, 기본 0.126)" },
+        "headline_size": { "type": "number", "description": "본문 em(H 대비, 기본 0.080)" },
+        "headline_width": { "type": "number", "default": 0.60, "description": "표지 제목 최대 폭(W 대비)" },
+        "copy_bottom": { "type": "number", "description": "표지 제목 잉크 아래끝(H 대비, 기본 0.198/0.098)" },
+        "speed_lines": { "type": "boolean", "description": "표지 제목 왼쪽 속도선" },
+        "brand_row": { "type": "boolean", "description": "좌하단 브랜드 로우" },
+        "brand_corner": { "type": "boolean", "description": "우하단 소형 브랜드 마크(사진 카드 권장)" },
+        "object": { "$ref": "#/$defs/object" },
+        "cluster": { "type": "array", "items": { "$ref": "#/$defs/object" },
+          "description": "showcase_pill 오브젝트 클러스터(뒤→앞 순서)" },
+        "cluster_gap": { "type": "number", "default": -0.05, "description": "음수면 겹친다(최대 높이 대비)" },
+        "cluster_scale": { "type": "number", "default": 1.0 },
+        "baseline": { "type": "number", "default": 0.715, "description": "클러스터 바닥 y(H 대비)" },
+        "badge": { "type": "string", "description": "showcase_pill 상단 필 배지 문구" },
+        "photo": {
+          "type": "object",
+          "required": ["src"],
+          "additionalProperties": false,
+          "properties": {
+            "src": { "$ref": "#/$defs/size" },
+            "focus": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "default": [0.5, 0.5] },
+            "zoom": { "type": "number", "default": 1.0, "description": "1보다 크면 먼저 확대한 뒤 크롭" }
+          }
+        },
+        "photo_ratio": { "type": "number", "default": 0.70, "description": "split_photo 사진 밴드 비율(0.55~0.75)" },
+        "grid_ratio": { "type": "number", "default": 0.70, "description": "grid_collage 그리드 비율(0.55~0.75)" },
+        "cols": { "type": "integer", "default": 2 },
+        "rows": { "type": "integer", "default": 3 },
+        "gutter": { "type": "number", "default": 0.0085, "description": "그리드 흰 거터(W 대비)" },
+        "photos": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 9,
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["src"],
+                "additionalProperties": false,
+                "properties": {
+                  "src": { "$ref": "#/$defs/size" },
+                  "focus": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                  "zoom": { "type": "number" }
+                }
+              }
+            ]
+          }
+        },
+        "copy_top": { "type": "number", "default": 0.082, "description": "밴드 아래 카피 위 여백(H 대비)" },
+        "band_gap": { "type": "number", "default": 0.078 },
+        "kicker": { "type": "string", "description": "카피 위 작은 라벨" }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "split_photo" } } }, "then": { "required": ["photo"] } },
+        { "if": { "properties": { "type": { "const": "grid_collage" } } }, "then": { "required": ["photos"] } }
+      ]
+    },
+    "caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hook": { "type": "string" },
+        "body": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "cta": { "type": "string" },
+        "campaign": { "type": "string" },
+        "period": { "type": "string" },
+        "link": { "type": "string" },
+        "source": { "type": "string" },
+        "photo": { "type": "string" },
+        "author": { "type": "string" },
+        "hashtags": { "type": "array", "minItems": 5, "items": { "type": "string" } }
+      }
+    }
+  }
+}
