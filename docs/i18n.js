@@ -162,9 +162,18 @@
 "한 문장이면, 1080×1080 카드뉴스 8장": "One sentence in,<br><span class=\"g\">a 1080×1080<br>eight-card set</span>",
 "한 캐러셀에 서로 다른 아키타입을 3종 이상 섞으세요. 같은 틀 반복은 스와이프를 죽입니다.": "Mix at least three different archetypes in one carousel. Repeating the same frame kills the swipe.",
 "해시태그": "Hashtags",
-"🟢🟡🔴 신호등 3열": "🟢🟡🔴 three traffic-light columns"
+"🟢🟡🔴 신호등 3열": "🟢🟡🔴 three traffic-light columns",
+"신호등 3열": "three traffic-light columns",
+"기록관리 제품군": "Records-management suite",
+"구조 도판 3장": "3 architecture boards",
+"제품군 허브 · 223점": "Suite hub · 223",
+"플러그인 마켓": "Plugin marketplace",
+"기록관리 MCP 3종 · 구조 도판": "Records management MCP suite · architecture",
+"문서 버전 v1.3.0 · 최종 갱신 2026-12-11": "Docs v1.3.0 · last updated 2026-12-11",
+"플러그인 마켓에서 설치": "Install from the plugin marketplace",
+"KO 한국어": "KO"
 };
-  var RULES = [["^카드 (\\d+) — (.+)$", "g", "Card $1 — $2"], ["^(\\d+)장$", "g", "$1 cards"]];
+  var RULES = [["^카드 (\\d+) — (.+)$", "g", "Card $1 — $2"], ["^(\\d+)장$", "g", "$1 cards"], ["^문서 버전 v([\\d.]+) · 최종 갱신 (\\d{4}-\\d{2}-\\d{2})$", "", "Docs v$1 · last updated $2"], ["^제품군 허브 · (\\d+)점$", "", "Suite hub · $1"]];
   var TITLE_EN = "insta-carousel — from archive discovery to an Instagram card-news carousel";
   var META_EN = {"description": "One sentence in, eight 1080×1080 Instagram carousel cards out. Discovery research, real-image sourcing, card design, PNG render, visual review and a hook-first caption, plus scripts for Instagram, LinkedIn and a blog and a publishing .ics — a Claude Agent Skill that finishes in the browser.", "og:title": "insta-carousel — from archive discovery to an Instagram card-news carousel", "og:description": "One sentence in, eight 1080×1080 Instagram carousel cards out. Discovery research, real-image sourcing, card design, PNG render, visual review and a hook-first caption, plus scripts for Instagram, LinkedIn and a blog and a publishing .ics — a Claude Agent Skill that finishes in the browser.", "twitter:title": "insta-carousel — from archive discovery to an Instagram card-news carousel", "twitter:description": "One sentence in, eight 1080×1080 Instagram carousel cards out. Discovery research, real-image sourcing, card design, PNG render, visual review and a hook-first caption, plus scripts for Instagram, LinkedIn and a blog and a publishing .ics — a Claude Agent Skill that finishes in the browser.", "og:image:alt": "insta-carousel — from archive discovery to an Instagram card-news carousel"};
   var SITE_CSS = "";
